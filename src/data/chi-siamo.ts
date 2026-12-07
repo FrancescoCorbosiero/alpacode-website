@@ -12,9 +12,10 @@
    (`team`), then a plate each.
 
    PLACEHOLDERS — to replace with the real ones:
-   - Irene's and Riccardo's bios are drawn from their roles only, and
-     every portrait is a monogram (`photo: null`): drop a photo in
-     src/assets/people/<id>.(jpg|png|webp) and it takes its place.
+   - Irene's and Riccardo's bios are drawn from their roles only.
+     Portraits are small, beside the name (the owner: as little focus
+     on the pictures as possible): src/assets/people/<id>.(jpg|png|webp),
+     the initials until there is one (Irene's).
    - `linkedin: null` hides the profile link.
    ============================================================ */
 import type { Lang } from "../i18n/types";
@@ -40,9 +41,6 @@ export interface ChiSiamoData {
   h1Line1: string;
   h1Line2: string;
   lede: string;
-  /** The studio's plate: its facts (shared/data/business.ts has the
-   *  name and the VAT number). */
-  plate: { facts: { k: string; v: string }[]; vat: string };
   /** Each item leads to its service page (data/service-pages). */
   what: { kicker: string; title: string; items: { t: string; d: string; slug: ServiceSlug }[]; go: string };
   statement: string;
@@ -57,15 +55,6 @@ export const chiSiamo: Record<Lang, ChiSiamoData> = {
     h1Line1: "Uno studio piccolo,",
     h1Line2: "per scelta.",
     lede: "Aiutiamo aziende, professionisti e agenzie a costruire la propria presenza digitale e a farla crescere. Siti, e-commerce, software su misura, integrazioni di intelligenza artificiale: tutto pensato per dare risultati misurabili, non solo per fare bella figura online.",
-    plate: {
-      facts: [
-        { k: "Dal", v: "2025" },
-        { k: "Sede operativa", v: "Monza · Milano" },
-        { k: "Forma", v: "Ditta individuale" },
-        { k: "Dove lavoriamo", v: "In tutta Italia, anche da remoto" },
-      ],
-      vat: "P.IVA",
-    },
     what: {
       kicker: "Cosa facciamo, in concreto",
       title: "Cinque cose,\nfatte bene.",
@@ -162,15 +151,6 @@ export const chiSiamo: Record<Lang, ChiSiamoData> = {
     h1Line1: "A small studio,",
     h1Line2: "by choice.",
     lede: "We help companies, professionals and agencies build their digital presence and make it grow. Websites, e-commerce, custom software, artificial intelligence integrations: all designed to deliver measurable results, not just to look good online.",
-    plate: {
-      facts: [
-        { k: "Since", v: "2025" },
-        { k: "Office", v: "Monza · Milan" },
-        { k: "Form", v: "Sole proprietorship" },
-        { k: "Where we work", v: "All over Italy, remotely too" },
-      ],
-      vat: "VAT",
-    },
     what: {
       kicker: "What we do, concretely",
       title: "Five things,\ndone well.",

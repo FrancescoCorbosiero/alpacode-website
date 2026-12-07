@@ -1,100 +1,10 @@
 /* ============================================================
-   Chi siamo (/chi-siamo): the studio's plate, the people on equal
-   footing (three panes that meet where your project is, then a plate
-   each, its window with the initials traced on the glass), what we do
+   Chi siamo (/chi-siamo): the people on equal footing (three panes
+   that meet where your project is, then a plate each, a small portrait
+   beside the name), what we do
    (each thing leading to its page), who we work best with, the doors
    to the network and the compartments.
    ============================================================ */
-
-/* ---------- The studio's plate: a pane of glass on the facade ---------- */
-.about-plate-sec {
-  padding-top: clamp(48px, 6vw, 80px);
-  padding-bottom: 24px;
-}
-.about-plate {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  gap: 28px;
-  padding: clamp(26px, 3.4vw, 48px);
-  border: 1px solid var(--ink);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: inset 0 1px 0 var(--glass-edge);
-}
-/* Its fixings, one in each corner. */
-.about-plate::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  pointer-events: none;
-  --t: var(--blue);
-  background:
-    linear-gradient(var(--t), var(--t)) 0 0 / 12px 2px,
-    linear-gradient(var(--t), var(--t)) 0 0 / 2px 12px,
-    linear-gradient(var(--t), var(--t)) 100% 0 / 12px 2px,
-    linear-gradient(var(--t), var(--t)) 100% 0 / 2px 12px,
-    linear-gradient(var(--t), var(--t)) 0 100% / 12px 2px,
-    linear-gradient(var(--t), var(--t)) 0 100% / 2px 12px,
-    linear-gradient(var(--t), var(--t)) 100% 100% / 12px 2px,
-    linear-gradient(var(--t), var(--t)) 100% 100% / 2px 12px;
-  background-repeat: no-repeat;
-}
-.about-plate-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 22px;
-  border-bottom: 2px solid var(--ink);
-}
-.about-plate-name {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(26px, 3.6vw, 54px);
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-.about-plate-alpaca {
-  flex: none;
-  width: clamp(40px, 4vw, 56px);
-  height: auto;
-  color: var(--blue);
-}
-.about-plate-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-}
-.about-plate-facts div {
-  display: grid;
-  gap: 6px;
-  padding-right: 20px;
-}
-.about-plate-facts div + div {
-  padding-left: 20px;
-  border-left: 1px solid var(--rule);
-}
-.about-plate-facts dt {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mute);
-}
-.about-plate-facts dd {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(17px, 1.5vw, 22px);
-  letter-spacing: -0.01em;
-}
-.about-plate-vat {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
 
 /* ---------- The people: three panes that meet ---------- */
 .about-team-grid {
@@ -236,60 +146,75 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto auto;
   gap: 0 clamp(20px, 2.6vw, 40px);
   border-top: 1px solid var(--ink);
 }
-/* The rows line up across the three: window, role, name, bio, tags. */
+/* The rows line up across the three: portrait and name, bio, tags,
+   link. */
 .about-person {
-  grid-row: span 5;
+  grid-row: span 4;
   display: grid;
   grid-template-rows: subgrid;
   align-content: start;
   gap: 10px;
   padding-top: 28px;
 }
-.about-window {
+/* The portrait: small, beside the name, the words come first. */
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.about-head > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.about-face {
+  flex: none;
   position: relative;
   overflow: hidden;
-  margin: 0 0 14px;
-  aspect-ratio: 5 / 4;
+  width: 72px;
+  height: 72px;
+  margin: 0;
   border: 1px solid var(--ink);
-  background:
-    linear-gradient(rgba(39, 86, 194, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(39, 86, 194, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(143, 176, 245, 0.28));
-  box-shadow: inset 0 1px 0 var(--glass-edge);
+  background: var(--glass);
 }
-:root[data-theme="dark"] .about-window {
-  background:
-    linear-gradient(rgba(143, 176, 245, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(143, 176, 245, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(160deg, rgba(59, 114, 233, 0.18), rgba(20, 26, 38, 0.6));
-}
-:root[data-theme="dark"] .about-initials text {
-  fill: rgba(143, 176, 245, 0.12);
-  stroke: #8fb0f5;
-}
-.about-window img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 24%;
-}
-.about-initials {
+.about-face img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.5s var(--ease-expo);
 }
-.about-initials text {
+.about-person:hover .about-face img {
+  filter: none;
+}
+.about-face-initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   font-family: var(--display);
-  font-size: 276px;
-  letter-spacing: -0.04em;
-  fill: rgba(59, 114, 233, 0.14);
-  stroke: var(--blue);
-  stroke-width: 2.5;
-  paint-order: stroke;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+}
+/* The people's section: its panes slide in from the side, never past
+   the page's edge (clip, not hidden: nothing sticky above). */
+.about-people {
+  overflow-x: clip;
+}
+.about-alpaca {
+  justify-self: end;
+  align-self: end;
+  width: clamp(44px, 4vw, 60px);
+  height: auto;
+  color: var(--blue);
 }
 .about-role {
   display: flex;
@@ -508,14 +433,6 @@
   .about-team-lede {
     max-width: 46ch;
   }
-  .about-plate-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 18px;
-  }
-  .about-plate-facts div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 @media (max-width: 900px) {
   .about-what-list,
@@ -531,7 +448,7 @@
   .about-what-item a {
     padding: 22px 0;
   }
-  /* The plates one under the other, the window beside the name. */
+  /* The plates one under the other. */
   .about-people-list {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -539,33 +456,11 @@
   .about-person {
     grid-row: auto;
     grid-template-rows: none;
-    grid-template-columns: minmax(110px, 0.34fr) minmax(0, 1fr);
-    column-gap: 22px;
     padding: 26px 0;
     border-bottom: 1px solid var(--rule);
   }
-  .about-window {
-    grid-row: span 3;
-    margin: 0;
-    align-self: start;
-  }
-  .about-bio,
-  .about-tags,
-  .about-link {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 560px) {
-  .about-plate-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-plate-facts div,
-  .about-plate-facts div + div {
-    grid-template-columns: 120px minmax(0, 1fr);
-    align-items: baseline;
-    padding: 0;
-    border-left: 0;
-  }
   .about-pane-what {
     font-size: 11.5px;
   }
