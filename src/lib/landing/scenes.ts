@@ -17,8 +17,8 @@
      line     a site travels the six stations of the assembly line
      found    offers: the search their clients make, and the result
               that's finally them
-     mirror   SMM: the link-in-bio's links move into the site
-     rent     SMM: rented land, one notification at a time
+     puzzle   SMM: their piece and ours slide together, the seam
+              lights up, each side says what it takes on
      loop     partner hero: clients go round from you to us and back
      channel  partner: the three models, one rail each way
      scale    partner: what each side gains, until it balances
@@ -37,7 +37,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { below } from "@shared/engine/core/guards";
 import type { Kit } from "@shared/engine/core/kit";
 import { beats, centre, scrubbed } from "@shared/engine/effects/stage";
 
@@ -53,8 +52,7 @@ const SCENES: Record<string, Scene> = {
   shift,
   line,
   found,
-  mirror,
-  rent,
+  puzzle,
   loop,
   channel,
   scale,
@@ -445,43 +443,30 @@ function found(root: HTMLElement, kit: Kit): void {
   tl.to({}, { duration: 0.12 }, 0.88);
 }
 
-/** SMM: the bio's links light up one by one and the site assembles
- *  itself from that side — the links become its sections. */
-function mirror(root: HTMLElement): void {
-  if (!below(root)) return;
-  const links = gsap.utils.toArray<HTMLElement>(".lnd-bio-link", root);
-  const parts = gsap.utils.toArray<HTMLElement>("[data-fly]", root);
-  const plus = root.querySelector<HTMLElement>(".lnd-mirror-plus");
-  gsap.set(parts, { x: -140, autoAlpha: 0 });
-  ScrollTrigger.create({
-    trigger: root,
-    start: "top 70%",
-    once: true,
-    onEnter: () => {
-      const tl = gsap.timeline();
-      tl.to(links, { backgroundColor: "rgba(255, 46, 136, 0.9)", color: "#0b0e14", duration: 0.18, stagger: 0.12, yoyo: true, repeat: 1 })
-        .fromTo(plus ?? {}, { rotation: 0, scale: 1 }, { rotation: 180, scale: 1.25, duration: 0.5, ease: "back.out(2)" }, 0.2)
-        .to(parts, { x: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out", stagger: 0.05, clearProps: "transform,opacity,visibility" }, 0.35)
-        .to(plus ?? {}, { scale: 1, duration: 0.3 }, ">-0.3")
-        .set(links, { clearProps: "backgroundColor,color" });
-    },
-  });
-}
-
-/** SMM: rented land — a notification lands with each beat. */
-function rent(root: HTMLElement, kit: Kit): void {
-  const notes = gsap.utils.toArray<HTMLElement>(".lnd-note", root);
+/** SMM: the puzzle. Your piece and ours come in from either side,
+ *  turned, and lock; the seam lights up where they meet; then what each
+ *  side takes on, one line at a time, and the line that closes it. */
+function puzzle(root: HTMLElement, kit: Kit): void {
+  const you = root.querySelector<HTMLElement>(".lnd-pz--you");
+  const us = root.querySelector<HTMLElement>(".lnd-pz--us");
+  const seam = root.querySelector<SVGPathElement>(".lnd-pz-seam path");
+  if (!you || !us || !seam) return;
+  const yours = gsap.utils.toArray<HTMLElement>(".lnd-pz-list--you li", root);
+  const ours = gsap.utils.toArray<HTMLElement>(".lnd-pz-list--us li", root);
+  const heads = gsap.utils.toArray<HTMLElement>(".lnd-pz-list h3", root);
+  const close = root.querySelector<HTMLElement>(".lnd-pz-close");
   const tl = scrubbed(kit, root);
-  beats(tl, root, [0.4, 0.72]);
-  notes.forEach((n, i) => {
-    tl.fromTo(
-      n,
-      { autoAlpha: 0, y: -40, scale: 0.94 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.07, ease: "back.out(1.6)" },
-      [0.08, 0.42, 0.74][i] ?? i / notes.length,
-    );
-  });
-  tl.to({}, { duration: 0.12 }, 0.88);
+  tl.fromTo(you, { xPercent: -34, yPercent: 10, rotation: -9 }, { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.34, ease: "power2.inOut" }, 0.02)
+    .fromTo(us, { xPercent: 40, yPercent: -8, rotation: 7 }, { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.34, ease: "power2.inOut" }, 0.02)
+    // The click: a nudge as the knob seats.
+    .fromTo(us, { x: 0 }, { x: -4, duration: 0.02, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, 0.36)
+    .fromTo(seam, { drawSVG: "50% 50%", opacity: 0 }, { drawSVG: "0% 100%", opacity: 1, duration: 0.12, ease: "power2.out" }, 0.38)
+    .fromTo(root, { "--glow": 0 }, { "--glow": 1, duration: 0.1, ease: "power2.out" }, 0.4);
+  heads.forEach((hd, i) => tl.fromTo(hd, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.06 }, 0.5 + i * 0.03));
+  yours.forEach((li, i) => tl.fromTo(li, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.06 }, 0.54 + i * 0.06));
+  ours.forEach((li, i) => tl.fromTo(li, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.06 }, 0.57 + i * 0.06));
+  if (close) tl.fromTo(close, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.8);
+  tl.to({}, { duration: 0.08 }, 0.92);
 }
 
 /** Partner hero: the tokens run round the loop while the hero is on

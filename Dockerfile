@@ -10,12 +10,15 @@ RUN npm ci
 # Public, build-time only: the cal.com booking link gets inlined into the
 # prerendered pages.
 ARG PUBLIC_CALCOM_LINK="https://cal.eu/alpacode/30min"
+# The 15-minute call of the outreach pages; empty: the link above.
+ARG PUBLIC_CALCOM_LINK_SHORT=""
 ARG PUBLIC_UMAMI_SRC=""
 ARG PUBLIC_UMAMI_ID=""
 # Where the compartments live: the doors from the house to them.
 ARG PUBLIC_HOUSE_ORIGIN="https://alpacode.it"
 ARG PUBLIC_STUDIO_ORIGIN="https://studio.alpacode.it"
 ENV PUBLIC_CALCOM_LINK=$PUBLIC_CALCOM_LINK \
+    PUBLIC_CALCOM_LINK_SHORT=$PUBLIC_CALCOM_LINK_SHORT \
     PUBLIC_UMAMI_SRC=$PUBLIC_UMAMI_SRC \
     PUBLIC_UMAMI_ID=$PUBLIC_UMAMI_ID \
     PUBLIC_HOUSE_ORIGIN=$PUBLIC_HOUSE_ORIGIN \

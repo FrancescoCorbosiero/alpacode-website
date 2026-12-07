@@ -19,7 +19,6 @@ import type { Lang, Localized } from "../i18n/types";
    ============================================================ */
 
 export type CampaignSlug =
-  | "social-media-manager"
   | "coach-consulenti"
   | "liberi-professionisti"
   | "educatori-cinofili"
@@ -336,44 +335,6 @@ export const COPY = {
 /* ---------- The campaigns ---------- */
 
 export const CAMPAIGNS: Campaign[] = [
-  {
-    slug: "social-media-manager",
-    audience: { it: "Social media manager & creator", en: "Social media managers & creators" },
-    eyebrow: { it: "per chi vive di contenuti", en: "for people who live on content" },
-    hero: {
-      line1: { it: "Hai un pubblico.", en: "You have an audience." },
-      line2: { it: "Ti manca una casa tua.", en: "You're missing a home of your own." },
-      lede: {
-        it: "Vivi sui social, ma le piattaforme non sono tue. Un sito personale è lo spazio che controlli davvero: portfolio, contatti, link, tutto in un posto solo. Lo costruiamo noi, con dominio, hosting ed email.",
-        en: "You live on social, but the platforms aren't yours. A personal site is the space you truly control: portfolio, contacts, links, all in one place. We build it, with domain, hosting and email.",
-      },
-    },
-    heroImage: {
-      id: "social-media-manager",
-      src: unsplash("1611162617474-5b21e879e113"),
-      alt: {
-        it: "Creator che lavora ai propri contenuti sullo smartphone",
-        en: "Creator working on their content on a smartphone",
-      },
-    },
-    search: { it: "social media manager milano", en: "social media manager milan" },
-    pains: [
-      { k: { it: "Niente più «link in bio»", en: "No more “link in bio”" }, v: { it: "Un indirizzo tuo, professionale, da mettere ovunque.", en: "Your own professional address, to put everywhere." } },
-      { k: { it: "Mostra il tuo lavoro", en: "Show your work" }, v: { it: "Portfolio, collaborazioni e media kit sempre aggiornati.", en: "Portfolio, collabs and media kit always up to date." } },
-      { k: { it: "Fatti trovare dai brand", en: "Get found by brands" }, v: { it: "Chi ti cerca su Google trova te, non altri.", en: "People searching you on Google find you, not others." } },
-    ],
-    meta: {
-      title: {
-        it: "Sito per social media manager e creator, con dominio e hosting — Alpacode",
-        en: "Website for social media managers & creators, with domain and hosting — Alpacode",
-      },
-      description: {
-        it: "Il tuo spazio online personale, gestito da noi: sito, dominio, hosting ed email. Lo vedi finito prima che vada online.",
-        en: "Your personal online space, managed by us: site, domain, hosting and email. You see it finished before it goes live.",
-      },
-    },
-    portal: { it: "Il sito per social media manager e creator.", en: "The site for social media managers and creators." },
-  },
   {
     slug: "coach-consulenti",
     audience: { it: "Coach, consulenti & formatori", en: "Coaches, consultants & trainers" },

@@ -32,6 +32,7 @@ services:
       args:
         # Inlined at build time (PUBLIC_ = client-side).
         PUBLIC_CALCOM_LINK: "${PUBLIC_CALCOM_LINK:-https://cal.eu/alpacode/30min}"
+        PUBLIC_CALCOM_LINK_SHORT: "${PUBLIC_CALCOM_LINK_SHORT:-}"
         PUBLIC_UMAMI_SRC: "${PUBLIC_UMAMI_SRC:-}"
         PUBLIC_UMAMI_ID: "${PUBLIC_UMAMI_ID:-}"
         PUBLIC_HOUSE_ORIGIN: "https://${SITE_DOMAIN:-alpacode.it}"

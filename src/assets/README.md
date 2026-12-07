@@ -60,7 +60,6 @@ Unsplash hotlinkata.
 
 | File | Landing |
 |------|---------|
-| `campaigns/social-media-manager.<ext>` | /offerta/social-media-manager |
 | `campaigns/coach-consulenti.<ext>`     | /offerta/coach-consulenti |
 | `campaigns/liberi-professionisti.<ext>`| /offerta/liberi-professionisti |
 | `campaigns/educatori-cinofili.<ext>`   | /offerta/educatori-cinofili |

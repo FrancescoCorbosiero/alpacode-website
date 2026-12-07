@@ -35,6 +35,15 @@ export const CAL_EMBED_JS =
     ? "https://app.cal.com/embed/embed.js"
     : `${CAL_ORIGIN}/embed/embed.js`);
 
+/**
+ * The short call (15 minutes) the outreach pages offer
+ * (/social-media-manager): its own event, PUBLIC_CALCOM_LINK_SHORT (a
+ * full URL or "username/event" on the same instance). Until it's set,
+ * the usual booking link.
+ */
+const RAW_SHORT = (import.meta.env.PUBLIC_CALCOM_LINK_SHORT ?? "").trim();
+export const CAL_LINK_SHORT = RAW_SHORT ? parseCal(RAW_SHORT).link : parsed.link;
+
 export const CAL_NAMESPACE = "call";
 
 /** Layout passed to every embed (square, editorial — matches the design). */

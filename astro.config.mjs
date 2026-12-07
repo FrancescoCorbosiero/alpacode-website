@@ -26,6 +26,10 @@ export default defineConfig({
     '/en/lavori/sm-luxury-chauffeur': '/en/lavori/transfer-luxury-driver/',
     '/lavori/edizioni-rosi': '/lavori/',
     '/en/lavori/edizioni-rosi': '/en/lavori/',
+    // The SMM campaign became /social-media-manager (the page for
+    // freelance SMMs): links to the old offer land there.
+    '/offerta/social-media-manager': '/social-media-manager/',
+    '/en/offerta/social-media-manager': '/en/social-media-manager/',
   },
   markdown: {
     shikiConfig: {

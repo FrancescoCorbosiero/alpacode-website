@@ -1,13 +1,19 @@
 ---
-/* /social-media-manager — copy in data/smm-landing.ts (the audience
-   from the social-media-manager campaign). The mirror's typing
-   is lib/landing/mirror.ts; its links moving into the site and the
-   rented-land notifications are scenes (lib/landing/scenes.ts). */
+/* /social-media-manager — copy in data/smm-landing.ts. For freelance
+   SMMs: we are the tech team behind them, white label. The page's own
+   move is the puzzle (lib/landing/scenes.ts, "puzzle"): their piece and
+   ours slide together on the scroll, the seam lights up, and each side
+   says what it takes on. The rest is the kit's: the client's message
+   arriving (chat), the two ways out struck through by the pen, the
+   thesis lighting up (scrub), the services alternating in. */
 import "../../styles/landing.css";
+import { Image } from "astro:assets";
 import type { Lang } from "../../i18n/types";
-import { smmLanding, SMM_CAMPAIGN } from "../../data/smm-landing";
-import { COPY, VARIANTS, t } from "../../data/campaigns";
+import { smmLanding } from "../../data/smm-landing";
 import { portals } from "../../data/audiences";
+import { business } from "@shared/data/business";
+import puzzleImg from "../../assets/landing/smm-puzzle.webp";
+import BookCall from "../BookCall.astro";
 import Mark from "./Mark.astro";
 import Hand from "./Hand.astro";
 import Lines from "./Lines.astro";
@@ -20,78 +26,46 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = smmLanding[lang];
-const camp = SMM_CAMPAIGN;
 const h = c.hero;
-const m = c.mirror;
-
-/* The mirror's first paint, from the placeholder name (lib/landing/mirror.ts
-   does the same as you type). */
-const slugify = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "")
-    .slice(0, 24);
-const initialsOf = (s: string) =>
-  s
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
-const defName = m.inputPlaceholder;
-const defSlug = slugify(defName);
-const mailbox = lang === "it" ? "ciao" : "hi";
-
-// The links of the mirror, in the house's blues.
-const TINTS = ["#3b72e9", "#8fb0f5", "#2756c2", "#5b8af0", "#c7d6fa", "#1f4fbf"];
+const p = c.problem;
+const z = c.puzzle;
+const g = c.guarantees;
+const f = c.final;
 const band = `${c.band.join(" · ")} · `;
+const wa = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(f.whatsappText)}`;
+const mail = `mailto:${business.email}?subject=${encodeURIComponent(f.emailSubject)}`;
+
+/* The puzzle: a 560×340 board. Your piece (0–344) has the knob on its
+   right, ours (280–560) the socket it fits; each has a tab on top and a
+   slot below, so they read as pieces. The seam is their shared edge. */
+const KNOB = "C 300 158, 292 132, 316 132 C 340 132, 344 158, 344 190 C 344 222, 340 248, 316 248 C 292 248, 300 222, 280 222";
+const tab = (cx: number) => `L${cx - 20} 40 C ${cx - 6} 40, ${cx - 30} 2, ${cx} 2 C ${cx + 30} 2, ${cx + 6} 40, ${cx + 20} 40`;
+const slot = (cx: number) => `L${cx + 20} 338 C ${cx + 6} 338, ${cx + 30} 300, ${cx} 300 C ${cx - 30} 300, ${cx - 6} 338, ${cx - 20} 338`;
+const YOU = `M2 40 ${tab(140)} L280 40 L280 158 ${KNOB} L280 338 ${slot(140)} L2 338 Z`;
+const US = `M0 40 ${tab(150)} L278 40 L278 338 ${slot(150)} L0 338 L0 222 C 20 222, 12 248, 36 248 C 60 248, 64 222, 64 190 C 64 158, 60 132, 36 132 C 12 132, 20 158, 0 158 Z`;
+const SEAM = `M280 40 L280 158 ${KNOB} L280 338`;
 ---
 
 <div class="lnd lnd--smm">
   {/* ---------- Hero ---------- */}
-  <section class="lnd-plate lnd-plate--print lnd-hero" data-hero>
-    <div class="lnd-crop" aria-hidden="true"></div>
+  <section class="lnd-plate lnd-hero lnd-smm-hero" data-hero>
     <div class="lnd-wrap">
       <Hand kicker><span data-intro style="--i:0">{h.kicker}</span></Hand>
       <h1 class="lnd-display">
         {h.lines.map((l, i) => <span style={`--i:${i}`}>{l}</span>)}
-        <span class="lnd-ac" style={`--i:${h.lines.length}`}><Mark kind="underline">{h.accent.replace(/\?$/, "")}</Mark>?</span>
+        <span class="lnd-ac" style={`--i:${h.lines.length}`}><Mark kind="highlight">{h.accent.replace(/\.$/, "")}</Mark>.</span>
       </h1>
       <div class="lnd-hero-row">
         <div class="lnd-hero-copy">
           <p class="lnd-lede" data-intro style="--i:3">{h.lede}</p>
           <div class="lnd-actions" data-intro style="--i:4">
-            <a class="btn btn-ac btn-lg" href="#parliamone" data-magnetic>{h.cta} <span class="arrow">→</span></a>
-            <a class="lnd-link" href="#specchio">{h.alt} <span aria-hidden="true">↓</span></a>
+            <BookCall lang={lang} label={h.cta} journey="smm-hero" class="btn-ac btn-lg" short />
+            <a class="lnd-link" href="#come-funziona">{h.alt} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="lnd-hero-machine lnd-feedbox" aria-hidden="true">
-          <div class="lnd-feedphone">
-            <div class="lnd-feed-me">
-              <span class="lnd-feed-avatar">{initialsOf(defName)}</span>
-              <span>
-                <b>{h.me}</b>
-                <small>0 post</small>
-              </span>
-            </div>
-            <div class="lnd-feed-window">
-              <ul class="lnd-feed">
-                {
-                  [...h.feed, ...h.feed].map((handle, i) => (
-                    <li class="lnd-post">
-                      <span class="lnd-post-who">{handle}</span>
-                      <i style={`--t:${TINTS[i % TINTS.length]}`} />
-                      <span class="lnd-post-likes">♥ {(1.2 + (i % 6) * 0.7).toFixed(1).replace(".", lang === "it" ? "," : ".")}K</span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
-          </div>
-          <Hand class="lnd-feed-note" arrow="left">{h.note}</Hand>
-        </div>
+        <figure class="lnd-hero-machine lnd-smm-photo">
+          <Image src={puzzleImg} alt={h.imgAlt} widths={[540, 820, 1071]} sizes="(max-width: 1024px) 92vw, 46vw" loading="eager" fetchpriority="high" data-tilt />
+        </figure>
       </div>
     </div>
   </section>
@@ -101,140 +75,77 @@ const band = `${c.band.join(" · ")} · `;
     <span class="lnd-band-line lnd-band-line--out" data-kinetic-line="-1" aria-hidden="true">{band.repeat(3)}</span>
   </section>
 
-  {/* ---------- The mirror ---------- */}
-  <section class="lnd-plate lnd-mirror" id="specchio" data-mirror data-tld={m.tld} data-mailbox={mailbox} data-fallback={defName}>
-    <div class="lnd-wrap">
-      <div class="lnd-mirror-head">
-        <h2 class="lnd-title lnd-title--md" data-split><Lines text={m.title} /></h2>
-        <div>
-          <p class="lnd-lede" data-reveal>{m.lede}</p>
-          <label class="lnd-try">
-            <span>{m.inputLabel}</span>
-            <input type="text" maxlength="26" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder={m.inputPlaceholder} data-mirror-name />
-          </label>
+  {/* ---------- The problem: the message they know ---------- */}
+  <section class="lnd-plate lnd-ask">
+    <div class="lnd-wrap lnd-ask-grid">
+      <div class="lnd-ask-copy">
+        <Hand kicker>{p.kicker}</Hand>
+        <h2 class="lnd-title" data-split><Lines text={p.title} /></h2>
+        <p class="lnd-lede" data-reveal>{p.lede}</p>
+        <ul class="lnd-roads">
+          {p.roads.map((r, i) => (
+            <li data-reveal><Mark kind="strike" tone="ink" delay={0.3 + i * 0.35}>{r}</Mark></li>
+          ))}
+        </ul>
+        <p class="lnd-ask-turn" data-reveal><Mark kind="underline" delay={1}>{p.turn}</Mark></p>
+      </div>
+      <div class="lnd-ask-phone" aria-hidden="true">
+        <div class="lnd-ask-screen" data-chat>
+          <span class="lnd-ask-from">{p.from}<small>{p.time}</small></span>
+          <p class="lnd-ask-bubble" data-chat-bubble>{p.message}</p>
         </div>
       </div>
-      <div class="lnd-mirror-stage" data-scene="mirror">
-        <div class="lnd-mirror-col">
-          <span class="lnd-mirror-tag">{m.leftTag}</span>
-          <div class="lnd-bio" aria-hidden="true">
-            <div class="lnd-bio-avatar"><span data-m-initials>{initialsOf(defName)}</span></div>
-            <div class="lnd-bio-handle" data-m-handle>@{defSlug}</div>
-            <div class="lnd-bio-sub">{m.leftBio}</div>
-            <div class="lnd-bio-links">{m.leftLinks.map((l) => <span class="lnd-bio-link">{l}</span>)}</div>
-          </div>
-          <p class="lnd-mirror-foot">{m.leftFoot}</p>
-        </div>
-        <div class="lnd-mirror-plus" aria-hidden="true">+</div>
-        <div class="lnd-mirror-col">
-          <span class="lnd-mirror-tag lnd-mirror-tag--own">{m.rightTag}</span>
-          <div class="lnd-browser" aria-hidden="true">
-            <div class="lnd-browser-bar">
-              <i></i><i></i><i></i>
-              <span>https://<strong data-m-domain>{defSlug}{m.tld}</strong></span>
-            </div>
-            <div class="lnd-site">
-              <div class="lnd-site-top">
-                <span class="lnd-site-brand" data-m-name-short>{defName.split(/\s+/)[0]}</span>
-                <nav class="lnd-site-nav">{m.rightNav.map((n) => <span data-fly>{n}</span>)}</nav>
-              </div>
-              <div class="lnd-site-name" data-m-name>{defName}</div>
-              <div class="lnd-site-role">{m.rightRole}</div>
-              <div class="lnd-site-stats">
-                {
-                  m.rightStats.map((s) => (
-                    <div data-fly>
-                      <b>{s.v}</b>
-                      <span>{s.k}</span>
-                    </div>
-                  ))
-                }
-              </div>
-              <div class="lnd-site-tiles">{m.rightTiles.map((tile) => <span data-fly>{tile}</span>)}</div>
-              <div class="lnd-site-foot">
-                <span class="lnd-site-btn" data-fly>{m.rightCta} →</span>
-                <span class="lnd-site-mail">{mailbox}@<span data-m-domain>{defSlug}{m.tld}</span></span>
-              </div>
-            </div>
-          </div>
-          <p class="lnd-mirror-foot lnd-mirror-foot--own">{m.rightFoot}</p>
-        </div>
-      </div>
-      <p class="lnd-mirror-caption">
-        <Hand arrow="right">{m.caption}</Hand>
-        <a class="lnd-link" href="#parliamone">{h.cta} →</a>
-      </p>
     </div>
   </section>
 
-  {/* ---------- Rented land ---------- */}
-  <section class="lnd-scene lnd-rent lnd-plate--ink" data-scene="rent" style="--len:3">
+  {/* ---------- The solution: the puzzle ---------- */}
+  <section class="lnd-scene lnd-puzzle lnd-plate--paper-2" data-scene="puzzle" style="--len:2.4">
     <div class="lnd-stage" data-scene-stage>
-      <div class="lnd-wrap lnd-rent-grid">
-        <div class="lnd-rent-copy">
-          <Hand kicker>{c.rent.kicker}</Hand>
-          <h2 class="lnd-title lnd-title--md"><Lines text={c.rent.title} /></h2>
-          <div class="lnd-beats" data-scene-beats>
-            {
-              c.rent.beats.map((b) => (
-                <div class="lnd-beat" data-scene-beat>
-                  <h3 class="lnd-sub">{b.t}</h3>
-                  <p class="lnd-body">{b.d}</p>
-                </div>
-              ))
-            }
+      <div class="lnd-wrap lnd-puzzle-wrap">
+        <div class="lnd-puzzle-head">
+          <Hand kicker>{z.kicker}</Hand>
+          <h2 class="lnd-title lnd-title--md"><Lines text={z.title} /></h2>
+          <p class="lnd-lede lnd-aside-sm" data-scene-aside>{z.lede}</p>
+        </div>
+        <div class="lnd-pz-body">
+          <div class="lnd-pz-board" aria-hidden="true">
+            <div class="lnd-pz lnd-pz--you">
+              <svg viewBox="0 0 344 340"><path d={YOU}></path></svg>
+              <span class="lnd-pz-label"><b>{z.you.k}</b><small>{z.you.sub}</small></span>
+            </div>
+            <div class="lnd-pz lnd-pz--us">
+              <svg viewBox="0 0 280 340"><path d={US}></path></svg>
+              <span class="lnd-pz-label"><b>{z.us.k}</b><small>{z.us.sub}</small></span>
+            </div>
+            <svg class="lnd-pz-seam" viewBox="0 0 560 340"><path d={SEAM}></path></svg>
+          </div>
+          <div class="lnd-pz-lists">
+            <div class="lnd-pz-list lnd-pz-list--you">
+              <h3>{z.you.k}</h3>
+              <ul>{z.you.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+            <div class="lnd-pz-list lnd-pz-list--us">
+              <h3>{z.us.k}</h3>
+              <ul>{z.us.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
           </div>
         </div>
-        <div class="lnd-lock" aria-hidden="true">
-          <div class="lnd-lock-time">9:41</div>
-          <ul class="lnd-notes">
-            {
-              c.rent.notes.map((n) => (
-                <li class="lnd-note">
-                  <span class="lnd-note-app">{n.app}</span>
-                  <span class="lnd-note-text">{n.text}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <p class="lnd-pz-close">{z.close}</p>
       </div>
       <div class="lnd-progress" data-scene-progress aria-hidden="true"></div>
     </div>
   </section>
 
-  {/* ---------- The offer ---------- */}
-  <section class="lnd-plate lnd-plate--paper-2 lnd-offer" id="offerta">
-    <div class="lnd-wrap lnd-offer-grid">
-      <div class="lnd-offer-copy">
-        <h2 class="lnd-title" data-split><Lines text={c.offer.title} /></h2>
-        <p class="lnd-lede lnd-offer-blurb" data-reveal>{c.offer.blurb}</p>
-        <p class="lnd-body lnd-offer-why" data-reveal>{c.offer.why}</p>
-      </div>
-      <div class="lnd-sheet-wrap">
-        <article class="lnd-sheet">
-          <header class="lnd-sheet-head">
-            <span>{t(COPY.proposal, lang)}</span>
-            <span>{t(camp.audience, lang)}</span>
-          </header>
-          <h3 class="lnd-sheet-title">{t(VARIANTS[0].headline, lang)}</h3>
-          <p class="lnd-sheet-note">{c.offer.note}</p>
-          <p class="lnd-sheet-k">{c.offer.includesLabel}</p>
-          <ul class="lnd-sheet-list">{c.offer.includes.map((it) => <li>{it}</li>)}</ul>
-          <a class="btn btn-ac" href="#parliamone">{c.offer.cta} <span class="arrow">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="lnd-plate lnd-steps-plate">
+  {/* ---------- How it works ---------- */}
+  <section class="lnd-plate lnd-steps-plate" id="come-funziona">
     <div class="lnd-wrap">
       <h2 class="lnd-title" data-split><Lines text={c.steps.title} /></h2>
-      <ol class="lnd-track lnd-track--3">
+      <ol class="lnd-track lnd-track--3 lnd-smm-track">
         {
-          c.steps.items.map((s) => (
+          c.steps.items.map((s, i) => (
             <li class="lnd-track-step" data-reveal>
               <span class="lnd-track-dot" aria-hidden="true" />
+              <span class="lnd-smm-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <h3 class="lnd-sub">{s.t}</h3>
               <p class="lnd-body">{s.d}</p>
             </li>
@@ -244,25 +155,124 @@ const band = `${c.band.join(" · ")} · `;
     </div>
   </section>
 
-  <Objections title={c.qa.title} items={c.qa.items} variant="chat" />
+  {/* ---------- The three guarantees ---------- */}
+  <section class="lnd-plate lnd-plate--print lnd-vows" id="garanzie">
+    <div class="lnd-wrap">
+      <Hand kicker>{g.kicker}</Hand>
+      <h2 class="lnd-title" data-split><Lines text={g.title} /></h2>
+      <ol class="lnd-vow-list">
+        {
+          g.items.map((it, i) => (
+            <li class="lnd-vow" data-reveal>
+              <span class="lnd-vow-n" aria-hidden="true">{i + 1}</span>
+              <h3 class="lnd-vow-t">{it.t}</h3>
+              <p class="lnd-vow-d">{it.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="lnd-vow-cta" data-reveal>
+        <BookCall lang={lang} label={g.cta} journey="smm-guarantees" class="btn-line btn-lg" short />
+        <span>{g.note}</span>
+      </div>
+    </div>
+  </section>
+
+  {/* ---------- What you can offer ---------- */}
+  <section class="lnd-plate lnd-who lnd-smm-offer">
+    <div class="lnd-wrap">
+      <div class="lnd-who-head">
+        <div>
+          <Hand kicker>{c.services.kicker}</Hand>
+          <h2 class="lnd-title" data-split><Lines text={c.services.title} /></h2>
+        </div>
+        <p class="lnd-lede" data-reveal>{c.services.lede}</p>
+      </div>
+      <ul class="lnd-trades" data-alternate>
+        {
+          c.services.items.map((s) => (
+            <li class="lnd-trade">
+              <span class="lnd-trade-t">{s.t}</span>
+              <span class="lnd-trade-d">{s.d}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="lnd-body lnd-smm-offer-note" data-reveal>{c.services.note}</p>
+    </div>
+  </section>
+
+  {/* ---------- Why now ---------- */}
+  <section class="lnd-plate lnd-plate--paper-2 lnd-thesis">
+    <div class="lnd-wrap">
+      <Hand kicker>{c.now.kicker}</Hand>
+      <p class="lnd-thesis-lead" data-scrub>{c.now.lead}</p>
+      <p class="lnd-lede lnd-thesis-body" data-reveal>{c.now.body}</p>
+    </div>
+  </section>
+
+  {/* ---------- Who it's for, and who it isn't ---------- */}
+  <section class="lnd-plate lnd-fit">
+    <div class="lnd-wrap">
+      <div class="lnd-fit-head">
+        <h2 class="lnd-title" data-split><Lines text={c.fit.title} /></h2>
+        <p class="lnd-lede" data-reveal>{c.fit.lede}</p>
+      </div>
+      <div class="lnd-fit-cols">
+        <div class="lnd-fit-col lnd-fit-col--yes" data-reveal>
+          <h3 class="lnd-fit-k">{c.fit.yes.k}</h3>
+          <ul>{c.fit.yes.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+        <div class="lnd-fit-col lnd-fit-col--no" data-reveal>
+          <h3 class="lnd-fit-k">{c.fit.no.k}</h3>
+          <ul>{c.fit.no.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Objections title={c.qa.title} items={c.qa.items} />
+
+  {/* ---------- The call ---------- */}
+  <section class="lnd-plate lnd-plate--ink lnd-smm-final" id="call">
+    <div class="lnd-wrap lnd-smm-final-grid">
+      {/* A quarter of an hour, drawing itself on the dial. */}
+      <div class="lnd-quarter" aria-hidden="true">
+        <svg class="lnd-quarter-dial" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="88"></circle>
+          {Array.from({ length: 12 }, (_, i) => <line x1="100" y1="6" x2="100" y2={i % 3 ? 14 : 20} transform={`rotate(${i * 30} 100 100)`} />)}
+        </svg>
+        <svg class="lnd-quarter-arc" viewBox="0 0 200 200" data-draw="1.4"><path d="M100 12 A 88 88 0 0 1 188 100"></path></svg>
+        <span class="lnd-quarter-n">15'</span>
+      </div>
+      <div class="lnd-smm-final-copy">
+      <h2 class="lnd-display lnd-smm-final-t" data-split><Lines text={f.title} /></h2>
+      <p class="lnd-lede" data-reveal>{f.lede}</p>
+      <div class="lnd-actions" data-reveal>
+        <BookCall lang={lang} label={f.cta} journey="smm-final" class="btn-ac btn-lg" short />
+      </div>
+      <p class="lnd-smm-alt" data-reveal>
+        <span>{f.or}</span>
+        <a class="lnd-link" href={wa} target="_blank" rel="noopener" data-journey="smm-whatsapp">{f.whatsapp} <span aria-hidden="true">↗</span></a>
+        <a class="lnd-link" href={mail} data-journey="smm-email">{f.email}</a>
+      </p>
+      </div>
+    </div>
+  </section>
 
   <LeadForm
     lang={lang}
-    campaign="smm-landing"
-    audience={t(camp.audience, lang)}
-    topic={`Offerta · ${t(camp.audience, lang)}`}
+    campaign="smm-partner"
+    audience={lang === "it" ? "Social media manager" : "Social media managers"}
+    topic={lang === "it" ? "Collaborazione SMM" : "SMM partnership"}
     title={c.lead.title}
     lede={c.lead.lede}
     phone
     company={c.lead.company}
     message={c.lead.message}
+    id="scrivici"
   />
 
-  <Portals title={c.portalsTitle} items={portals(["partner", "learning", "collabora-con-noi"], lang)} />
+  <Portals title={c.portalsTitle} items={portals(["partner", "collabora-con-noi", "learning"], lang)} />
 </div>
 
-<script>
-  import "../../lib/landing/mirror";
-  import "../../lib/landing/offer";
-  import "../../lib/landing/formula";
-</script>

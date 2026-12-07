@@ -58,7 +58,7 @@ work (`Proof.astro`) lead back to alpacode.it.
 | The audiences of the campaigns: small businesses, professionals, coaches, educators, wellness | `/offerta/*` (`src/data/campaigns.ts`) | a site at a yearly fee, said in the house's voice | the landing's form |
 | People who build sites (developers, web designers) | `/per-chi-fa-siti/` (hosting, AI) | the codebase, the course, 1:1 | the form |
 | Agencies | `/partner` | the three models (refer, resell, swap) | the application |
-| Social media managers and creators | `/social-media-manager` | their brand on their own domain | the form |
+| Freelance social media managers | `/social-media-manager` (linked from the outreach emails) | the tech team behind them, white label: a fixed rate, their margin, the client stays theirs | a 15-minute call, WhatsApp, the form |
 | People who know someone | `/voucher` (+ `/nuova-attivita`) | the referral program | their link |
 | People who want to be seen, remembered, chosen | studio.alpacode.it | social, brand, UX, campaigns, SEO; the packages | the form, a package |
 | People who want to do it themselves | studio `/prodotti` | the site guide (22 €, + marketing module 48 €), the crash course *AI al lavoro* | the checkout |

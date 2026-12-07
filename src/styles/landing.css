@@ -3117,7 +3117,9 @@ body:has(.lnd) {
 }
 
 /* ============================================================
-   SMM (/social-media-manager) — the house's blue.
+   SMM (/social-media-manager) — the house's blue. For freelance
+   social media managers: the puzzle (their piece and ours), the
+   client's message, the three guarantees.
    ============================================================ */
 .lnd--smm {
   --ac: #8fb0f5;
@@ -3125,406 +3127,526 @@ body:has(.lnd) {
   --ac-on: #0b0e14;
   --ac-soft: rgba(59, 114, 233, 0.24);
 }
-/* Hero machine: a feed of everyone else's brands. */
-.lnd-feedbox {
-  display: grid;
-  justify-items: end;
-}
-.lnd-feedphone {
-  width: min(100%, 300px);
-  margin-top: -40px;
-  padding: 12px;
-  border-radius: 34px;
+.lnd--smm .lnd-hero .btn-ac {
   background: var(--lnd-ink);
-  box-shadow: 0 34px 60px -30px rgba(3, 10, 30, 0.7);
-  transform: rotate(3deg);
+  border-color: var(--lnd-ink);
+  color: var(--lnd-paper);
 }
-.lnd-feed-me {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 14px 12px;
-  border-radius: 22px 22px 0 0;
-  background: #fff;
-  color: var(--lnd-ink);
-  border-bottom: 1px solid var(--lnd-paper-2);
+
+/* Hero: the two pieces, the owner's picture (cut out of its paper:
+   only the pieces and their shadow stand on the facade). */
+.lnd-smm-photo {
+  margin: 0;
 }
-.lnd-feed-avatar {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2px dashed var(--lnd-mute);
-  font-weight: 800;
-  font-size: 13px;
-  color: var(--lnd-mute);
+/* On a wide screen the pieces stand beside the headline, the copy
+   under it. */
+@media (min-width: 1025px) {
+  .lnd-smm-hero .lnd-wrap {
+    position: relative;
+  }
+  .lnd-smm-hero .lnd-hero-row {
+    grid-template-columns: minmax(0, 0.52fr);
+  }
+  .lnd-smm-photo {
+    position: absolute;
+    right: calc(var(--lnd-gutter) - 1vw);
+    top: 12%;
+    width: 44%;
+  }
 }
-.lnd-feed-me b {
+.lnd-smm-photo img {
   display: block;
-  font-size: 14px;
+  width: 100%;
+  height: auto;
 }
-.lnd-feed-me small {
-  font-size: 12px;
-  color: var(--lnd-mute);
+
+/* The problem: the message they know, the two ways out struck through. */
+.lnd-ask-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(36px, 6vw, 112px);
+  align-items: center;
 }
-.lnd-feed-window {
-  height: 330px;
-  overflow: hidden;
-  border-radius: 0 0 22px 22px;
-  background: #fff;
+.lnd-ask-copy .lnd-title {
+  margin-bottom: clamp(18px, 2vw, 28px);
 }
-.lnd-feed {
+.lnd-roads {
   list-style: none;
-  margin: 0;
-  padding: 10px 12px;
-  display: grid;
-  gap: 12px;
+  margin: clamp(26px, 3vw, 40px) 0 0;
+  padding: 0;
+  border-top: 2px solid var(--lnd-ink);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .lnd-feed {
-    animation: lnd-feed 18s linear infinite;
-  }
-}
-@keyframes lnd-feed {
-  to {
-    transform: translateY(-50%);
-  }
-}
-.lnd-post {
-  display: grid;
-  gap: 6px;
-  color: var(--lnd-ink);
-}
-.lnd-post-who {
-  font-weight: 800;
-  font-size: 12.5px;
-}
-.lnd-post i {
-  display: block;
-  height: 120px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 60%),
-    var(--t);
-}
-.lnd-post-likes {
-  font-size: 12px;
-  font-weight: 700;
-  color: #e0245e;
-}
-.lnd-feed-note {
-  margin: 14px 10% 0 0;
-}
-
-/* The mirror. */
-.lnd-mirror-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px 64px;
-  align-items: end;
-  margin-bottom: clamp(40px, 5vw, 72px);
-}
-.lnd-try {
-  display: grid;
-  gap: 8px;
-  margin-top: 26px;
-  font-weight: 700;
-  font-size: 14px;
-}
-.lnd-try input {
-  font: inherit;
-  font-family: var(--display);
-  font-size: clamp(26px, 2.8vw, 40px);
-  letter-spacing: -0.02em;
-  padding: 8px 0 12px;
-  border: 0;
-  border-bottom: 3px solid var(--lnd-ink);
-  background: transparent;
-  color: var(--lnd-ink);
-}
-.lnd-try input:focus {
-  outline: none;
-  border-bottom-color: var(--ac);
-}
-.lnd-mirror-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.42fr) auto minmax(0, 1fr);
-  gap: clamp(16px, 2.4vw, 36px);
-  align-items: center;
-}
-.lnd-mirror-col {
-  display: grid;
-  gap: 12px;
-}
-.lnd-mirror-tag {
-  justify-self: start;
-  padding: 7px 12px;
-  font-weight: 800;
-  font-size: 13px;
-  background: var(--lnd-paper-2);
-}
-.lnd-mirror-tag--own {
-  background: var(--ac);
-  color: var(--ac-on);
-}
-.lnd-mirror-plus {
-  font-family: var(--display);
-  font-size: 46px;
-  color: var(--ac-ink);
-}
-.lnd-mirror-foot {
-  margin: 0;
-  font-size: 15px;
-  color: var(--lnd-mute);
-}
-.lnd-mirror-foot--own {
-  color: var(--lnd-ink);
-  font-weight: 700;
-}
-.lnd-bio {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  padding: 26px 20px 30px;
-  border-radius: 28px;
-  background: var(--lnd-ink);
-  color: var(--lnd-paper);
-}
-.lnd-bio-avatar {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #3b72e9, #8fb0f5);
-  font-weight: 800;
-  color: var(--lnd-ink);
-}
-.lnd-bio-handle {
-  font-weight: 800;
-}
-.lnd-bio-sub {
-  font-size: 12.5px;
-  opacity: 0.7;
-  margin-bottom: 6px;
-}
-.lnd-bio-links {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-}
-.lnd-bio-link {
-  padding: 11px;
-  border: 1px solid rgba(240, 243, 249, 0.3);
-  border-radius: 999px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-}
-.lnd-browser {
-  background: #fff;
-  border: 2px solid var(--lnd-ink);
-  box-shadow: 10px 10px 0 var(--ac);
-}
-.lnd-browser-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-bottom: 2px solid var(--lnd-ink);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  color: var(--lnd-mute);
-}
-.lnd-browser-bar i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--lnd-paper-3);
-}
-.lnd-browser-bar span {
-  margin-left: 8px;
-}
-.lnd-browser-bar strong {
-  color: var(--lnd-ink);
-}
-.lnd-site {
-  padding: clamp(18px, 2.4vw, 32px);
-  color: var(--lnd-ink);
-}
-.lnd-site-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 26px;
-}
-.lnd-site-brand {
-  font-family: var(--display);
-  font-size: 16px;
-}
-.lnd-site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.lnd-site-name {
-  font-family: var(--display);
-  font-size: clamp(32px, 4vw, 60px);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-}
-.lnd-site-role {
-  margin: 8px 0 22px;
-  font-weight: 700;
-  color: var(--ac-ink);
-}
-.lnd-site-stats {
-  display: flex;
-  gap: 24px;
-  padding: 12px 0;
-  margin-bottom: 18px;
-  border-top: 1px solid var(--lnd-rule);
+.lnd-roads li {
+  padding: 16px 0;
   border-bottom: 1px solid var(--lnd-rule);
+  font-weight: 700;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.35;
+  color: var(--lnd-ink-2);
 }
-.lnd-site-stats b {
-  display: block;
+.lnd-ask-turn {
+  margin: clamp(22px, 2.6vw, 34px) 0 0;
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 20px;
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.1;
 }
-.lnd-site-stats span {
-  font-size: 12px;
-  color: var(--lnd-mute);
-}
-.lnd-site-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.lnd-site-tiles span {
-  display: flex;
-  align-items: flex-end;
-  min-height: 92px;
-  padding: 10px;
-  background: var(--lnd-paper-2);
-  font-weight: 700;
-  font-size: 13px;
-}
-.lnd-site-tiles span:first-child {
-  background: var(--ac-soft);
-}
-.lnd-site-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.lnd-site-btn {
-  padding: 10px 14px;
-  background: var(--lnd-ink);
-  color: var(--lnd-paper);
-  font-weight: 700;
-  font-size: 13px;
-}
-.lnd-site-mail {
-  font-size: 12.5px;
-  color: var(--lnd-mute);
-}
-.lnd-mirror-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  margin: clamp(32px, 4vw, 48px) 0 0;
-}
-
-/* Rented land: the lock screen fills up. */
-.lnd-rent {
-  color: var(--lnd-on-print);
-}
-.lnd-rent-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 5vw, 96px);
-  align-items: center;
-  width: 100%;
-}
-.lnd-rent-copy .lnd-title {
-  margin-bottom: clamp(26px, 3.4vw, 44px);
-}
-.lnd-rent .lnd-beat .lnd-sub {
-  margin-bottom: 10px;
-  color: var(--ac);
-}
-.lnd-lock {
+.lnd-ask-phone {
   justify-self: center;
   width: min(100%, 360px);
-  min-height: 520px;
-  padding: 40px 18px 28px;
-  border-radius: 40px;
-  background:
-    radial-gradient(120% 70% at 30% 0%, rgba(59, 114, 233, 0.35), transparent 60%),
-    linear-gradient(180deg, #1d2142, #0b0e14);
-  box-shadow:
-    inset 0 0 0 10px #050608,
-    0 40px 70px -40px rgba(0, 0, 0, 0.8);
+  padding: 14px;
+  background: var(--lnd-ink);
+  box-shadow: 0 30px 60px -30px rgba(11, 14, 20, 0.55);
 }
-.lnd-lock-time {
-  text-align: center;
-  font-family: var(--sans);
+.lnd-ask-screen {
+  --chat-typing-top: 64px;
+  --chat-typing-right: calc(100% - 82px);
+  --chat-typing-bg: #ffffff;
+  min-height: 300px;
+  padding: 22px 18px;
+  background: var(--lnd-paper);
+}
+.lnd-ask-from {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lnd-rule);
+  font-weight: 800;
+  font-size: 14px;
+}
+.lnd-ask-from small {
   font-weight: 600;
-  font-size: 64px;
-  letter-spacing: -0.02em;
-  margin-bottom: 26px;
+  color: var(--lnd-mute);
 }
-.lnd-notes {
+.lnd-ask-bubble {
+  max-width: 88%;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid var(--lnd-rule);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  transform-origin: 0% 0%;
+}
+
+/* The solution: the puzzle. The board is 560×340: your piece 0–344
+   (with the knob), ours 280–560 (with the socket); the seam lights up
+   where they meet (--glow, scrubbed by the scene; 1 at rest). */
+.lnd-puzzle {
+  --glow: 1;
+}
+.lnd-puzzle-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "head body" "close body";
+  gap: clamp(20px, 3vw, 48px) clamp(32px, 5vw, 88px);
+  align-items: center;
+  width: 100%;
+}
+.lnd-puzzle-head {
+  grid-area: head;
+  align-self: end;
+}
+.lnd-puzzle-head .lnd-title {
+  margin-bottom: 16px;
+}
+.lnd-pz-body {
+  grid-area: body;
+  display: grid;
+  gap: clamp(20px, 2.6vw, 36px);
+}
+.lnd-pz-board {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 560 / 340;
+  container-type: inline-size;
+}
+.lnd-pz {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+.lnd-pz--you {
+  left: 0;
+  width: calc(344 / 560 * 100%);
+  z-index: 1;
+}
+.lnd-pz--us {
+  left: 50%;
+  width: 50%;
+}
+.lnd-pz svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lnd-pz path {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lnd-pz--you path {
+  fill: #ffffff;
+  stroke: var(--lnd-ink);
+}
+.lnd-pz--us path {
+  fill: #3b72e9;
+  stroke: #2756c2;
+}
+.lnd-pz-label {
+  position: absolute;
+  top: 56%;
+  display: grid;
+  gap: 2px;
+  transform: translateY(-50%);
+}
+.lnd-pz--you .lnd-pz-label {
+  left: 9%;
+  color: var(--lnd-ink);
+}
+.lnd-pz--us .lnd-pz-label {
+  left: 30%;
+  color: #ffffff;
+}
+.lnd-pz-label b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 10cqi;
+  line-height: 1;
+}
+.lnd-pz--us .lnd-pz-label b {
+  font-size: 6.4cqi;
+}
+.lnd-pz-label small {
+  font-family: var(--hand);
+  font-size: 5cqi;
+  line-height: 1;
+}
+.lnd-pz-seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 2;
+  pointer-events: none;
+}
+.lnd-pz-seam path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 calc(var(--glow) * 6px) #8fb0f5) drop-shadow(0 0 calc(var(--glow) * 16px) rgba(59, 114, 233, 0.9));
+}
+.lnd-pz-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 680px;
+}
+.lnd-pz-list h3 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lnd-mute);
+}
+.lnd-pz-list--us h3 {
+  color: var(--ac-ink);
+}
+.lnd-pz-list ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 10px;
 }
-.lnd-note {
-  display: grid;
-  gap: 4px;
-  padding: 13px 15px;
-  border-radius: 18px;
-  background: rgba(240, 243, 249, 0.92);
-  color: var(--lnd-ink);
+.lnd-pz-list li {
+  padding: 9px 0;
+  border-top: 1px solid var(--lnd-rule);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
 }
-.lnd-note-app {
-  font-size: 11.5px;
+.lnd-pz-close {
+  grid-area: close;
+  align-self: start;
+  margin: 0;
+  padding-left: 18px;
+  border-left: 4px solid #3b72e9;
+  max-width: 32ch;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--lnd-mute);
-}
-.lnd-note-text {
-  font-size: 14px;
-  line-height: 1.4;
-  font-weight: 600;
+  font-size: clamp(19px, 1.9vw, 26px);
+  line-height: 1.25;
 }
 
-/* The SMM offer: the why under its title; the sheet's button and ticks
-   in the accent. */
-.lnd-offer-why {
-  margin: 0 0 34px;
-  color: var(--lnd-mute);
-  max-width: 54ch;
+/* How it works: the three steps, numbered. */
+.lnd--smm .lnd-track-step:nth-child(3) .lnd-track-dot {
+  background: #3b72e9;
+  border-color: #3b72e9;
 }
-.lnd--smm .lnd-sheet .btn-ac {
-  background: var(--ac);
-  border-color: var(--ac);
-  color: var(--ac-on);
-}
-.lnd--smm .lnd-sheet-list li::before {
+.lnd-smm-n {
+  font-family: var(--display);
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 0.9;
   color: var(--ac-ink);
 }
+
+/* The three guarantees: the page's strongest block, on the blueprint. */
+.lnd-vows .lnd-title {
+  color: var(--lnd-on-print);
+}
+.lnd-vow-list {
+  list-style: none;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.lnd-vow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.6vw, 38px);
+  border: 1px solid rgba(240, 243, 249, 0.3);
+  border-top: 5px solid var(--ac);
+  background: rgba(240, 243, 249, 0.06);
+  color: var(--lnd-on-print);
+}
+.lnd-vow-n {
+  font-family: var(--display);
+  font-size: clamp(72px, 7vw, 112px);
+  line-height: 0.8;
+  color: var(--ac);
+}
+.lnd-vow-t {
+  margin: clamp(22px, 2.6vw, 40px) 0 12px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.3vw, 36px);
+  line-height: 1.05;
+}
+.lnd-vow-d {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--lnd-on-print-mute);
+}
+.lnd-vow-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: clamp(32px, 4vw, 52px);
+  color: var(--lnd-on-print-mute);
+}
+
+/* What you can offer: the trades' list, with a note under it. */
+.lnd-smm-offer-note {
+  margin: 28px 0 0;
+  color: var(--lnd-mute);
+}
+
+/* Who it's for, and who it isn't. */
+.lnd-fit-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 5vw, 88px);
+  align-items: end;
+}
+.lnd-fit-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.lnd-fit-col {
+  padding: clamp(22px, 2.6vw, 36px);
+  border: 1px solid var(--lnd-rule);
+}
+.lnd-fit-col--yes {
+  border: 2px solid #3b72e9;
+  background: var(--glass);
+}
+.lnd-fit-col--no {
+  border-style: dashed;
+  color: var(--lnd-mute);
+}
+.lnd-fit-k {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lnd-fit-col--yes .lnd-fit-k {
+  color: var(--ac-ink);
+}
+.lnd-fit-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lnd-fit-col li {
+  position: relative;
+  padding: 13px 0 13px 26px;
+  border-top: 1px solid var(--lnd-rule);
+  font-weight: 700;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.35;
+}
+.lnd-fit-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 21px;
+  width: 10px;
+  height: 10px;
+  background: #3b72e9;
+}
+.lnd-fit-col--no li::before {
+  background: transparent;
+  border: 2px solid var(--lnd-mute);
+}
+
+/* The call: the page's last word, on ink, with the quarter of an hour
+   it asks for drawn on a dial (draw). */
+.lnd-smm-final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+}
+.lnd-quarter {
+  order: 2;
+  position: relative;
+  width: clamp(200px, 22vw, 320px);
+  aspect-ratio: 1;
+}
+.lnd-quarter svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lnd-quarter-dial circle,
+.lnd-quarter-dial line {
+  fill: none;
+  stroke: rgba(240, 243, 249, 0.28);
+  stroke-width: 1.5;
+}
+.lnd-quarter-arc path {
+  fill: none;
+  stroke: #3b72e9;
+  stroke-width: 12;
+}
+.lnd-quarter-n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: clamp(56px, 6vw, 92px);
+  color: var(--lnd-on-print);
+}
+
+.lnd-smm-final .lnd-smm-final-t {
+  font-size: clamp(42px, 6.4vw, 104px);
+  margin-bottom: clamp(18px, 2vw, 28px);
+  color: var(--lnd-on-print);
+}
+.lnd-smm-final .lnd-lede {
+  max-width: 46ch;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.lnd-smm-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 26px;
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  color: var(--lnd-on-print-mute);
+}
+.lnd-smm-alt .lnd-link {
+  color: var(--lnd-on-print);
+}
+
+@media (max-width: 1024px) {
+  .lnd-ask-grid,
+  .lnd-fit-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lnd-smm-photo {
+    margin: 8px 0 0;
+  }
+  .lnd-puzzle-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "body" "close";
+  }
+  .lnd-vow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lnd-smm-final-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lnd-quarter {
+    order: 0;
+    width: 150px;
+  }
+  .lnd-quarter-n {
+    font-size: 44px;
+  }
+  .lnd-vow-n {
+    font-size: 64px;
+  }
+}
+@media (max-width: 720px) {
+  .lnd-ask-screen {
+    min-height: 210px;
+  }
+  .lnd-fit-cols,
+  .lnd-pz-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The puzzle on a phone's pinned stage (390×664): the lede steps
+     aside, the lists sit side by side and smaller. */
+  [data-scene="puzzle"][data-scene-live] .lnd-puzzle-wrap {
+    gap: 14px;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-hand--kicker {
+    margin-bottom: 6px;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-title {
+    font-size: 30px;
+    margin-bottom: 0;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-pz-body {
+    gap: 14px;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-pz-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-pz-board {
+    width: 90%;
+  }
+  [data-scene="puzzle"][data-scene-live] .lnd-pz-list li {
+    padding: 5px 0;
+    font-size: 13px;
+  }
+  /* The close stays clear of the phone's floating buttons. */
+  [data-scene="puzzle"][data-scene-live] .lnd-pz-close {
+    font-size: 16px;
+    padding: 0 56px 0 12px;
+  }
+}
+
+/* Shared by the other landings (kept here from the old SMM page). */
 .lnd-track--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -3565,87 +3687,13 @@ body:has(.lnd) {
   font-size: 15.5px;
   border-bottom-right-radius: 6px;
 }
-@media (max-width: 1024px) {
-  .lnd-mirror-head,
-  .lnd-rent-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lnd-mirror-stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lnd-mirror-plus {
-    justify-self: center;
-  }
-  .lnd-bio {
-    max-width: 320px;
-  }
-  .lnd-feedbox {
-    justify-items: center;
-  }
-  .lnd-feedphone {
-    margin-top: 0;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-lock {
-    min-height: 0;
-    padding: 22px 14px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-lock-time {
-    font-size: 40px;
-    margin-bottom: 14px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-rent-grid {
-    gap: 18px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-title {
-    font-size: 30px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-hand--kicker {
-    margin-bottom: 10px;
-  }
-}
 @media (max-width: 720px) {
   .lnd-track--3 {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The rented land on a phone's pinned stage: a smaller lock screen. */
-  [data-scene="rent"][data-scene-live] .lnd-title {
-    font-size: 26px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-rent-copy .lnd-title {
-    margin-bottom: 14px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-body {
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-lock {
-    padding: 14px 12px;
-    border-radius: 30px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-lock-time {
-    font-size: 30px;
-    margin-bottom: 8px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-notes {
-    gap: 6px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-note {
-    padding: 8px 12px;
-    border-radius: 14px;
-  }
-  [data-scene="rent"][data-scene-live] .lnd-note-text {
-    font-size: 13px;
-    line-height: 1.35;
-  }
   .lnd-qa-list--chat .lnd-qa-q,
   .lnd-qa-list--chat .lnd-qa-a {
     max-width: 92%;
-  }
-  .lnd-site-tiles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lnd-site-tiles span {
-    min-height: 44px;
   }
 }
 

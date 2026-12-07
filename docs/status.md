@@ -1,6 +1,6 @@
 # Stato del progetto
 
-_Aggiornato il 12 novembre 2026. Si aggiorna a fine sessione (skill
+_Aggiornato il 7 dicembre 2026. Si aggiorna a fine sessione (skill
 `handoff`). È scritto in italiano perché è anche la lista che il
 proprietario rilegge e corregge._
 
@@ -16,6 +16,7 @@ validare», chiedi.
 | La casa e i compartimenti | `shared/data/compartments.ts`, `shared/` | Fatto. alpacode.it è la casa; studio.alpacode.it il primo compartimento. I link tra i due passano da `doorTo()` (UTM `utm_source`, `utm_medium=door`, `utm_campaign`). Skill `new-compartment` per il prossimo. |
 | Alpacode Studio | `sites/studio/` → studio.alpacode.it: `/`, `/servizi/`, `/pacchetti/`, `/prodotti/` (guida sito vetrina, *AI al lavoro*), `/contatti/`, `/grazie/`, privacy, cookie, condizioni di vendita | Costruito, **non ancora online** (DNS). Servizio già in `docker-compose.yml`. Acquisti predisposti: Lemon Squeezy, Gumroad o Stripe, webhook firmati e verificati, ordini in un ledger JSONL e per email. Niente parole chiave DM. |
 | Le pagine marketing della casa | `/offerta/*`, `/social-media-manager/`, `/partner/`, `/per-chi-fa-siti/*`, `/voucher/*`, `/prodotti/` | Rimesse nel tono della casa: header e footer completi, il blu della casa, niente giri, posti, scadenze, timbri né pillola sticky. **Niente prezzi sulla casa** (nessuna cifra, niente «prezzo fisso», niente «€/anno», niente checkout): i prezzi stanno sui prodotti dello Studio. |
+| La pagina per social media manager | `/social-media-manager/` e `/en/social-media-manager/` — `src/data/smm-landing.ts`, `src/components/landing/SmmLanding.astro`, la scena `puzzle` in `src/lib/landing/scenes.ts`, `src/assets/landing/smm-puzzle.webp` | **Rifatta** (7 dicembre) dal brief per le email di primo contatto: non più «il sito per te che fai social», ma Alpacode come reparto tecnico dietro gli SMM freelance, in white label («Tu i social. Noi la tecnologia. Il cliente resta tuo.»). Le sezioni del brief: testata con il puzzle (la tua immagine, scontornata), il problema (il messaggio del cliente che arriva, le due strade barrate), la soluzione (i due pezzi si incastrano sullo scroll, la giuntura si accende), tre passi, le tre garanzie (con la call a metà pagina), cosa puoi offrire, perché adesso, per chi è e per chi no, le domande, la call di 15 minuti (il quarto d'ora che si disegna) con WhatsApp ed email, il modulo (`campaign: smm-partner`). Ora sta nel gruppo «professionisti», accanto a `/partner`. `/offerta/social-media-manager` (IT e EN) porta qui con un redirect permanente: la campagna «sito per SMM e creator» non c'è più. Card di condivisione nuova (`og-smm`). |
 | Mega menu e link allo Studio | `src/data/mega.ts`, footer «Marketing», ⌘K, `/servizi/`, `/prodotti/`, `/learning/` | La colonna «Far crescere» del mega menu porta allo Studio. La colonna «Costruire» ha quattro voci (siti, e-commerce, software, AI), ognuna alla sua pagina servizio. |
 | FAQ | `/faq/` — `src/data/faq.ts` | Rifatta: per argomento, con ricerca, legge le FAQ delle landing. |
 | Chi siamo | `/chi-siamo/` — `src/data/chi-siamo.ts`, `src/components/pages/ChiSiamo.astro`, `src/styles/chi-siamo.css` | **Rifatta** (26 ottobre): la lastra dello studio con i suoi dati; le tre persone alla pari, tre lastre di vetro che scorrendo si sovrappongono dove sta «Il tuo progetto» (`effects/team.ts`); poi una finestra per persona, con le iniziali che si disegnano a filo sul vetro finché non c'è la foto (`src/assets/people/<id>.jpg`); «Cosa facciamo» con un link a ogni pagina servizio; con chi lavoriamo meglio, la rete, le porte. |
@@ -165,6 +166,40 @@ Da prima, ancora valide:
 ## Ipotesi da validare
 
 Decise da Claude, non confermate.
+
+**La pagina per social media manager** (7 dicembre)
+- **«Tariffa fissa» sulla casa.** Il brief la chiede come prima
+  garanzia; finora la casa non diceva «prezzo fisso». L'ho tenuta perché
+  è il patto con chi rivende (il suo costo), non una rassicurazione al
+  cliente finale, ma senza «prima di iniziare» né «nessuna sorpresa»:
+  «Ogni lavoro ha una tariffa fissa per te. Sai quanto spendi, e quindi
+  quanto ti resta.» Da confermare.
+- **Nessun segnaposto in pagina** ([PREZZO], [TEMPI], [TESTIMONIANZA]):
+  la pagina va online e la casa non mostra prezzi né prove inventate. I
+  tempi e le tariffe «te li diamo per ogni richiesta»; niente
+  testimonianze finché non ce n'è una vera. I servizi offerti sono quelli
+  della casa (siti, landing, e-commerce, prenotazioni e automazioni, AI,
+  hosting e manutenzione, software su misura).
+- **Il cliente resta tuo**: «non lo contattiamo mai direttamente, a meno
+  che sia tu a chiedercelo; white label, sul progetto c'è il tuo nome»,
+  e «niente quote, minimi, esclusiva». Sono le regole già scritte su
+  `/partner`: da confermare che valgano anche qui (il brief chiedeva di
+  verificare la policy).
+- **La call di 15 minuti** apre lo stesso evento di Cal.com delle altre
+  (30 minuti) finché non ne crei uno da 15: poi basta impostare
+  `PUBLIC_CALCOM_LINK_SHORT` (per esempio
+  `https://cal.eu/alpacode/15min`) nell'ambiente del deploy, che resta
+  `docker compose up -d --build`.
+- **Indicizzata, non noindex**: è linkata dal footer, dal ⌘K e da
+  `/partner`, e il titolo è scritto per la ricerca («collaborazione per
+  social media manager: servizi digitali in outsourcing»). Se la vuoi
+  solo per le email, si mette `noindex`.
+- I titoli alternativi della testata: «Il tuo cliente chiede un sito. Tu
+  rispondi sì.» e «Il reparto tecnico che non hai.» (quest'ultimo è il
+  titolo della soluzione).
+- L'immagine del puzzle è la tua, scontornata (via lo sfondo crema,
+  restano le ombre): ha il corallo, che sulla casa non c'è altrove. La
+  scena del puzzle e la card usano il bianco e il blu della casa.
 
 **Il badge «Realizzato da Alpacode»** (9 novembre)
 - Per i siti dei clienti: `<alpacode-badge>`, un Web Component in un solo
@@ -498,3 +533,7 @@ Decise da Claude, non confermate.
   ⌘K che legge le porte dal registro; l'analisi e il brainstorm
   sull'albero dei domini (`docs/domain-tree.md`), la pagina con l'albero
   disegnato, le regole perché i siti restino indipendenti.
+- Branch `claude/quirky-einstein-wz53tl`, 7 dicembre — la pagina per
+  social media manager rifatta dal brief delle email di primo contatto
+  (reparto tecnico in white label), `/offerta/social-media-manager` che
+  porta lì, la scena del puzzle, la card nuova.

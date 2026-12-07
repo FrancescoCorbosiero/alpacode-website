@@ -8,7 +8,6 @@ automatically by Astro (WebP/AVIF + srcset) at build time.
 
 | File name (any of .jpg/.png/.webp/.avif) | Used on |
 |------------------------------------------|---------|
-| `social-media-manager.*` | Hero of `/offerta/social-media-manager` |
 | `coach-consulenti.*`     | Hero of `/offerta/coach-consulenti` |
 | `liberi-professionisti.*`| Hero of `/offerta/liberi-professionisti` |
 | `ai.*`                   | AI section (shared on all offer pages) |

@@ -1,22 +1,22 @@
 /* ============================================================
    SMM landing — /social-media-manager
-   For social media managers who don't own a website: they grow
-   everyone else's brand, and a brand that looks for them finds a
-   link in bio. On the landing kit (components/landing/
-   SmmLanding.astro), in the house's blue.
-
-   The hook is the mirror: type your name and see your socials and
-   your own site side by side, the links moving into the site.
-   The audience comes from the social-media-manager
-   campaign (data/campaigns.ts), so both pages tell the same story.
-   Copy rules: docs/landing-factory.md.
+   For freelance social media managers who follow their clients in
+   person: when a client asks them for a site, a landing or an
+   automation, we build it behind the scenes (white label) and they
+   resell it at the price they set. The page is linked from the first
+   outreach emails: the reader has already heard from us once, and is
+   curious but wary. Every section takes away one of four fears —
+   losing the client, looking bad, the technical stuff, a cost that
+   eats the margin.
+   On the landing kit (components/landing/SmmLanding.astro), in the
+   house's blue; the puzzle is its scene (lib/landing/scenes.ts).
+   The terms are those of /partner (white label, the client stays
+   yours, no minimums): this page is its door for one trade.
+   Copy rules: docs/landing-factory.md. No prices, no lead times, no
+   proof we don't have.
    ============================================================ */
 import type { Lang } from "../i18n/types";
-import { campaignBySlug, type Campaign } from "./campaigns";
 import type { Objection } from "./landing/shared";
-
-/** The campaign this page shares its audience with. */
-export const SMM_CAMPAIGN: Campaign = campaignBySlug("social-media-manager")!;
 
 export interface SmmCopy {
   title: string;
@@ -30,51 +30,56 @@ export interface SmmCopy {
     lede: string;
     cta: string;
     alt: string;
-    /** The phone's feed: other people's brands. */
-    me: string;
-    feed: string[];
-    note: string;
+    imgAlt: string;
   };
   band: string[];
-  mirror: {
+  problem: {
+    kicker: string;
+    /** Who writes, on the phone. */
+    from: string;
+    message: string;
+    time: string;
     title: string;
     lede: string;
-    inputLabel: string;
-    inputPlaceholder: string;
-    /** TLD used to build the live domain preview, e.g. ".it". */
-    tld: string;
-    leftTag: string;
-    leftBio: string;
-    leftLinks: string[];
-    leftFoot: string;
-    rightTag: string;
-    rightRole: string;
-    rightNav: string[];
-    rightStats: { k: string; v: string }[];
-    rightTiles: string[];
-    rightCta: string;
-    rightFoot: string;
-    caption: string;
+    /** The two ways out today, struck through. */
+    roads: string[];
+    turn: string;
   };
-  rent: {
+  puzzle: {
     kicker: string;
     title: string;
-    beats: { t: string; d: string }[];
-    /** A notification per beat, on the phone. */
-    notes: { app: string; text: string }[];
-  };
-  offer: {
-    title: string;
-    blurb: string;
-    why: string;
-    includesLabel: string;
-    includes: string[];
-    /** The line under the sheet's headline. */
-    note: string;
-    cta: string;
+    lede: string;
+    you: { k: string; sub: string; items: string[] };
+    us: { k: string; sub: string; items: string[] };
+    close: string;
   };
   steps: { title: string; items: { t: string; d: string }[] };
+  guarantees: {
+    kicker: string;
+    title: string;
+    items: { t: string; d: string }[];
+    cta: string;
+    note: string;
+  };
+  services: { kicker: string; title: string; lede: string; items: { t: string; d: string }[]; note: string };
+  now: { kicker: string; lead: string; body: string };
+  fit: {
+    title: string;
+    lede: string;
+    yes: { k: string; items: string[] };
+    no: { k: string; items: string[] };
+  };
   qa: { title: string; items: Objection[] };
+  final: {
+    title: string;
+    lede: string;
+    cta: string;
+    or: string;
+    whatsapp: string;
+    whatsappText: string;
+    email: string;
+    emailSubject: string;
+  };
   lead: {
     title: string;
     lede: string;
@@ -86,244 +91,278 @@ export interface SmmCopy {
 
 export const smmLanding: Record<Lang, SmmCopy> = {
   it: {
-    title: "Il sito per chi gestisce i social degli altri, con dominio e hosting — Alpacode",
-    description: "Fai crescere i brand degli altri, ma un brand che cerca te trova un link in bio. Portfolio, media kit e contatti sul tuo dominio. Lo vedi finito prima che vada online.",
+    title: "Collaborazione per social media manager: servizi digitali in outsourcing — Alpacode",
+    description:
+      "Sei un social media manager freelance? Siti, landing, e-commerce e automazioni per i tuoi clienti li realizziamo noi, dietro le quinte, a tariffa fissa. Il prezzo lo decidi tu, il cliente resta tuo.",
     ogImage: "/og-smm.png",
-    ogAlt: "Fai crescere i brand degli altri. E il tuo? — Alpacode",
+    ogAlt: "Tu i social, noi la tecnologia. Il cliente resta tuo. — Alpacode",
     hero: {
-      kicker: "per chi gestisce i social degli altri",
-      lines: ["Fai crescere", "i brand degli altri."],
-      accent: "E il tuo?",
-      lede: "Sei tu il motivo per cui i tuoi clienti hanno una presenza online impeccabile. Poi un brand cerca te su Google — e trova un link in bio. Ti costruiamo il tuo sito: portfolio, media kit, contatti, sul tuo dominio, con hosting ed email.",
-      cta: "Voglio il mio sito",
-      alt: "Fammi vedere",
-      me: "@maria.rossi",
-      feed: ["@caffe.brera", "@studio.lumen", "@bottega.verde", "@fitlab.monza", "@ottica.sole", "@pane.e.rose"],
-      note: "tutti, tranne te",
+      kicker: "per social media manager freelance",
+      lines: ["Tu i social.", "Noi la tecnologia."],
+      accent: "Il cliente resta tuo.",
+      lede: "Quando un cliente ti chiede un sito, una landing o un'automazione, non devi più dire di no. Lo realizziamo noi, dietro le quinte, a tariffa fissa. Tu decidi a quanto rivenderlo, e il cliente continua a parlare con te.",
+      cta: "Prenota una call di 15 minuti",
+      alt: "Come funziona",
+      imgAlt: "Due pezzi di un puzzle che si incastrano: a sinistra SMM, con i simboli dei social; a destra alpacode.it, con codice e ingranaggi.",
     },
-    band: ["TUONOME.IT", "PORTFOLIO", "MEDIA KIT", "LINK IN BIO, MA TUO", "CASE STUDY"],
-    mirror: {
-      title: "Scrivi il tuo nome.\nGuarda l'insieme.",
-      lede: "I social ti hanno costruito il pubblico; il sito lo trasforma in clienti. Non è un aut-aut: è una somma. Fai la prova con il tuo nome.",
-      inputLabel: "Il tuo nome",
-      inputPlaceholder: "Maria Rossi",
-      tld: ".it",
-      leftTag: "I tuoi social · il palco",
-      leftBio: "SMM · Content · Adv",
-      leftLinks: ["I miei link", "Ultimo reel", "Collab & PR → DM", "Portfolio"],
-      leftFoot: "Qui il pubblico ti scopre.",
-      rightTag: "Il tuo sito · la sede",
-      rightRole: "Social Media Manager",
-      rightNav: ["Portfolio", "Servizi", "Media kit", "Contatti"],
-      rightStats: [
-        { k: "Follower", v: "48K" },
-        { k: "Eng. rate", v: "4,6%" },
-        { k: "Collab", v: "30+" },
-      ],
-      rightTiles: ["Reel & campagne", "Contenuti UGC", "Case study"],
-      rightCta: "Lavora con me",
-      rightFoot: "Qui i brand ti scelgono.",
-      caption: "Lo costruiamo noi. Tu continui a postare.",
+    band: ["TU I SOCIAL", "NOI LA TECNOLOGIA", "IL CLIENTE RESTA TUO", "TARIFFA FISSA", "IL MARGINE LO DECIDI TU", "WHITE LABEL"],
+    problem: {
+      kicker: "la scena la conosci",
+      from: "Un tuo cliente",
+      message: "Ciao! Visto che ci sei… mi faresti anche il sito?",
+      time: "ora",
+      title: "Ti chiedono\nqualcosa che non fai.",
+      lede: "Un cliente che segui da mesi si fida di te, e un giorno ti chiede un sito. O una landing per la promo, o le prenotazioni che arrivano da sole. Oggi hai due strade, e nessuna ti piace.",
+      roads: ["Dici di no, e il cliente cerca altrove.", "Lo mandi da un'agenzia, che domani gli propone anche i social."],
+      turn: "Da oggi ce n'è una terza.",
     },
-    rent: {
-      kicker: "la regola che ripeti ai clienti",
-      title: "Non costruire la casa\nsu un terreno in affitto.",
-      beats: [
-        {
-          t: "Il profilo non è tuo",
-          d: "Follower, reach, visibilità: vivono su una piattaforma che non possiedi. Un cambio di algoritmo — o un blocco ingiusto — e sparisci dai feed, con tutto il tuo lavoro.",
-        },
-        {
-          t: "Un link in bio non firma contratti",
-          d: "Prima di firmare un preventivo, un brand serio ti cerca su Google. Un elenco di link non è un portfolio: è un rinvio. Un sito è una stretta di mano.",
-        },
-        {
-          t: "Il calzolaio con le scarpe rotte",
-          d: "Vendi presenza digitale ogni giorno. Non averne una tua è l'unica obiezione che non dovresti mai lasciare in mano a un cliente.",
-        },
-      ],
-      notes: [
-        { app: "Avviso", text: "Alcuni tuoi contenuti non vengono più mostrati a chi non ti segue." },
-        { app: "Ricerca", text: "Un brand ha cercato il tuo nome. Ha trovato: un link in bio." },
-        { app: "Messaggio", text: "«Ciao! Hai un sito con i tuoi lavori? Così lo giro al team.»" },
-      ],
-    },
-    offer: {
-      title: "Il tuo sito,\nchiavi in mano.",
-      blurb: "Lo costruiamo partendo dai tuoi social: tu continui a postare. Lo vedi finito prima che vada online.",
-      why: "Come ci riusciamo: un sistema collaudato, l'AI sul lavoro ripetitivo e la cura dei nostri progetti più grandi, sulla stessa infrastruttura.",
-      includesLabel: "Dentro il tuo sito",
-      includes: [
-        "Sito personale completo: home, portfolio, servizi, contatti",
-        "Pagina media kit sempre aggiornata — basta PDF da rimandare in giro",
-        "Pagina «link in bio» sul tuo dominio, da incollare nel profilo",
-        "Dominio tuo (nomecognome.it) ed email professionale",
-        "Hosting, SSL, backup e manutenzione: ci pensiamo noi",
-        "SEO di base: chi cerca il tuo nome trova te",
-      ],
-      note: "Un servizio annuale, che si rinnova con gli stessi servizi.",
-      cta: "Voglio il mio sito",
+    puzzle: {
+      kicker: "la soluzione",
+      title: "Il reparto tecnico\nche non hai.",
+      lede: "Non devi assumere nessuno né imparare a programmare. Siamo professionisti come te: ci chiami quando serve, e la parte tecnica è nostra.",
+      you: { k: "Tu", sub: "i social", items: ["La relazione con il cliente", "Contenuti e strategia", "La faccia e il prezzo"] },
+      us: { k: "Alpacode", sub: "la tecnologia", items: ["Siti, landing, e-commerce", "Automazioni e AI", "Messa online e manutenzione"] },
+      close: "Alpacode è il tuo punto di riferimento quando non vuoi avere a che fare con la tecnologia.",
     },
     steps: {
-      title: "Dal modulo\nal sito online.",
+      title: "Come funziona.\nTre passi.",
       items: [
-        { t: "Ci scrivi", d: "Due minuti di modulo, qui sotto. Ti ricontatta una persona entro mezza giornata lavorativa." },
-        { t: "Lo costruiamo", d: "Testi, design, dominio, hosting: partiamo dai tuoi social e facciamo tutto noi. Tu continui a postare." },
-        { t: "Lo vedi finito", d: "Te lo mostriamo completo: quando lo approvi, va online." },
+        { t: "Il cliente ti chiede qualcosa", d: "Ce lo giri così com'è, anche con un vocale." },
+        { t: "Ti diamo una tariffa fissa", d: "Ti diciamo quanto costa a te. Il prezzo al cliente lo fai tu." },
+        { t: "Lo realizziamo, tu lo consegni", d: "Noi dietro le quinte, tu davanti al cliente. E il margine è tuo." },
       ],
+    },
+    guarantees: {
+      kicker: "le tre garanzie",
+      title: "Tre cose\nche mettiamo per iscritto.",
+      items: [
+        { t: "Tariffa fissa", d: "Ogni lavoro ha una tariffa fissa per te. Sai quanto spendi, e quindi quanto ti resta." },
+        { t: "Il margine lo decidi tu", d: "Rivendi al prezzo che vuoi. Il listino per il cliente è tuo, la differenza pure." },
+        { t: "Il cliente resta tuo", d: "Non lo contattiamo mai direttamente, a meno che sia tu a chiedercelo. Lavoriamo in white label: sul progetto c'è il tuo nome." },
+      ],
+      cta: "Prenota una call di 15 minuti",
+      note: "Quindici minuti per conoscerci e capire se ha senso.",
+    },
+    services: {
+      kicker: "cosa puoi offrire",
+      title: "Quello che ti chiedono\ne che non è un post.",
+      lede: "Lo metti nella tua offerta con il tuo nome. Lo realizziamo noi.",
+      items: [
+        { t: "Siti web", d: "Il sito che il cliente non ha, o quello vecchio che lo frena." },
+        { t: "Landing page", d: "Una pagina per la promo o l'evento, dove le tue campagne atterrano bene." },
+        { t: "E-commerce", d: "Il negozio online, con pagamenti e spedizioni." },
+        { t: "Prenotazioni e automazioni", d: "Appuntamenti, moduli ed email che vanno avanti da soli." },
+        { t: "Integrazioni AI", d: "Un assistente che risponde ai clienti, con una persona che controlla." },
+        { t: "Hosting e manutenzione", d: "Il sito resta online, aggiornato e al sicuro. Il cliente non ci pensa, e nemmeno tu." },
+        { t: "Software su misura", d: "Gestionali e strumenti interni, per i clienti più strutturati." },
+      ],
+      note: "La tariffa di ogni lavoro te la diamo sulla richiesta concreta del tuo cliente.",
+    },
+    now: {
+      kicker: "perché adesso",
+      lead: "Per anni il lavoro tecnico l'hanno venduto le agenzie. Adesso non serve essere un'agenzia per offrirlo.",
+      body: "Usiamo l'intelligenza artificiale ogni giorno, sul lavoro ripetitivo: così siamo veloci, e le persone restano dove contano, sul progetto e sulla cura. Per te vuol dire una cosa concreta: puoi offrire quello che offre un'agenzia, alla pari, e restare l'unico punto di riferimento dei tuoi clienti.",
+    },
+    fit: {
+      title: "Per chi è.\nE per chi no.",
+      lede: "Meglio dirlo subito: non lavoriamo con tutti, e non tutti devono lavorare con noi.",
+      yes: {
+        k: "Fa per te se",
+        items: [
+          "Segui di persona i tuoi clienti",
+          "I tuoi clienti ti chiedono più dei social",
+          "Vuoi crescere senza diventare un'agenzia",
+          "Ci tieni a come consegni",
+        ],
+      },
+      no: {
+        k: "Non fa per te se",
+        items: ["Cerchi un fornitore anonimo da rivendere a catalogo", "Vuoi delegare anche la relazione con il cliente"],
+      },
     },
     qa: {
-      title: "Le hai già pensate.\nRispondiamo.",
+      title: "Le domande\nche ti stai facendo.",
       items: [
         {
-          q: "Ho già Linktree. Non basta?",
-          a: "Linktree è un elenco di link sul dominio di qualcun altro. Il tuo sito include anche una pagina «link in bio» — ma sul tuo dominio, con portfolio, media kit e contatti a un click. Stessa comodità, tutta un'altra impressione.",
+          q: "Il mio cliente saprà che lavoro con voi?",
+          a: "Solo se glielo dici tu. Lavoriamo in white label: sul progetto c'è il tuo nome, e con il cliente parli tu.",
         },
         {
-          q: "Non ho tempo di gestire un sito.",
-          a: "Infatti non lo gestisci: lo facciamo noi. Tu ci mandi bio, lavori e contatti; noi costruiamo e manteniamo. Le piccole modifiche sono comprese nel servizio.",
+          q: "E se il cliente non è soddisfatto?",
+          a: "Il lavoro lo vedi tu per primo, finito. Lo rivedi, ci chiedi le modifiche e lo porti al cliente quando convince te. Se dopo il cliente chiede altro, ce lo giri e ci pensiamo noi.",
         },
         {
-          q: "I clienti mi trovano già su Instagram.",
-          a: "E va benissimo: il sito non sostituisce i social, li capitalizza. È dove mandi chi è già interessato — case study, servizi, modulo di contatto — ed è quello che un brand trova quando ti cerca su Google.",
+          q: "Devo avere competenze tecniche?",
+          a: "No. Ci basta sapere cosa chiede il cliente, con parole sue. Le domande tecniche le facciamo noi, a te, in italiano semplice.",
         },
         {
-          q: "Vedo il sito prima che vada online?",
-          a: "Sì. Te lo mostriamo finito, lo rivediamo insieme e va online solo quando lo approvi.",
+          q: "Quanto tempo ci vuole?",
+          a: "Dipende da cosa chiede il cliente: una landing non è un e-commerce. I tempi te li diamo insieme alla tariffa, per ogni richiesta, così li puoi girare al cliente.",
         },
         {
-          q: "E dopo il primo anno?",
-          a: "Il servizio si rinnova di anno in anno, con gli stessi servizi: dominio, hosting, email, manutenzione.",
+          q: "Ci sono costi di ingresso o vincoli?",
+          a: "No. Niente quote, niente minimi, niente esclusiva: paghi i lavori che ci giri, quando ce li giri.",
+        },
+        {
+          q: "Chi parla con il cliente durante il progetto?",
+          a: "Tu. Noi parliamo con te: ti diciamo cosa ci serve dal cliente e a che punto siamo. Se un giorno vuoi che ci siamo anche noi a una call, ci presenti tu.",
         },
       ],
     },
-    lead: {
-      title: "Il prossimo brand\nda lanciare sei tu.",
-      lede: "Due minuti di modulo: ti ricontattiamo per capire cosa ti serve e partire.",
-      company: { label: "Il tuo profilo social (facoltativo)", ph: "@iltuoprofilo" },
-      message: { label: "Due righe su di te (facoltativo)", ph: "Chi segui, chi ti segue, cosa ti serve." },
+    final: {
+      title: "Quindici minuti.\nPoi decidi tu.",
+      lede: "Nessun impegno: ci conosciamo, ci racconti i tuoi clienti e vediamo insieme se ha senso.",
+      cta: "Prenota una call di 15 minuti",
+      or: "Preferisci scrivere?",
+      whatsapp: "Scrivici su WhatsApp",
+      whatsappText: "Ciao Alpacode, sono un social media manager: vorrei capire come funziona la collaborazione.",
+      email: "Mandaci un'email",
+      emailSubject: "Collaborazione per social media manager",
     },
-    portalsTitle: "Lavori già con clienti tuoi? C'è anche questo",
+    lead: {
+      title: "Oppure lasciaci\ndue righe.",
+      lede: "Ti ricontatta una persona entro mezza giornata lavorativa.",
+      company: { label: "Il tuo profilo o la tua attività (facoltativo)", ph: "@iltuoprofilo" },
+      message: { label: "Cosa ti chiedono i tuoi clienti (facoltativo)", ph: "Es. un sito per un ristorante, una landing per una promo." },
+    },
+    portalsTitle: "Non è il tuo caso? C'è anche questo",
   },
 
   en: {
-    title: "The website for people who run everyone else's socials, with domain and hosting — Alpacode",
-    description: "You grow other people's brands, but a brand searching for you finds a link in bio. Portfolio, media kit and contacts on your own domain. You see it finished before it goes live.",
+    title: "Partnering with social media managers: outsourced digital services — Alpacode",
+    description:
+      "Are you a freelance social media manager? We build your clients' websites, landing pages, e-commerce and automations behind the scenes, at a fixed rate. You set the price, the client stays yours.",
     ogImage: "/og-smm.png",
-    ogAlt: "You grow everyone else's brand. What about yours? — Alpacode",
+    ogAlt: "You do the socials, we do the tech. The client stays yours. — Alpacode",
     hero: {
-      kicker: "for people who run other people's socials",
-      lines: ["You grow", "everyone else's brand."],
-      accent: "What about yours?",
-      lede: "You're the reason your clients look flawless online. Then a brand googles you — and finds a link in bio. We build your site: portfolio, media kit, contacts, on your own domain, with hosting and email.",
-      cta: "I want my site",
-      alt: "Show me",
-      me: "@jane.doe",
-      feed: ["@brera.coffee", "@studio.lumen", "@green.workshop", "@fitlab.monza", "@sun.optics", "@bread.and.roses"],
-      note: "everyone but you",
+      kicker: "for freelance social media managers",
+      lines: ["You do the socials.", "We do the tech."],
+      accent: "The client stays yours.",
+      lede: "When a client asks you for a website, a landing page or an automation, you no longer have to say no. We build it, behind the scenes, at a fixed rate. You decide what to resell it for, and the client keeps talking to you.",
+      cta: "Book a 15-minute call",
+      alt: "How it works",
+      imgAlt: "Two puzzle pieces locking together: on the left SMM, with social media symbols; on the right alpacode.it, with code and gears.",
     },
-    band: ["YOURNAME.COM", "PORTFOLIO", "MEDIA KIT", "LINK IN BIO, BUT YOURS", "CASE STUDIES"],
-    mirror: {
-      title: "Type your name.\nSee the whole picture.",
-      lede: "Your socials built you an audience; a site turns it into clients. It's not either-or: it's a sum. Try it with your name.",
-      inputLabel: "Your name",
-      inputPlaceholder: "Jane Doe",
-      tld: ".com",
-      leftTag: "Your socials · the stage",
-      leftBio: "SMM · Content · Adv",
-      leftLinks: ["My links", "Latest reel", "Collabs & PR → DM", "Portfolio"],
-      leftFoot: "Here, audiences discover you.",
-      rightTag: "Your site · the headquarters",
-      rightRole: "Social Media Manager",
-      rightNav: ["Portfolio", "Services", "Media kit", "Contact"],
-      rightStats: [
-        { k: "Followers", v: "48K" },
-        { k: "Eng. rate", v: "4.6%" },
-        { k: "Collabs", v: "30+" },
-      ],
-      rightTiles: ["Reels & campaigns", "UGC content", "Case studies"],
-      rightCta: "Work with me",
-      rightFoot: "Here, brands choose you.",
-      caption: "We build it. You keep posting.",
+    band: ["YOU DO THE SOCIALS", "WE DO THE TECH", "THE CLIENT STAYS YOURS", "FIXED RATE", "YOU SET THE MARGIN", "WHITE LABEL"],
+    problem: {
+      kicker: "you know the scene",
+      from: "One of your clients",
+      message: "Hi! While we're at it… could you do my website too?",
+      time: "now",
+      title: "They ask you\nfor something you don't do.",
+      lede: "A client you've followed for months trusts you, and one day asks you for a website. Or a landing page for the promo, or bookings that come in on their own. Today you have two ways out, and you like neither.",
+      roads: ["You say no, and the client looks elsewhere.", "You send them to an agency, which tomorrow offers them the socials too."],
+      turn: "From today there's a third.",
     },
-    rent: {
-      kicker: "the rule you repeat to your clients",
-      title: "Don't build your house\non rented land.",
-      beats: [
-        {
-          t: "The profile isn't yours",
-          d: "Followers, reach, visibility: they live on a platform you don't own. One algorithm change — or one unfair ban — and you vanish from the feeds, with all your work.",
-        },
-        {
-          t: "A link in bio doesn't sign contracts",
-          d: "Before signing a quote, a serious brand googles you. A list of links isn't a portfolio: it's a redirect. A website is a handshake.",
-        },
-        {
-          t: "The shoemaker with broken shoes",
-          d: "You sell digital presence every day. Not having your own is the one objection you should never leave in a client's hands.",
-        },
-      ],
-      notes: [
-        { app: "Notice", text: "Some of your content is no longer shown to people who don't follow you." },
-        { app: "Search", text: "A brand searched your name. It found: a link in bio." },
-        { app: "Message", text: "“Hi! Do you have a site with your work? I'd send it to the team.”" },
-      ],
-    },
-    offer: {
-      title: "Your site,\nturnkey.",
-      blurb: "We build it starting from your socials: you keep posting. You see it finished before it goes live.",
-      why: "How we manage it: a proven system, AI on the repetitive work, and the care of our biggest projects, on the same infrastructure.",
-      includesLabel: "Inside your site",
-      includes: [
-        "Complete personal site: home, portfolio, services, contact",
-        "An always-up-to-date media kit page — no more PDFs flying around",
-        "A “link in bio” page on your own domain, ready for your profile",
-        "Your own domain (yourname.com) and professional email",
-        "Hosting, SSL, backups and maintenance: we handle it",
-        "Basic SEO: people searching your name find you",
-      ],
-      note: "A yearly service, renewed with the same services.",
-      cta: "I want my site",
+    puzzle: {
+      kicker: "the solution",
+      title: "The tech team\nyou don't have.",
+      lede: "You don't have to hire anyone or learn to code. We're professionals like you: you call us in when it's needed, and the technical side is ours.",
+      you: { k: "You", sub: "the socials", items: ["The relationship with the client", "Content and strategy", "Your face and your price"] },
+      us: { k: "Alpacode", sub: "the tech", items: ["Websites, landing pages, e-commerce", "Automations and AI", "Going live and maintenance"] },
+      close: "Alpacode is who you turn to when you don't want to deal with technology.",
     },
     steps: {
-      title: "From the form\nto the site online.",
+      title: "How it works.\nThree steps.",
       items: [
-        { t: "You write to us", d: "A two-minute form, below. A person gets back to you within half a working day." },
-        { t: "We build it", d: "Copy, design, domain, hosting: we start from your socials and do it all. You keep posting." },
-        { t: "You see it finished", d: "We show it to you complete: once you approve it, it goes live." },
+        { t: "The client asks you for something", d: "You pass it on as it is, even as a voice note." },
+        { t: "We give you a fixed rate", d: "We tell you what it costs you. The client's price is yours to set." },
+        { t: "We build it, you deliver it", d: "Us behind the scenes, you in front of the client. And the margin is yours." },
       ],
+    },
+    guarantees: {
+      kicker: "the three guarantees",
+      title: "Three things\nwe put in writing.",
+      items: [
+        { t: "Fixed rate", d: "Every job has a fixed rate for you. You know what you spend, and so what you keep." },
+        { t: "You set the margin", d: "Resell at the price you want. The client's price list is yours, and so is the difference." },
+        { t: "The client stays yours", d: "We never contact them directly, unless you ask us to. We work white label: your name is on the project." },
+      ],
+      cta: "Book a 15-minute call",
+      note: "Fifteen minutes to meet and see whether it makes sense.",
+    },
+    services: {
+      kicker: "what you can offer",
+      title: "What they ask you for\nthat isn't a post.",
+      lede: "You put it in your offer under your name. We build it.",
+      items: [
+        { t: "Websites", d: "The site the client doesn't have, or the old one holding them back." },
+        { t: "Landing pages", d: "A page for the promo or the event, where your campaigns land well." },
+        { t: "E-commerce", d: "The online shop, with payments and shipping." },
+        { t: "Bookings and automations", d: "Appointments, forms and emails that run on their own." },
+        { t: "AI integrations", d: "An assistant that answers customers, with a person checking." },
+        { t: "Hosting and maintenance", d: "The site stays online, up to date and safe. The client doesn't think about it, and neither do you." },
+        { t: "Custom software", d: "Management tools and internal software, for the more structured clients." },
+      ],
+      note: "We give you the rate for each job on your client's actual request.",
+    },
+    now: {
+      kicker: "why now",
+      lead: "For years, technical work was sold by agencies. Now you don't need to be an agency to offer it.",
+      body: "We use artificial intelligence every day, on the repetitive work: that keeps us fast, and keeps people where they matter, on the project and on the care. For you it means something concrete: you can offer what an agency offers, on equal terms, and stay your clients' one point of contact.",
+    },
+    fit: {
+      title: "Who it's for.\nAnd who it isn't.",
+      lede: "Better said up front: we don't work with everyone, and not everyone should work with us.",
+      yes: {
+        k: "It's for you if",
+        items: [
+          "You follow your clients in person",
+          "Your clients ask you for more than socials",
+          "You want to grow without becoming an agency",
+          "You care about how you deliver",
+        ],
+      },
+      no: {
+        k: "It's not for you if",
+        items: ["You want an anonymous supplier to resell from a catalogue", "You want to hand off the client relationship too"],
+      },
     },
     qa: {
-      title: "You've already thought\nof these. Here's our answer.",
+      title: "The questions\nyou're asking yourself.",
       items: [
         {
-          q: "I already have Linktree. Isn't that enough?",
-          a: "Linktree is a list of links on someone else's domain. Your site includes a “link in bio” page too — but on your own domain, with portfolio, media kit and contacts one click away. Same convenience, a whole other impression.",
+          q: "Will my client know I work with you?",
+          a: "Only if you tell them. We work white label: your name is on the project, and you're the one talking to the client.",
         },
         {
-          q: "I don't have time to run a website.",
-          a: "Exactly — you don't run it: we do. You send us your bio, work and contacts; we build and maintain. Small changes are included in the service.",
+          q: "What if the client isn't happy?",
+          a: "You see the work first, finished. You review it, ask us for changes and take it to the client when it convinces you. If the client asks for more afterwards, pass it on and we handle it.",
         },
         {
-          q: "Clients already find me on Instagram.",
-          a: "Great: the site doesn't replace your socials, it capitalises on them. It's where you send people who are already interested — case studies, services, contact form — and what a brand finds when it googles you.",
+          q: "Do I need technical skills?",
+          a: "No. We just need to know what the client is asking for, in their own words. The technical questions are ours to ask, to you, in plain language.",
         },
         {
-          q: "Do I see the site before it goes live?",
-          a: "Yes. We show it to you finished, go through it together, and it goes live only once you approve it.",
+          q: "How long does it take?",
+          a: "It depends on what the client asks for: a landing page isn't an e-commerce site. We give you the timing with the rate, for each request, so you can pass it on to the client.",
         },
         {
-          q: "What about after the first year?",
-          a: "The service renews year by year, with the same services: domain, hosting, email, maintenance.",
+          q: "Are there entry fees or commitments?",
+          a: "No. No quotas, no minimums, no exclusivity: you pay for the jobs you pass on, when you pass them on.",
+        },
+        {
+          q: "Who talks to the client during the project?",
+          a: "You do. We talk to you: we tell you what we need from the client and where we are. If one day you want us on a call too, you introduce us.",
         },
       ],
     },
-    lead: {
-      title: "The next brand\nto launch is you.",
-      lede: "A two-minute form: we'll get back to you to work out what you need and get started.",
-      company: { label: "Your social handle (optional)", ph: "@yourhandle" },
-      message: { label: "A couple of lines about you (optional)", ph: "What you do, what you need." },
+    final: {
+      title: "Fifteen minutes.\nThen you decide.",
+      lede: "No commitment: we meet, you tell us about your clients and we see together whether it makes sense.",
+      cta: "Book a 15-minute call",
+      or: "Rather write?",
+      whatsapp: "Message us on WhatsApp",
+      whatsappText: "Hi Alpacode, I'm a social media manager: I'd like to understand how the partnership works.",
+      email: "Send us an email",
+      emailSubject: "Partnership for social media managers",
     },
-    portalsTitle: "Already working with clients of your own? There's this too",
+    lead: {
+      title: "Or leave us\na couple of lines.",
+      lede: "A person gets back to you within half a working day.",
+      company: { label: "Your handle or business (optional)", ph: "@yourhandle" },
+      message: { label: "What your clients ask you for (optional)", ph: "E.g. a site for a restaurant, a landing page for a promo." },
+    },
+    portalsTitle: "Not quite you? There's this too",
   },
 };

@@ -3,9 +3,10 @@
 
    The campaign pages come in groups, one per kind of reader:
      attivita        own a business or a practice, need it online:
-                     the /offerta/* campaigns, /social-media-manager
+                     the /offerta/* campaigns
      professionisti  work with clients of their own and would bring
-                     them digital work: /partner, /collabora-con-noi
+                     them digital work: /partner, /social-media-manager
+                     (freelance SMMs), /collabora-con-noi
      segnalatori     know someone who needs it: /voucher, both doors
      chi-fa-siti     build sites for clients themselves (developers,
                      web designers): /per-chi-fa-siti and its pages
@@ -82,15 +83,7 @@ export const LANDINGS: LandingEntry[] = [
     accent: BLUE,
     accentOn: "#ffffff",
   },
-  {
-    slug: "social-media-manager",
-    audience: "attivita",
-    title: { it: "Il sito per chi gestisce i social degli altri.", en: "The site for people who run other people's socials." },
-    for: { it: "Per social media manager e creator", en: "For social media managers and creators" },
-    accent: BLUE,
-    accentOn: "#ffffff",
-  },
-  ...CAMPAIGNS.filter((c) => c.slug !== "social-media-manager").map(
+  ...CAMPAIGNS.map(
     (c): LandingEntry => ({
       slug: `offerta/${c.slug}`,
       audience: "attivita",
@@ -105,6 +98,14 @@ export const LANDINGS: LandingEntry[] = [
     audience: "professionisti",
     title: { it: "Porta il digitale ai tuoi clienti, senza farlo tu.", en: "Bring digital to your clients without doing it yourself." },
     for: { it: "Per chi ha un portafoglio clienti", en: "For people with a client portfolio" },
+    accent: BLUE,
+    accentOn: "#ffffff",
+  },
+  {
+    slug: "social-media-manager",
+    audience: "professionisti",
+    title: { it: "Tu i social, noi la tecnologia. Il cliente resta tuo.", en: "You do the socials, we do the tech. The client stays yours." },
+    for: { it: "Per social media manager freelance", en: "For freelance social media managers" },
     accent: BLUE,
     accentOn: "#ffffff",
   },
@@ -184,8 +185,7 @@ export function portals(slugs: string[], lang: Lang): Portal[] {
 }
 
 /** The other landings of an audience group, this page left out. A page
- *  that isn't in the registry (the SMM campaign's twin of
- *  /social-media-manager) names its group. */
+ *  that isn't in the registry names its group. */
 export function siblings(slug: string, audience?: AudienceId): string[] {
   const group = LANDINGS.find((l) => l.slug === slug)?.audience ?? audience;
   return group ? LANDINGS.filter((l) => l.audience === group && l.slug !== slug).map((l) => l.slug) : [];

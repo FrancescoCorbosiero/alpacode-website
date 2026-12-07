@@ -33,8 +33,8 @@ registry is `src/data/audiences.ts`:
 
 | Group | Who | Pages |
 | --- | --- | --- |
-| `attivita` | own a business or a practice, need it online | `/offerta/*`, `/social-media-manager` |
-| `professionisti` | work with clients and would bring them digital work | `/partner`, `/collabora-con-noi` |
+| `attivita` | own a business or a practice, need it online | `/offerta/*` |
+| `professionisti` | work with clients and would bring them digital work | `/partner`, `/social-media-manager`, `/collabora-con-noi` |
 | `segnalatori` | know someone who needs it | `/voucher`, `/voucher/nuova-attivita` |
 | `chi-fa-siti` | build sites for clients (developers, web designers) | `/per-chi-fa-siti`, `/hosting`, `/ai` |
 
