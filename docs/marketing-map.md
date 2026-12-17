@@ -106,6 +106,9 @@ of their values ("Sources: FAST …"), lines of that history.
 
 ## Still to decide
 
+- The hosting compartment (decided 17 December: its own node, a branch
+  of the house beside the studio; the house's voice with prices stated):
+  its name, the plan's contents, the doors. `docs/hosting.md`.
 - The packages' prices and the crash course's; the checkout links of
   every product (`sites/studio/src/data/products.ts`, `packages.ts`).
 - The real contents of the guide, the module and the course.

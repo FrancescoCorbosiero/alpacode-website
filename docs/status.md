@@ -1,6 +1,6 @@
 # Stato del progetto
 
-_Aggiornato il 7 dicembre 2026. Si aggiorna a fine sessione (skill
+_Aggiornato il 17 dicembre 2026. Si aggiorna a fine sessione (skill
 `handoff`). È scritto in italiano perché è anche la lista che il
 proprietario rilegge e corregge._
 
@@ -39,8 +39,17 @@ validare», chiedi.
 | Le mosse nuove della casa | `src/engine/effects/pane.ts` (+ `pane.css`), `effects/team.ts`, `src/lib/landing/machines.ts` | **pane**: una banda di luce attraversa il vetro quando entra in vista, il chiarore segue il puntatore, i contorni SVG si disegnano a filo (`data-pane`, `data-pane-glint`); **team**: le tre lastre di «Chi siamo», legate allo scroll; **machines**: le sette macchine delle pagine servizio (in loop solo mentre sono in vista) e le correzioni a penna di «Quando serve» (`data-machine`, `data-fixes`). Tutte con lo stato finale a movimento ridotto. |
 | La direzione del movimento | `docs/motion-direction.md` | **Un brainstorm, non costruito** (tua domanda: spigoli vivi e animazioni «lit»). La proposta: «corpi rigidi, luce fluida», il vocabolario della casa (binari, cerniere, luce, costruzione, la mano poca, un'idea per sezione), le curve da mettere nei token, sei mosse da costruire in ordine di impatto, cosa rivedere. È il lavoro della prossima sessione sulla casa. |
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
+| L'hosting | `docs/hosting.md` | **Deciso, non costruito** (17 dicembre). Alpacode apre all'hosting nella formula dei grandi provider (24 €/mese: sito, anche WordPress gestito, dominio, email): un **compartimento suo**, fratello dello Studio, con la voce della casa ma i prezzi detti. Il brainstorm: perché un compartimento, il registro, cosa ci distingue, le porte sulla casa (mega menu, home, `/servizi`, footer, FAQ, le campagne `/offerta/*`), le pagine, cosa serve fuori dal sito, sette domande da chiudere prima di costruire. |
 
 ## Decisioni del proprietario
+
+Dalla chat del 17 dicembre:
+
+- Alpacode apre anche all'hosting, «nella formula che offrono i
+  provider più popolari (all inclusive 24 €/mese: sito, anche WordPress
+  gestito, dominio, email)»: «una parte significativa del business,
+  merita il giusto peso». Vive in un **compartimento suo**
+  (`docs/hosting.md`).
 
 Dalla chat del 10 novembre (la direzione; i dettagli sono le domande di
 `docs/domain-tree.md`):
@@ -407,6 +416,12 @@ Decise da Claude, non confermate.
 
 ## Decisioni aperte
 
+- **L'hosting** (`docs/hosting.md`, «Le domande»): il nome e il
+  sottodominio, cosa comprendono i 24 €/mese, uno o tre piani e la
+  durata, le campagne «sito a canone», la manutenzione, le lingue, l'area
+  clienti. Fuori dal sito: il rivenditore di domini, l'email, i server,
+  l'IVA. Finché non sono decise, nessun prezzo e nessuna promessa vanno
+  in pagina.
 - **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): lo
   Studio hub di tutti i servizi per professionisti e piccole attività
   (siti compresi) o solo marketing; le campagne `/offerta/*` e
