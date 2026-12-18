@@ -145,7 +145,8 @@ Il sito non è la parte difficile:
 
 1. ~~Il nome e il sottodominio.~~ Deciso: «Alpacode Hosting» su
    hosting.alpacode.it.
-2. **Cosa comprendono i 24 €/mese.** Solo WordPress gestito, o anche i
+2. **Cosa comprendono i 24 €/mese.** Le sette righe del piano sono
+   confermate («va bene così», 18 dicembre); restano aperti i numeri. Solo WordPress gestito, o anche i
    siti che costruiamo noi? Quante caselle email, quanto spazio? Il sito
    stesso è compreso, o solo l'hosting di un sito che il cliente ha già?
 3. **Un piano o tre;** mensile, annuale o entrambi.

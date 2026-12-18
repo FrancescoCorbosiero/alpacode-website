@@ -46,6 +46,10 @@ validare», chiedi.
 Dalla chat del 17 dicembre:
 
 - Il nome: «Alpacode Hosting» su hosting.alpacode.it («va bene»).
+- Il piano com'è in pagina («va bene così», 18 dicembre): sette righe,
+  il sito, WordPress gestito, il dominio, l'email, il certificato, i
+  backup, una persona (`sites/hosting/src/data/plan.ts`). Restano aperti
+  l'IVA, la durata, il numero di caselle e lo spazio.
 
 - Alpacode apre anche all'hosting, «nella formula che offrono i
   provider più popolari (all inclusive 24 €/mese: sito, anche WordPress
@@ -179,10 +183,6 @@ Da prima, ancora valide:
 Decise da Claude, non confermate.
 
 **Alpacode Hosting** (18 dicembre; `docs/hosting.md`)
-- **Le righe del piano oltre sito, dominio ed email**: il certificato, i
-  backup, gli aggiornamenti di WordPress (temi e plugin), «una persona».
-  Sono quello che di solito vuol dire «gestito», ma tu hai detto «and
-  stuff»: da confermare una per una (`sites/hosting/src/data/plan.ts`).
 - **Le promesse**: il dominio registrato a nome del cliente, il codice di
   trasferimento e una copia del sito e delle email se va via; il
   trasloco fatto da noi, il dominio spostato «solo quando la copia è
@@ -446,8 +446,7 @@ Decise da Claude, non confermate.
 
 ## Decisioni aperte
 
-- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): cosa comprendono i 24 €/mese, uno o tre piani e la
-  durata, le campagne «sito a canone», la manutenzione, le lingue, l'area
+- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): l'IVA e la durata del canone (le righe sono confermate), uno o tre piani, le campagne «sito a canone», la manutenzione, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server,
   l'IVA. Finché non sono decise, nessun prezzo e nessuna promessa vanno
   in pagina.
