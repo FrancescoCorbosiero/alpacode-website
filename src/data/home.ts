@@ -572,3 +572,43 @@ export const coverage: Record<Lang, CoverageData> = {
     cta: "Let's work together",
   },
 };
+
+/* ---------- The hosting's band ----------
+   The door to Alpacode Hosting (hosting.alpacode.it), after «Cosa
+   facciamo». No price on the house: the fee is said there
+   (docs/hosting.md). The panel lists the plan's lines (confirmed by
+   the owner, sites/hosting/src/data/plan.ts) and lights them up
+   (effects/online). */
+export interface HostingBandData {
+  num: string;
+  heading: string;
+  lede: string;
+  cta: string;
+  move: string;
+  domain: string;
+  status: string;
+  units: string[];
+}
+
+export const hostingBand: Record<Lang, HostingBandData> = {
+  it: {
+    num: "Alpacode Hosting",
+    heading: "Il sito online.\nLo teniamo noi.",
+    lede: "Il sito, il dominio a tuo nome e l'email in un canone mensile, anche WordPress gestito. Aggiornamenti, backup e certificato li seguiamo noi. E quando serve qualcosa, scrivi a una persona che conosce il tuo sito.",
+    cta: "Vai ad Alpacode Hosting",
+    move: "Sei già online altrove? Il trasloco lo facciamo noi",
+    domain: "latuaattivita.it",
+    status: "Online",
+    units: ["Il sito", "WordPress gestito", "Il dominio", "L'email", "Il certificato", "I backup", "Una persona"],
+  },
+  en: {
+    num: "Alpacode Hosting",
+    heading: "Your site online.\nWe keep it there.",
+    lede: "Your site, a domain in your name and email for a monthly fee, managed WordPress too. Updates, backups and certificates are on us. And when you need something, you write to a person who knows your site.",
+    cta: "Go to Alpacode Hosting (in Italian)",
+    move: "Already online somewhere else? We handle the move",
+    domain: "yourbusiness.com",
+    status: "Online",
+    units: ["The site", "Managed WordPress", "The domain", "Email", "The certificate", "Backups", "A person"],
+  },
+};

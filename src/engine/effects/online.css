@@ -1,0 +1,31 @@
+/* online — the hosting band's panel (effects/online.ts). Without the
+   script, or under reduced motion, every light is on: the end state.
+   The panel isn't a stage: the shared stage.css stretches every
+   [data-scene-live], so its height is given back here. */
+.hb-panel[data-scene-live] {
+  height: auto;
+}
+.hb-panel[data-scene-live] .hb-unit:not(.is-on) .hb-led,
+.hb-panel[data-scene-live] .hb-status:not(.is-on) .hb-led {
+  background: var(--hb-off);
+  box-shadow: none;
+}
+.hb-panel[data-scene-live] .hb-unit:not(.is-on) .hb-no {
+  color: rgb(240 243 249 / 0.35);
+}
+.hb-panel[data-scene-live] .hb-lock:not(.is-on) i {
+  transform: translateY(-3px);
+  border-color: var(--hb-off);
+}
+.hb-panel[data-scene-live] .hb-lock:not(.is-on)::before {
+  background: var(--hb-off);
+}
+.hb-panel .hb-led,
+.hb-panel .hb-lock i,
+.hb-panel .hb-lock::before {
+  transition:
+    background 0.35s ease,
+    box-shadow 0.6s ease,
+    border-color 0.35s ease,
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}

@@ -1,0 +1,53 @@
+---
+/* The home's door to Alpacode Hosting: the promise in the house's
+   voice (no price: it's said on hosting.alpacode.it), and a server
+   panel whose address bar locks and whose lines light up one by one
+   (effects/online; the end state is every light on). The door takes
+   the compartment's colour (shared/data/compartments.ts): the LEDs. */
+import type { Lang } from "../../i18n/types";
+import { hostingBand } from "../../data/home";
+import { COMPARTMENTS, doorTo } from "@shared/data/compartments";
+import Br from "../Br.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = hostingBand[lang];
+const hosting = COMPARTMENTS.hosting;
+const home = doorTo("hosting", "/", { site: "house", where: "home" });
+const move = doorTo("hosting", "/#trasloco", { site: "house", where: "home-trasloco" });
+---
+
+<section class="section section--tint hosting-band" style={`--door:${hosting.accent}`}>
+  <div class="wrap-wide hosting-band-grid">
+    <div class="hosting-band-copy">
+      <div class="sec-num"><span class="hb-led" aria-hidden="true"></span>{t.num}</div>
+      <h2><Br text={t.heading} /></h2>
+      <p class="lede">{t.lede}</p>
+      <div class="hosting-band-act">
+        <a class="btn btn-blue" href={home}>{t.cta} <span class="arrow">↗</span></a>
+        <a class="hosting-band-move" href={move}>{t.move} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="hb-panel" href={home} data-scene="online" aria-label={`${hosting.name}: ${t.units.join(", ")}`}>
+      <span class="hb-bar" aria-hidden="true">
+        <span class="hb-lock"><i></i></span>
+        <span class="hb-domain">{t.domain}</span>
+        <span class="hb-status"><span class="hb-led"></span>{t.status}</span>
+      </span>
+      <span class="hb-units" aria-hidden="true">
+        {
+          t.units.map((u, i) => (
+            <span class="hb-unit">
+              <span class="hb-no">{String(i + 1).padStart(2, "0")}</span>
+              <span class="hb-led" />
+              <span class="hb-label">{u}</span>
+            </span>
+          ))
+        }
+      </span>
+      <span class="hb-foot" aria-hidden="true">{hosting.origin.replace(/^https?:\/\//, "")} ↗</span>
+    </a>
+  </div>
+</section>

@@ -132,14 +132,16 @@ Il sito non è la parte difficile:
 - **Il modulo**: `/attiva/` (nome, email, dominio, telefono, «Da dove
   partiamo?», messaggio), `POST /api/contact` con le stesse guardie della
   casa; la risposta automatica nel suo aspetto.
-- **Le porte sulla casa**: la colonna «Tenere online» del mega menu, il
+- **Le porte sulla casa**: la fascia in home dopo «Cosa facciamo» (il
+  pannello che si accende, `src/engine/effects/online.ts`), la colonna
+  «Tenere online» del mega menu, il
   gruppo «Tenere online» di `/servizi`, l'argomento delle FAQ, il footer,
   ⌘K e Chi siamo. Senza prezzi.
 - **Il deploy**: il servizio `alpacode-hosting` in `docker-compose.yml`
   (`HOSTING_DOMAIN`), la CI, la card di condivisione.
 - **Non c'è ancora**: il checkout (Stripe con abbonamenti), la ricerca
   vera del dominio, le condizioni del servizio, l'area clienti o la
-  pagina di stato, la fascia in home sulla casa.
+  pagina di stato.
 
 ## Le domande (per decidere)
 

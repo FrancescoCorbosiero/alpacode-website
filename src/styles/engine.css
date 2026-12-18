@@ -22,6 +22,7 @@
 @import "../engine/effects/celebrate.css";
 @import "../../shared/engine/effects/stage.css";
 @import "../engine/effects/pane.css";
+@import "../engine/effects/online.css";
 
 /* The reading progress: the blue strut down the left edge. */
 [data-read-progress] {
