@@ -62,8 +62,9 @@ const unique = (items: FaqEntry[]): FaqEntry[] => {
 };
 
 const studio = (where: string) => doorTo("studio", "/servizi/", { site: "house", where });
+const hostingDoor = (where: string) => doorTo("hosting", "/", { site: "house", where });
 
-const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "studio", Omit<FaqTopic, "id">>> = {
+const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "studio" | "hosting", Omit<FaqTopic, "id">>> = {
   it: {
     costi: {
       title: "Costi e pagamenti",
@@ -138,6 +139,24 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         {
           q: "Quanto costano i corsi?",
           a: "Dipende dal percorso e dal formato: ti mandiamo il programma e la proposta su richiesta. Le guide e i corsi brevi da fare da sé si comprano su Alpacode Studio.",
+        },
+      ],
+    },
+    hosting: {
+      title: "Hosting, dominio ed email",
+      lede: "Tenere online il sito, il dominio e l'email: il lavoro di Alpacode Hosting.",
+      items: [
+        {
+          q: "Ospitate anche siti che non avete fatto voi?",
+          a: "Sì: è il lavoro di Alpacode Hosting, su hosting.alpacode.it. Il trasloco dal vecchio hosting lo facciamo noi, con le email.",
+        },
+        {
+          q: "Il dominio resta a nome mio?",
+          a: "Sì, è registrato a tuo nome. Se un giorno cambi, ti diamo il codice per trasferirlo e una copia del sito e delle email.",
+        },
+        {
+          q: "Gestite anche WordPress?",
+          a: "Sì: aggiornamenti, backup e certificato li seguiamo noi. Se vuoi mettere mano tu al sito, hai il tuo accesso.",
         },
       ],
     },
@@ -233,6 +252,24 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
       ],
     },
+    hosting: {
+      title: "Hosting, domain and email",
+      lede: "Keeping your site, domain and email online: the work of Alpacode Hosting.",
+      items: [
+        {
+          q: "Do you host sites you didn't build?",
+          a: "Yes: that's the work of Alpacode Hosting, on hosting.alpacode.it (in Italian). We move your site from the old host ourselves, email included.",
+        },
+        {
+          q: "Does the domain stay in my name?",
+          a: "Yes, it's registered in your name. If one day you move, we give you the transfer code and a copy of the site and the email.",
+        },
+        {
+          q: "Do you manage WordPress too?",
+          a: "Yes: updates, backups and certificates are on us. If you want to work on the site yourself, you have your own login.",
+        },
+      ],
+    },
     studio: {
       title: "Marketing and social",
       lede: "Social, brand, campaigns and SEO: the work of Alpacode Studio.",
@@ -323,6 +360,7 @@ export function faqPage(lang: Lang): FaqPageData {
       link: { href: localizePath("voucher", lang), label: it ? "Segnala un amico" : "Refer a friend" },
     },
     { id: "formazione", ...own.formazione, link: { href: localizePath("learning", lang), label: it ? "I corsi" : "The courses" } },
+    { id: "hosting", ...own.hosting, link: { href: hostingDoor("faq"), label: "Alpacode Hosting", external: true } },
     { id: "studio", ...own.studio, link: { href: studio("faq"), label: it ? "Alpacode Studio" : "Alpacode Studio", external: true } },
   ];
   return { ...UI[lang], topics };

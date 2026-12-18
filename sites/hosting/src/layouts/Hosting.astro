@@ -1,0 +1,79 @@
+---
+/* The hosting site's page: head and meta, the header, the footer, the
+   scripts. Every page passes its own meta. */
+import "@fontsource/archivo-black/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "../engine/core/core.css";
+import "../engine/effects/rack.css";
+import "../engine/effects/move.css";
+import "../styles/hosting.css";
+import Top from "../components/Top.astro";
+import Foot from "../components/Foot.astro";
+import { HOSTING } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Share card, from public/. */
+  og?: string;
+  ogAlt?: string;
+  noindex?: boolean;
+  /** Structured data for the page (schema.org objects). */
+  jsonld?: Record<string, unknown>[];
+}
+const { title, description, og = "/og-hosting-site.png", ogAlt = HOSTING.name, noindex = false, jsonld = [] } = Astro.props;
+const site = Astro.site ?? new URL(HOSTING.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogUrl = new URL(og, site).href;
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC;
+const umamiId = import.meta.env.PUBLIC_UMAMI_HOSTING_ID;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f0f3f9" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={HOSTING.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {jsonld.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {umamiSrc && umamiId && <script is:inline defer src={umamiSrc} data-website-id={umamiId} />}
+  </head>
+  <body>
+    <a class="hs-skip" href="#main">Vai al contenuto</a>
+    <Top />
+    <main id="main">
+      <slot />
+    </main>
+    <Foot />
+    <script>
+      import "../engine";
+    </script>
+  </body>
+</html>

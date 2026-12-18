@@ -7,6 +7,7 @@ Alpacode** (Monza · Milano, P.IVA 14463350968):
 | --- | --- | --- |
 | **alpacode.it** — the house | `src/` | Astro 5, prerendered pages + Node standalone adapter for the API routes. IT (default, `/`) + EN (`/en/`). Authority and craft: IT consulting, digitalization, automation, sites and e-commerce, custom software, LLM integrations, professional training; the programs (partner, referral); its marketing pages in its own formal voice. People come to it. |
 | **studio.alpacode.it** — Alpacode Studio | `sites/studio/` | The first compartment: the marketing (social, brand, UX, campaigns, SEO, strategy). Its own Astro site (Node adapter for the contact form and the checkout webhooks), Italian only, young register, products bought on the site. It goes out to find clients. |
+| **hosting.alpacode.it** — Alpacode Hosting | `sites/hosting/` | The second compartment: the site, the domain and the email kept online for a monthly fee (managed WordPress too). Its own Astro site (Node adapter for the request form), Italian only, the house's voice with the price said (`docs/hosting.md`). |
 
 The house includes its compartments: it talks to the same people and
 opens their doors where it talks about their work; every compartment
@@ -42,7 +43,8 @@ confirmation — check those before building on them.
 ```sh
 npm run dev | check | build | start      # the house (start: node dist/server/entry.mjs)
 npm run studio:dev | studio:check | studio:build | studio:start   # Alpacode Studio
-npm run og [-- og-name … | studio | work | services]   # share cards: tools/og -> public/ (studio -> sites/studio/public/)
+npm run hosting:dev | hosting:check | hosting:build | hosting:start   # Alpacode Hosting
+npm run og [-- og-name … | studio | hosting-site | work | services]   # share cards: tools/og -> public/ (studio, hosting-site -> their sites' public/)
 npm run icons | media | hero-video       # favicons, media, the home hero video (needs ffmpeg)
 npm run work-shots [-- id …]             # the projects' full-page screenshots, from their url
 npm run work-pull [-- id …]              # tools/work/lavori.txt (URL -> keywords): order, drafts, digests, shots
@@ -50,7 +52,7 @@ npm run badge-prompt                     # docs/credits-badge-prompt.md: places 
 ```
 
 Node 22 (as in the Dockerfiles and CI). CI (`.github/workflows/ci.yml`)
-runs check + build for both sites. There are no unit tests: verification
+runs check + build for every site. There are no unit tests: verification
 is check, build and looking at the pages (below).
 
 ## Map of the house (`src/`)
@@ -131,7 +133,7 @@ the shared effects). Alpacode Studio (`sites/studio/`): its own
 | `docs/voucher.md` | the referral program («Segnala un amico», `/voucher`) |
 | `docs/motion-direction.md` | the house's motion direction: «corpi rigidi, luce fluida», a brainstorm to decide (Italian) |
 | `docs/domain-tree.md` | the tree of domains the owner wants (alpacode.it the root, the studio the hub of the services, more specific subdomains below): the analysis, the proposal, the questions to decide before any page changes site (Italian) |
-| `docs/hosting.md` | the hosting compartment (decided, not built): why its own node, its register, the doors on the house, the questions to close first (Italian) |
+| `docs/hosting.md` | the hosting compartment: why its own node, its register, the doors on the house, what's built, the questions still open (Italian) |
 | `docs/headless-cms.md` | a plan for a CMS (nothing built) |
 | `sites/studio/README.md` | running and changing Alpacode Studio, buying on the site |
 | `README.md` | the v3 notes at the top are current; the v2 spec below them is historical where they disagree |
@@ -188,9 +190,11 @@ place in `registry.ts`.
 ## Verify before pushing
 
 1. `npm run check && npm run build` (and `npm run studio:check && npm
-   run studio:build` when `sites/studio/` or `shared/` changed).
+   run studio:build`, `npm run hosting:check && npm run hosting:build`
+   when their site or `shared/` changed).
 2. Serve the builds (`PORT=4401 node dist/server/entry.mjs`;
-   `PORT=4402 node sites/studio/dist/server/entry.mjs`) and look:
+   `PORT=4402 node sites/studio/dist/server/entry.mjs`;
+   `PORT=4403 node sites/hosting/dist/server/entry.mjs`) and look:
    Playwright with the pre-installed Chromium (`/opt/pw-browsers/chromium`
    in Claude Code cloud sessions) at 1440×900 and 390×844, pinned scenes
    at 390×664, plus a reduced-motion full-page shot.

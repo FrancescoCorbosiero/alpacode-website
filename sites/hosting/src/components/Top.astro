@@ -1,0 +1,28 @@
+---
+/* The header: the lockup, the home's chapters, the way to start, and
+   the link back to alpacode.it. On a phone the links fold into a
+   <details> menu: no script needed. */
+import Lockup from "./Lockup.astro";
+import { NAV, HOSTING, house } from "../data/site";
+---
+
+<header class="hs-top" data-header>
+  <div class="hs-wrap hs-top-row">
+    <a class="hs-brand" href="/" aria-label={`${HOSTING.name}, home`}><Lockup /></a>
+    <nav class="hs-nav" aria-label="Sezioni">
+      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <div class="hs-top-end">
+      <a class="hs-top-house" href={house("/", "header")}>alpacode.it <span aria-hidden="true">↗</span></a>
+      <a class="hs-btn hs-btn--sm" href="/attiva/">Attiva</a>
+      <details class="hs-menu" data-nav>
+        <summary aria-label="Menu"><span></span><span></span></summary>
+        <div class="hs-menu-panel">
+          {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href="/attiva/">Attiva il tuo hosting</a>
+          <a class="hs-menu-house" href={house("/", "menu")}>Siti e software: alpacode.it ↗</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

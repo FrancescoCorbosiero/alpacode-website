@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   /** Where the compartments live (shared/data/compartments.ts). */
   readonly PUBLIC_HOUSE_ORIGIN?: string;
   readonly PUBLIC_STUDIO_ORIGIN?: string;
+  readonly PUBLIC_HOSTING_ORIGIN?: string;
   /** The booking link (cal.com). */
   readonly PUBLIC_CALCOM_LINK?: string;
   /** Ad tags: shipped only when set, loaded only after consent (lib/consent.ts). */

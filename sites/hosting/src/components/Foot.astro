@@ -1,0 +1,57 @@
+---
+/* The footer: the service in a line and the ways to write, the
+   sections, Alpacode (the house and the studio), the legal pages and
+   the company's data. */
+import Lockup from "./Lockup.astro";
+import { NAV, HOSTING, business, house, wa, CAL } from "../data/site";
+import { companyLine } from "@shared/data/business";
+import { doorTo } from "@shared/data/compartments";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="hs-foot">
+  <div class="hs-wrap">
+    <div class="hs-foot-grid">
+      <div class="hs-foot-brand">
+        <a class="hs-brand" href="/"><Lockup /></a>
+        <p>{HOSTING.line.it}</p>
+        <div class="hs-foot-reach">
+          <a class="hs-foot-mail" href={`mailto:${business.email}`}>{business.email}</a>
+          <a class="hs-btn hs-btn--sm hs-btn--ghost" href={CAL} target="_blank" rel="noopener">Prenota una call</a>
+        </div>
+      </div>
+      <nav class="hs-foot-col" aria-label="L'hosting">
+        <b>L'hosting</b>
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/attiva/">Attiva</a>
+      </nav>
+      <nav class="hs-foot-col" aria-label="Alpacode">
+        <b>Alpacode</b>
+        <a href={house("/servizi/siti-web/", "footer")}>Siti web ↗</a>
+        <a href={house("/servizi/manutenzione/", "footer")}>Manutenzione ↗</a>
+        <a href={house("/lavori/", "footer")}>I lavori ↗</a>
+        <a href={house("/chi-siamo/", "footer")}>Chi siamo ↗</a>
+        <a href={doorTo("studio", "/", { site: "hosting", where: "footer" })}>Alpacode Studio ↗</a>
+      </nav>
+      <div class="hs-foot-col">
+        <b>Scrivici</b>
+        <a href={`mailto:${business.email}`}>Email</a>
+        <a href={wa()} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={business.social.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/attiva/">Il modulo</a>
+      </div>
+    </div>
+    <div class="hs-foot-legal">
+      <p>{HOSTING.name} è un marchio di {companyLine("it")} · {business.email}</p>
+    </div>
+    <div class="hs-foot-fine">
+      <p>© {year} {HOSTING.name}</p>
+      <nav aria-label="Note legali">
+        <a href="/privacy/">Privacy</a>
+        <a href="/cookie/">Cookie</a>
+        <a href={house("/termini/", "footer")}>Termini ↗</a>
+      </nav>
+    </div>
+  </div>
+</footer>

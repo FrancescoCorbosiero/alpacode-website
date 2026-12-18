@@ -27,3 +27,6 @@ jobs:
       # Alpacode Studio (sites/studio/), the first compartment.
       - run: npm run studio:check
       - run: npm run studio:build
+      # Alpacode Hosting (sites/hosting/), the second.
+      - run: npm run hosting:check
+      - run: npm run hosting:build

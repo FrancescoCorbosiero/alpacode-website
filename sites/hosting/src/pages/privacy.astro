@@ -1,0 +1,11 @@
+---
+import Hosting from "../layouts/Hosting.astro";
+import Legal from "../components/Legal.astro";
+import { LEGAL } from "../data/legal";
+
+const doc = LEGAL.privacy;
+---
+
+<Hosting title={`${doc.title} — Alpacode Hosting`} description={doc.lede}>
+  <Legal doc={doc} />
+</Hosting>

@@ -25,7 +25,7 @@ export const footer = {
   legal: { it: "Legale", en: "Legal" },
   rights: { it: "Tutti i diritti riservati", en: "All rights reserved" },
   services: { it: "Servizi", en: "Services" },
-  marketing: { it: "Marketing", en: "Marketing" },
+  marketing: { it: "Marketing e hosting", en: "Marketing & hosting" },
   referralTerms: { it: "Segnala un amico: condizioni", en: "Refer a friend: terms" },
   referralPrivacy: { it: "Segnala un amico: privacy", en: "Refer a friend: privacy" },
   /* Footer studio clock: "Monza, ore 19:44" — the time comes from
@@ -149,8 +149,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "Services · Alpacode Digital Solutions",
     },
     description: {
-      it: "Costruire, far crescere, insegnare: siti, e-commerce, software, branding, design, pubblicità e SEO. Anche quello che chiedi a un'agenzia, con un solo referente.",
-      en: "Build, grow, teach: websites, e-commerce, software, branding, design, advertising and SEO. Even what you'd ask an agency for, with one point of contact.",
+      it: "Costruire, tenere online, far crescere, insegnare: siti, e-commerce, software, hosting, branding, design, pubblicità e SEO. Anche quello che chiedi a un'agenzia, con un solo referente.",
+      en: "Build, keep online, grow, teach: websites, e-commerce, software, hosting, branding, design, advertising and SEO. Even what you'd ask an agency for, with one point of contact.",
     },
   },
   prodotti: {
@@ -199,8 +199,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "FAQ · Alpacode Digital Solutions",
     },
     description: {
-      it: "Le risposte alle domande che ci fanno più spesso, per argomento: costi e pagamenti, come lavoriamo, dopo il lancio, i siti a canone, il programma partner, la formazione, il marketing.",
-      en: "Answers to the questions we hear most, by topic: costs and payments, how we work, after launch, sites on a yearly fee, the partner programme, training, marketing.",
+      it: "Le risposte alle domande che ci fanno più spesso, per argomento: costi e pagamenti, come lavoriamo, dopo il lancio, i siti a canone, il programma partner, la formazione, l'hosting, il marketing.",
+      en: "Answers to the questions we hear most, by topic: costs and payments, how we work, after launch, sites on a yearly fee, the partner programme, training, hosting, marketing.",
     },
   },
   contatti: {

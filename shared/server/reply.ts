@@ -14,7 +14,7 @@ import { readEnv } from "./env";
 import { rateLimiter } from "./guard";
 import type { Mail } from "./mail";
 
-export type Site = "house" | "studio";
+export type Site = "house" | "studio" | "hosting";
 
 export interface ReplyInput {
   site: Site;
@@ -83,6 +83,24 @@ function words(r: ReplyInput): Words {
       noMessage: "Nessun messaggio: ci hai lasciato i tuoi contatti.",
       signoff: "Alpacode Studio",
       why: "Ti scriviamo perché hai compilato il modulo su studio.alpacode.it. Non eri tu? Ignora questa email: non ti scriveremo altro.",
+      privacy: "Privacy",
+      privacyPath: "/privacy/",
+    };
+  }
+  if (r.site === "hosting") {
+    return {
+      subject: `Ricevuta, ${first} · Alpacode Hosting`,
+      preheader: `La tua richiesta è arrivata: la legge una persona e ti risponde da ${box} con i passi per partire.`,
+      kicker: "Richiesta ricevuta",
+      title: `Grazie, ${first}.`,
+      body: `La tua richiesta è arrivata e la legge una persona, non un sistema di ticket: ti rispondiamo da ${box} con i passi per mettere online il tuo sito.`,
+      callLine: "Preferisci parlarne a voce? Trenta minuti di call: ci racconti cosa hai e cosa ti serve.",
+      callButton: "Prenota una call",
+      recapLabel: "La tua richiesta",
+      aboutLabel: "Da dove partiamo",
+      noMessage: "Nessun messaggio: ci hai lasciato i tuoi contatti.",
+      signoff: "Alpacode Hosting",
+      why: "Ti scriviamo perché hai compilato il modulo su hosting.alpacode.it. Non eri tu? Ignora questa email: non ti scriveremo altro.",
       privacy: "Privacy",
       privacyPath: "/privacy/",
     };
@@ -163,10 +181,28 @@ const LOOK: Record<Site, Look> = {
     wordmark: "ALPACODE STUDIO",
     recap: "#0F131A",
   },
+  // The house's paper and square corners, the hosting's light.
+  hosting: {
+    page: "#F0F3F9",
+    card: "#FFFFFF",
+    ink: "#0B0E14",
+    mute: "#465065",
+    rule: "#D3DAE6",
+    accent: "#1FD18B",
+    onAccent: "#0B0E14",
+    radius: "0",
+    wordmark: "ALPACODE HOSTING",
+    recap: "#F0F3F9",
+  },
 };
 
 function legalLine(site: Site): string {
-  const owner = site === "studio" ? `Alpacode Studio è un marchio di ${business.name}` : business.name;
+  const owner =
+    site === "studio"
+      ? `Alpacode Studio è un marchio di ${business.name}`
+      : site === "hosting"
+        ? `Alpacode Hosting è un marchio di ${business.name}`
+        : business.name;
   return `${owner} · ${business.locations} · P.IVA ${business.vat}`;
 }
 
@@ -203,7 +239,7 @@ export function autoReply(r: ReplyInput): Mail {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(w.preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${l.page}">
 <tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${l.card};border-radius:${l.radius};${r.site === "house" ? `border:1px solid ${l.rule};` : ""}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${l.card};border-radius:${l.radius};${r.site !== "studio" ? `border:1px solid ${l.rule};` : ""}">
 <tr><td style="padding:28px 32px 0">
 <p style="margin:0;font:400 20px/1 ${DISPLAY};letter-spacing:-.02em;color:${l.ink}">${esc(l.wordmark)}</p>
 </td></tr>
@@ -219,7 +255,7 @@ export function autoReply(r: ReplyInput): Mail {
 <a href="${esc(r.book)}" style="display:inline-block;padding:14px 22px;background:${l.accent};color:${l.onAccent};border-radius:${r.site === "studio" ? "999px" : "0"};font:700 15px/1 ${TEXT};text-decoration:none">${esc(w.callButton)} &rarr;</a>
 </td></tr>
 <tr><td style="padding:28px 32px 0">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${l.recap};border-radius:${r.site === "studio" ? "14px" : "0"};${r.site === "house" ? `border-left:3px solid ${l.accent};` : ""}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${l.recap};border-radius:${r.site === "studio" ? "14px" : "0"};${r.site !== "studio" ? `border-left:3px solid ${l.accent};` : ""}">
 <tr><td style="padding:18px 20px">
 <p style="margin:0 0 10px;font:800 12px/1 ${TEXT};letter-spacing:.06em;text-transform:uppercase;color:${l.mute}">${esc(w.recapLabel)}</p>
 ${recap}
@@ -228,7 +264,7 @@ ${recap}
 </td></tr>
 <tr><td style="padding:26px 32px 30px">
 <p style="margin:0;font:700 15px/1.4 ${TEXT};color:${l.ink}">${esc(w.signoff)}</p>
-<p style="margin:4px 0 0;font:400 14px/1.4 ${TEXT}"><a href="${esc(r.origin)}" style="color:${l.accent};text-decoration:none">${esc(site)}</a></p>
+<p style="margin:4px 0 0;font:400 14px/1.4 ${TEXT}"><a href="${esc(r.origin)}" style="color:${r.site === "hosting" ? l.ink : l.accent};text-decoration:none">${esc(site)}</a></p>
 </td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
@@ -263,10 +299,10 @@ ${esc(w.why)} <a href="${esc(privacy)}" style="color:${l.mute}">${esc(w.privacy)
   ].join("\n");
 
   return {
-    tag: r.site === "studio" ? "studio-reply" : "reply",
+    tag: r.site === "house" ? "reply" : `${r.site}-reply`,
     to: r.email,
     replyTo: readEnv("CONTACT_TO_EMAIL") ?? business.email,
-    fromName: r.site === "studio" ? "Alpacode Studio" : "Alpacode",
+    fromName: r.site === "studio" ? "Alpacode Studio" : r.site === "hosting" ? "Alpacode Hosting" : "Alpacode",
     subject: w.subject,
     text,
     html,

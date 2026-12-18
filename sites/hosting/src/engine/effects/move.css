@@ -1,0 +1,20 @@
+/* move — lights on a variable (effects/move.ts): --on 1 is the end
+   state, the default without the script or under reduced motion. */
+.hs-move [data-step],
+.hs-move .hs-move-end.is-new {
+  --on: 1;
+}
+.hs-move [data-step] {
+  opacity: calc(0.32 + 0.68 * var(--on));
+}
+.hs-move [data-step] .hs-step-no {
+  background: color-mix(in srgb, var(--signal) calc(var(--on) * 100%), transparent);
+  border-color: color-mix(in srgb, var(--signal) calc(var(--on) * 100%), var(--rule));
+}
+.hs-move .hs-move-end.is-new .hs-led {
+  background: color-mix(in srgb, var(--signal) calc(var(--on) * 100%), var(--led-off));
+  box-shadow: 0 0 calc(var(--on) * 14px) color-mix(in srgb, var(--signal) 70%, transparent);
+}
+.hs-move .hs-move-fill {
+  transform-origin: left center;
+}

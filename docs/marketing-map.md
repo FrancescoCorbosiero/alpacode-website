@@ -45,6 +45,11 @@ work:
   three read the registry's `DOORS`), the FAQ's answers, the learning
   page's studio card.
 
+For the hosting: the mega menu's «Tenere online» column, the
+«Tenere online» group of `/servizi`, the FAQ's «Hosting, dominio ed
+email», the footer's «Marketing e hosting» column, the ⌘K and «Chi
+siamo» (the registry). The hosting's header and footer lead back home.
+
 On the studio, the home's readers («In chi ti identifichi?», `READERS`)
 are one card per reader; the last two open on the house
 (`/per-chi-fa-siti`, `/voucher`), and the header, the footer and the
@@ -61,6 +66,7 @@ work (`Proof.astro`) lead back to alpacode.it.
 | Freelance social media managers | `/social-media-manager` (linked from the outreach emails) | the tech team behind them, white label: a fixed rate, their margin, the client stays theirs | a 15-minute call, WhatsApp, the form |
 | People who know someone | `/voucher` (+ `/nuova-attivita`) | the referral program | their link |
 | People who want to be seen, remembered, chosen | studio.alpacode.it | social, brand, UX, campaigns, SEO; the packages | the form, a package |
+| People who need their site, domain and email kept online (or moved) | hosting.alpacode.it | the plan (24 € a month, said there, never on the house), the move, the domain that stays theirs | the request (`/attiva/`), a call |
 | People who want to do it themselves | studio `/prodotti` | the site guide (22 €, + marketing module 48 €), the crash course *AI al lavoro* | the checkout |
 
 The house's audience registry (which page speaks to whom, the "other
@@ -106,9 +112,9 @@ of their values ("Sources: FAST …"), lines of that history.
 
 ## Still to decide
 
-- The hosting compartment (decided 17 December: its own node, a branch
-  of the house beside the studio; the house's voice with prices stated):
-  its name, the plan's contents, the doors. `docs/hosting.md`.
+- The hosting compartment (Alpacode Hosting, hosting.alpacode.it,
+  `sites/hosting/`; built 18 December, not online): the plan's contents,
+  VAT and term, the checkout, the service terms. `docs/hosting.md`.
 - The packages' prices and the crash course's; the checkout links of
   every product (`sites/studio/src/data/products.ts`, `packages.ts`).
 - The real contents of the guide, the module and the course.

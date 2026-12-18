@@ -1,8 +1,11 @@
 # L'hosting di Alpacode — il terzo nodo
 
 _Brainstorm del 17 dicembre 2026. **Deciso**: l'hosting è un
-compartimento suo, non una sezione della casa né dello Studio. Il resto
-è proposta: le domande in fondo vanno chiuse prima di costruire._
+compartimento suo, non una sezione della casa né dello Studio, e si
+chiama «Alpacode Hosting» su hosting.alpacode.it. **Costruito** il 18
+dicembre (sotto, «Cosa c'è»): le domande in fondo restano aperte, e
+finché non sono chiuse in pagina non va nessun numero né promessa in
+più._
 
 ## La richiesta
 
@@ -116,11 +119,32 @@ Il sito non è la parte difficile:
 - dove girano i siti (server nell'UE) e come si fanno i backup;
 - fatture e IVA: 24 € IVA inclusa o più IVA; privati o solo partite IVA.
 
+## Cosa c'è (18 dicembre)
+
+- **Il sito**: `sites/hosting/` (il suo `README.md`), sul motore
+  condiviso. `/` e `/attiva/`, privacy e cookie in bozza, 404. Le mosse
+  sue: la scena della testata in CSS (l'indirizzo si scrive, il lucchetto
+  si chiude, la pagina si costruisce, la luce si accende, arriva la prima
+  mail, il backup si riempie; il nome che scrivi nel campo finisce nella
+  barra), `rack` (il piano: le righe entrano nel rack come unità e si
+  accendono), `move` (il trasloco: il sito viaggia lungo la linea con lo
+  scroll, i passi si accendono). A movimento ridotto, tutto acceso.
+- **Il modulo**: `/attiva/` (nome, email, dominio, telefono, «Da dove
+  partiamo?», messaggio), `POST /api/contact` con le stesse guardie della
+  casa; la risposta automatica nel suo aspetto.
+- **Le porte sulla casa**: la colonna «Tenere online» del mega menu, il
+  gruppo «Tenere online» di `/servizi`, l'argomento delle FAQ, il footer,
+  ⌘K e Chi siamo. Senza prezzi.
+- **Il deploy**: il servizio `alpacode-hosting` in `docker-compose.yml`
+  (`HOSTING_DOMAIN`), la CI, la card di condivisione.
+- **Non c'è ancora**: il checkout (Stripe con abbonamenti), la ricerca
+  vera del dominio, le condizioni del servizio, l'area clienti o la
+  pagina di stato, la fascia in home sulla casa.
+
 ## Le domande (per decidere)
 
-1. **Il nome e il sottodominio.** «Alpacode Hosting» su
-   hosting.alpacode.it è la proposta semplice; un nome che parli di
-   alpaca e recinti è possibile, senza scivolare nel buffo.
+1. ~~Il nome e il sottodominio.~~ Deciso: «Alpacode Hosting» su
+   hosting.alpacode.it.
 2. **Cosa comprendono i 24 €/mese.** Solo WordPress gestito, o anche i
    siti che costruiamo noi? Quante caselle email, quanto spazio? Il sito
    stesso è compreso, o solo l'hosting di un sito che il cliente ha già?

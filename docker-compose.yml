@@ -7,7 +7,8 @@
 # automatically via the global ACME email.
 #
 # Deploy:  docker compose up -d --build
-# Domains: SITE_DOMAIN (alpacode.it) and STUDIO_DOMAIN (studio.alpacode.it);
+# Domains: SITE_DOMAIN (alpacode.it), STUDIO_DOMAIN (studio.alpacode.it)
+#          and HOSTING_DOMAIN (hosting.alpacode.it);
 #          point their DNS A/AAAA records at the VPS first so Let's Encrypt
 #          can issue the certificates. A wildcard record (*.alpacode.it)
 #          covers every compartment to come.
@@ -37,6 +38,7 @@ services:
         PUBLIC_UMAMI_ID: "${PUBLIC_UMAMI_ID:-}"
         PUBLIC_HOUSE_ORIGIN: "https://${SITE_DOMAIN:-alpacode.it}"
         PUBLIC_STUDIO_ORIGIN: "https://${STUDIO_DOMAIN:-studio.alpacode.it}"
+        PUBLIC_HOSTING_ORIGIN: "https://${HOSTING_DOMAIN:-hosting.alpacode.it}"
     image: alpacode-website:latest
     container_name: alpacode-website
     restart: unless-stopped
@@ -142,6 +144,61 @@ services:
       GUMROAD_SELLER_ID: "${GUMROAD_SELLER_ID:-}"
     labels:
       caddy: "${STUDIO_DOMAIN:-studio.alpacode.it}"
+      caddy.reverse_proxy: "{{upstreams 4321}}"
+      caddy.encode: "zstd gzip"
+      caddy.header.X-Content-Type-Options: "nosniff"
+      caddy.header.Referrer-Policy: "strict-origin-when-cross-origin"
+      caddy.header.X-Frame-Options: "SAMEORIGIN"
+      caddy.header.Permissions-Policy: "geolocation=(), camera=(), microphone=()"
+      caddy.header.Strict-Transport-Security: "max-age=31536000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4321/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # Alpacode Hosting (hosting.alpacode.it) — the site, the domain and the
+  # email kept online for a monthly fee (docs/hosting.md): sites/hosting/,
+  # a Node server like the others, up on the same `docker compose up -d
+  # --build`. Until HOSTING_DOMAIN resolves, Caddy retries its
+  # certificate alone (the other sites are unaffected).
+  alpacode-hosting:
+    build:
+      context: .
+      dockerfile: sites/hosting/Dockerfile
+      args:
+        HOSTING_SITE: "https://${HOSTING_DOMAIN:-hosting.alpacode.it}"
+        PUBLIC_HOUSE_ORIGIN: "https://${SITE_DOMAIN:-alpacode.it}"
+        PUBLIC_STUDIO_ORIGIN: "https://${STUDIO_DOMAIN:-studio.alpacode.it}"
+        PUBLIC_HOSTING_ORIGIN: "https://${HOSTING_DOMAIN:-hosting.alpacode.it}"
+        PUBLIC_CALCOM_LINK: "${PUBLIC_CALCOM_LINK:-https://cal.eu/alpacode/30min}"
+        PUBLIC_UMAMI_SRC: "${PUBLIC_UMAMI_SRC:-}"
+        PUBLIC_UMAMI_HOSTING_ID: "${PUBLIC_UMAMI_HOSTING_ID:-}"
+    image: alpacode-hosting:latest
+    container_name: alpacode-hosting
+    restart: unless-stopped
+    networks:
+      - caddy
+    expose:
+      - "4321"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4321"
+      NODE_ENV: "production"
+      # The same mail setup as the house (the request form, the reply).
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-465}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASS: "${SMTP_PASS:-}"
+      CONTACT_AUTOREPLY: "${CONTACT_AUTOREPLY:-1}"
+      AWS_REGION: "${AWS_REGION:-}"
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+      CONTACT_TO_EMAIL: "${CONTACT_TO_EMAIL:-info@alpacode.it}"
+      CONTACT_FROM_EMAIL: "${CONTACT_FROM_EMAIL:-info@alpacode.it}"
+    labels:
+      caddy: "${HOSTING_DOMAIN:-hosting.alpacode.it}"
       caddy.reverse_proxy: "{{upstreams 4321}}"
       caddy.encode: "zstd gzip"
       caddy.header.X-Content-Type-Options: "nosniff"

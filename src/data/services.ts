@@ -3,6 +3,9 @@ import { doorTo } from "@shared/data/compartments";
 
 /** Growing is the studio's work: the group opens its door. */
 const studio = doorTo("studio", "/servizi/", { site: "house", where: "servizi" });
+/** Keeping a site online is the hosting's work (docs/hosting.md): its
+ *  group opens that door. No prices on the house: the fee is said there. */
+const hosting = doorTo("hosting", "/", { site: "house", where: "servizi" });
 
 /** The anchor of a service on /servizi/ ("Siti & web app" → "siti-web-app"):
  *  the footer and the mega menu link straight to it. */
@@ -29,7 +32,7 @@ export interface ServiceGroup {
   tagline: string;
   rows: ServiceRow[];
   /** A compartment that runs this work (shared/data/compartments.ts). */
-  door?: { text: string; label: string; href: string };
+  door?: { text: string; label: string; href: string; /** Where a row of the group says it leads. */ rowLabel: string };
 }
 export interface ServiziPageData {
   crumb: string;
@@ -44,9 +47,9 @@ export interface ServiziPageData {
 export const servizi: Record<Lang, ServiziPageData> = {
   it: {
     crumb: "Servizi",
-    h1Line1: "Costruire. Far crescere.",
-    h1Line2: "Insegnare.",
-    lede: "Tre aree, un solo metodo: capire cosa ti serve davvero e trovare la soluzione più adatta — anche al tuo budget. Compreso quello che di solito chiedi a un'agenzia.",
+    h1Line1: "Costruire. Tenere online.",
+    h1Line2: "Far crescere. Insegnare.",
+    lede: "Quattro aree, un solo metodo: capire cosa ti serve davvero e trovare la soluzione più adatta — anche al tuo budget. Compreso quello che di solito chiedi a un'agenzia.",
     statement:
       "Non lavoriamo a listino: partiamo dal tuo obiettivo e dal tuo budget, anche quando è contenuto, e cerchiamo la soluzione più adatta.",
     groups: [
@@ -117,16 +120,39 @@ export const servizi: Record<Lang, ServiziPageData> = {
         ],
       },
       {
+        verb: "Tenere online",
+        tagline: "Il sito, il dominio e l'email, tenuti online da noi.",
+        door: {
+          text: "Questo è il lavoro di Alpacode Hosting: il sito (anche WordPress gestito), il dominio a tuo nome e l'email in un canone mensile, con una persona che conosce il tuo sito.",
+          label: "Vai all'hosting",
+          href: hosting,
+          rowLabel: "Su Alpacode Hosting",
+        },
+        rows: [
+          {
+            n: "07",
+            t: "Hosting, dominio & email",
+            d: "Il sito sul nostro server, il dominio registrato a tuo nome, le caselle email sul tuo dominio. Aggiornamenti, backup e certificato li seguiamo noi; il trasloco dal vecchio hosting anche.",
+            meta: [
+              { k: "Formato", v: "Canone mensile" },
+              { k: "Anche", v: "WordPress gestito" },
+              { k: "Trasloco", v: "Lo facciamo noi" },
+            ],
+          },
+        ],
+      },
+      {
         verb: "Far crescere",
         tagline: "Quello che di solito chiedi a un'agenzia di comunicazione, qui sotto lo stesso tetto.",
         door: {
           text: "Questo è il lavoro di Alpacode Studio: social e contenuti, brand, UX, campagne e SEO, con pacchetti pronti per partire.",
           label: "Vai allo studio",
           href: studio,
+          rowLabel: "Su Alpacode Studio",
         },
         rows: [
           {
-            n: "07",
+            n: "08",
             t: "Branding & identità visiva",
             d: "Logo, palette, tono di voce e linee guida. L'immagine coordinata che ti fa sembrare — ed essere — professionale.",
             meta: [
@@ -136,7 +162,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "08",
+            n: "09",
             t: "Design UI/UX",
             d: "Interfacce belle e facili da usare. Studiamo come si muovono le persone e togliamo ogni attrito tra loro e l'obiettivo.",
             meta: [
@@ -146,7 +172,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "09",
+            n: "10",
             t: "Pubblicità & campagne",
             d: "Campagne Google e Meta gestite con criterio: budget sotto controllo, risultati misurati, niente soldi buttati.",
             meta: [
@@ -156,7 +182,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "10",
+            n: "11",
             t: "SEO & contenuti",
             d: "Ti facciamo trovare da chi ti cerca. Posizionamento, contenuti e velocità del sito, con numeri verificabili.",
             meta: [
@@ -172,7 +198,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
         tagline: "Quello che impariamo, te lo lasciamo. Così diventi autonomo.",
         rows: [
           {
-            n: "11",
+            n: "12",
             t: "Corsi & percorsi",
             d: "Percorsi pratici per chi vuole imparare a muoversi nel digitale, dai primi passi fino agli approfondimenti.",
             meta: [
@@ -182,7 +208,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "12",
+            n: "13",
             t: "Kit & risorse pro",
             d: "Template, starter e snippet pronti all'uso, con documentazione in italiano e aggiornamenti nel tempo.",
             meta: [
@@ -192,7 +218,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "13",
+            n: "14",
             t: "Formazione per team",
             d: "Formazione su misura per le aziende, calibrata sui tuoi strumenti e sui tuoi casi reali, con supporto anche dopo l'aula.",
             meta: [
@@ -207,9 +233,9 @@ export const servizi: Record<Lang, ServiziPageData> = {
   },
   en: {
     crumb: "Services",
-    h1Line1: "Build. Grow.",
-    h1Line2: "Teach.",
-    lede: "Three areas, one method: understand what you actually need and find the right fit — for your budget too. Including the things you'd normally ask an agency for.",
+    h1Line1: "Build. Keep online.",
+    h1Line2: "Grow. Teach.",
+    lede: "Four areas, one method: understand what you actually need and find the right fit — for your budget too. Including the things you'd normally ask an agency for.",
     statement:
       "We don't work from a price list: we start from your goal and your budget, even a modest one, and look for the solution that fits best.",
     groups: [
@@ -280,16 +306,39 @@ export const servizi: Record<Lang, ServiziPageData> = {
         ],
       },
       {
+        verb: "Keep online",
+        tagline: "Your site, domain and email, kept online by us.",
+        door: {
+          text: "This is the work of Alpacode Hosting: your site (managed WordPress too), a domain in your name and email for a monthly fee, with a person who knows your site. In Italian.",
+          label: "Go to hosting",
+          href: hosting,
+          rowLabel: "On Alpacode Hosting",
+        },
+        rows: [
+          {
+            n: "07",
+            t: "Hosting, domain & email",
+            d: "Your site on our server, the domain registered in your name, mailboxes on your domain. Updates, backups and certificates are on us; so is the move from your old host.",
+            meta: [
+              { k: "Format", v: "Monthly fee" },
+              { k: "Also", v: "Managed WordPress" },
+              { k: "Moving", v: "We do it" },
+            ],
+          },
+        ],
+      },
+      {
         verb: "Grow",
         tagline: "What you'd normally ask a communication agency for, here under one roof.",
         door: {
           text: "This is the work of Alpacode Studio: social and content, brand, UX, campaigns and SEO, with ready-made packages. In Italian.",
           label: "Go to the studio",
           href: studio,
+          rowLabel: "On Alpacode Studio",
         },
         rows: [
           {
-            n: "07",
+            n: "08",
             t: "Branding & visual identity",
             d: "Logo, palette, tone of voice and guidelines. The coordinated image that makes you look — and be — professional.",
             meta: [
@@ -299,7 +348,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "08",
+            n: "09",
             t: "UI/UX design",
             d: "Interfaces that are beautiful and easy to use. We study how people move and remove every bit of friction between them and the goal.",
             meta: [
@@ -309,7 +358,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "09",
+            n: "10",
             t: "Advertising & campaigns",
             d: "Google and Meta campaigns run with judgment: budget under control, results measured, no money wasted.",
             meta: [
@@ -319,7 +368,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "10",
+            n: "11",
             t: "SEO & content",
             d: "We get you found by the people looking for you. Ranking, content and site speed, with numbers you can verify.",
             meta: [
@@ -335,7 +384,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
         tagline: "What we learn, we hand over. So you become independent.",
         rows: [
           {
-            n: "11",
+            n: "12",
             t: "Courses & paths",
             d: "Practical paths for anyone who wants to find their way in digital, from first steps to deeper dives.",
             meta: [
@@ -345,7 +394,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "12",
+            n: "13",
             t: "Pro kits & resources",
             d: "Templates, starters and snippets ready to use, with documentation and updates over time.",
             meta: [
@@ -355,7 +404,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
             ],
           },
           {
-            n: "13",
+            n: "14",
             t: "Team training",
             d: "Bespoke training for companies, calibrated on your tools and your real cases, with support after class too.",
             meta: [

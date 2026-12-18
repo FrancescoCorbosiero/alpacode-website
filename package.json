@@ -18,6 +18,10 @@
     "studio:build": "astro build --root sites/studio",
     "studio:check": "astro check --root sites/studio",
     "studio:start": "node sites/studio/dist/server/entry.mjs",
+    "hosting:dev": "astro dev --root sites/hosting",
+    "hosting:build": "astro build --root sites/hosting",
+    "hosting:check": "astro check --root sites/hosting",
+    "hosting:start": "node sites/hosting/dist/server/entry.mjs",
     "work-shots": "node tools/work/shots.mjs",
     "work-pull": "node tools/work/pull.mjs",
     "badge-prompt": "node tools/badge/prompt.mjs"

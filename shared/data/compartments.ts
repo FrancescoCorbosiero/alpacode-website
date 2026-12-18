@@ -10,6 +10,8 @@
    compartment's header leads back to the house.
 
    studio.alpacode.it is the first: the marketing.
+   hosting.alpacode.it is the second: the site, the domain and the
+   email, kept online for a monthly fee (docs/hosting.md).
 
    The compartments make a tree (docs/domain-tree.md): the house is
    the root, every other node names its parent. In DNS they're all
@@ -23,7 +25,7 @@
    ============================================================ */
 import type { Lang, Localized } from "../i18n";
 
-export type CompartmentId = "house" | "studio";
+export type CompartmentId = "house" | "studio" | "hosting";
 
 /** Where a node stands in the tree: the root (the house), a branch
  *  (a line of work with its own readers, voice and way to buy: the
@@ -79,6 +81,21 @@ export const COMPARTMENTS: Record<CompartmentId, Compartment> = {
       en: "Alpacode's marketing: brand, social and content, UX, campaigns and SEO.",
     },
     accent: "#d4ff3a",
+    accentOn: "#0b0e14",
+    langs: ["it"],
+  },
+  hosting: {
+    id: "hosting",
+    kind: "branch",
+    parent: "house",
+    name: "Alpacode Hosting",
+    tag: "Hosting",
+    origin: origin("PUBLIC_HOSTING_ORIGIN", "https://hosting.alpacode.it"),
+    line: {
+      it: "Il sito, il dominio e l'email, tenuti online da noi. Anche WordPress gestito.",
+      en: "Your site, domain and email, kept online by us. Managed WordPress too.",
+    },
+    accent: "#1fd18b",
     accentOn: "#0b0e14",
     langs: ["it"],
   },

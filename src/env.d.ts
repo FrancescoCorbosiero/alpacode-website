@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   /** Where the compartments live (shared/data/compartments.ts). */
   readonly PUBLIC_HOUSE_ORIGIN?: string;
   readonly PUBLIC_STUDIO_ORIGIN?: string;
+  readonly PUBLIC_HOSTING_ORIGIN?: string;
   readonly AWS_REGION?: string;
   readonly AWS_DEFAULT_REGION?: string;
   readonly AWS_ACCESS_KEY_ID?: string;

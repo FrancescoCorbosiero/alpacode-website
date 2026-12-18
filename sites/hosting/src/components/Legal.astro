@@ -1,0 +1,31 @@
+---
+/* A legal page (data/legal.ts). */
+import type { LegalDoc } from "../data/legal";
+
+interface Props {
+  doc: LegalDoc;
+}
+const { doc } = Astro.props;
+---
+
+<section class="hs-hero hs-hero--solo" data-hero>
+  <div class="hs-wrap">
+    <p class="hs-kicker" data-intro style="--i:0">Note legali · {doc.updated}</p>
+    <h1 class="hs-title"><span class="hs-line"><span style="--i:1">{doc.title}.</span></span></h1>
+    <p class="hs-lede" data-intro style="--i:2">{doc.lede}</p>
+  </div>
+</section>
+<section class="hs-section hs-section--flush">
+  <div class="hs-wrap">
+    <div class="hs-prose">
+      {
+        doc.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            <Fragment set:html={s.body} />
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>

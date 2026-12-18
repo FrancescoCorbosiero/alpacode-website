@@ -17,6 +17,7 @@
    Run after adding or editing a card:   npm run og
    Only some cards (no blog covers):     npm run og -- og-hosting og-ai
    Alpacode Studio's cards (studio.mjs → sites/studio/public/):  npm run og -- studio
+   Alpacode Hosting's card (hosting-site.mjs → sites/hosting/public/): npm run og -- hosting-site
    The case pages' cards (work.mjs → public/og-work-*.jpg):      npm run og -- work
    The service pages' cards (services.mjs → public/og-servizio-*.png): npm run og -- services
    Chrome is auto-detected; override with OG_CHROME=/path/to/chrome.
@@ -33,6 +34,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { COVERS, coverSvg } from "./covers.mjs";
 import { STUDIO_CARDS, studioSvg } from "./studio.mjs";
+import { HOSTING_SITE_CARDS, hostingSiteSvg } from "./hosting-site.mjs";
 import { workCards, workSvg } from "./work.mjs";
 import { SERVICE_CARDS, serviceSvg } from "./services.mjs";
 
@@ -131,11 +133,13 @@ const sources = readdirSync(here)
   .sort();
 // "studio" picks all of the studio's cards; their names pick one by one.
 const studioCards = STUDIO_CARDS.filter((c) => only.length === 0 || only.includes("studio") || only.includes(c.name));
+// "hosting-site" picks the hosting site's card(s).
+const hostingCards = HOSTING_SITE_CARDS.filter((c) => only.length === 0 || only.includes("hosting-site") || only.includes(c.name));
 // "work" picks every case page's card; their names pick one by one.
 const caseCards = (await workCards(root)).filter((c) => only.length === 0 || only.includes("work") || only.includes(c.name));
 // "services" picks every service page's card; their names pick one by one.
 const serviceCards = SERVICE_CARDS.filter((c) => only.length === 0 || only.includes("services") || only.includes(c.name));
-if (sources.length === 0 && studioCards.length === 0 && caseCards.length === 0 && serviceCards.length === 0) {
+if (sources.length === 0 && studioCards.length === 0 && hostingCards.length === 0 && caseCards.length === 0 && serviceCards.length === 0) {
   console.error("No card matches — nothing to render.");
   process.exit(1);
 }
@@ -154,6 +158,13 @@ try {
   mkdirSync(studioOut, { recursive: true });
   for (const card of studioCards) {
     await renderSvgTo(studioSvg(card), join(studioOut, `${card.name}.png`), `studio:${card.name} -> sites/studio/public/${card.name}.png`);
+  }
+
+  // 2b) Alpacode Hosting: generated from specs -> sites/hosting/public/<name>.png.
+  const hostingOut = join(root, "sites", "hosting", "public");
+  mkdirSync(hostingOut, { recursive: true });
+  for (const card of hostingCards) {
+    await renderSvgTo(hostingSiteSvg(card), join(hostingOut, `${card.name}.png`), `hosting:${card.name} -> sites/hosting/public/${card.name}.png`);
   }
 
   // 3) The case pages: one card per project and language -> public/og-work-*.jpg.

@@ -34,7 +34,7 @@ const mobileNavItems: MobileNavItem[] = PAGES.map((p) => {
   if (p.mega) {
     const menu = megaByKey(p.mega);
     item.mega = {
-      columns: [menu.colA, menu.colB].map((col) => ({
+      columns: [menu.colA, menu.colB, menu.colC].filter((c) => c !== undefined).map((col) => ({
         title: col.door ? `${col.title[lang]} · ${col.door[lang]} ↗` : col.title[lang],
         items: col.items.map((it) => ({
           n: it.n,

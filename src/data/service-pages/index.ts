@@ -6,7 +6,7 @@
    none shown: no placeholder proof). The copy is in the files next
    to this one; the view is components/landing/ServiceLanding.astro;
    the hero's machine is lib/landing/machines.ts.
-   The growth services (/servizi 07–10) are Alpacode Studio's work:
+   The growth services (/servizi 08–11) are Alpacode Studio's work:
    they open its door, they have no page here.
    ============================================================ */
 import type { Lang } from "../../i18n/types";
@@ -60,7 +60,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   { slug: "integrazioni-ai", rows: ["05"], copy: integrazioniAi },
   { slug: "manutenzione", rows: ["06"], copy: manutenzione },
-  { slug: "formazione", rows: ["11", "13"], copy: formazione },
+  { slug: "formazione", rows: ["12", "14"], copy: formazione },
 ];
 
 /** The page's path, as localizePath takes it. */

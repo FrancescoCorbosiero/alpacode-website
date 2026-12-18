@@ -24,10 +24,15 @@ export interface MegaMenu {
   feature: { small: Localized; display: Localized; cta: Localized; href: MegaKey };
   colA: MegaColumn;
   colB: MegaColumn;
+  /** A third column, when the menu has one (the hosting's door). */
+  colC?: MegaColumn;
 }
 
 /** The studio's services, from the house's mega menu. */
 const studio = (hash: string) => doorTo("studio", `/servizi/${hash}`, { site: "house", where: "mega" });
+/** The hosting's sections, from the house's mega menu (no prices here:
+ *  the fee is said on hosting.alpacode.it). */
+const hosting = (hash: string) => doorTo("hosting", `/${hash}`, { site: "house", where: "mega" });
 
 export const megaServizi: MegaMenu = {
   feature: {
@@ -112,6 +117,40 @@ export const megaServizi: MegaMenu = {
           en: "Google and Meta campaigns, search, content. Get found",
         },
         href: studio("#scegliere"),
+      },
+    ],
+  },
+  // Keeping a site online is the hosting's work: the column opens its door.
+  colC: {
+    title: { it: "Tenere online", en: "Keep online" },
+    door: { it: "Alpacode Hosting", en: "Alpacode Hosting, in Italian" },
+    items: [
+      {
+        n: "08",
+        t: { it: "Hosting & dominio", en: "Hosting & domain" },
+        d: {
+          it: "Il sito, il dominio a tuo nome e l'email, tenuti online da noi",
+          en: "Your site, a domain in your name and email, kept online by us",
+        },
+        href: hosting("#piano"),
+      },
+      {
+        n: "09",
+        t: { it: "WordPress gestito", en: "Managed WordPress" },
+        d: {
+          it: "Aggiornamenti, backup e certificato: li seguiamo noi",
+          en: "Updates, backups and certificates: we look after them",
+        },
+        href: hosting("#piano"),
+      },
+      {
+        n: "10",
+        t: { it: "Trasloco", en: "Moving your site" },
+        d: {
+          it: "Porti qui il sito che hai: lo spostiamo noi, con le email",
+          en: "Bring the site you have: we move it, email included",
+        },
+        href: hosting("#trasloco"),
       },
     ],
   },

@@ -1,0 +1,53 @@
+---
+/* Start: the request (the domain, where you stand), or the other ways. */
+import Hosting from "../layouts/Hosting.astro";
+import RequestForm from "../components/RequestForm.astro";
+import { ATTIVA } from "../data/contact";
+import { PLAN, price } from "../data/plan";
+import { CAL, business, house, wa } from "../data/site";
+import { breadcrumbs, organization } from "../lib/schema";
+---
+
+<Hosting
+  title={ATTIVA.meta.title}
+  description={ATTIVA.meta.description}
+  jsonld={[organization(), breadcrumbs([{ name: "Attiva", path: "/attiva/" }])]}
+>
+  <section class="hs-hero hs-hero--solo" data-hero>
+    <div class="hs-wrap">
+      <p class="hs-kicker" data-intro style="--i:0">{ATTIVA.kicker}</p>
+      <h1 class="hs-title"><span class="hs-line"><span style="--i:1">{ATTIVA.title}</span></span></h1>
+      <p class="hs-lede" data-intro style="--i:2">{ATTIVA.lede}</p>
+    </div>
+  </section>
+
+  <section class="hs-section hs-section--flush" id="scrivi">
+    <div class="hs-wrap hs-split">
+      <div class="hs-form-wrap" data-intro style="--i:3">
+        <RequestForm />
+      </div>
+      <aside class="hs-side" data-intro style="--i:4">
+        <p class="hs-side-price"><b>{price()}</b> {PLAN.per}</p>
+        <ul class="hs-side-list">
+          {PLAN.units.map((u) => <li><span class="hs-led" aria-hidden="true"></span>{u.label}</li>)}
+        </ul>
+        <a class="hs-way" href={CAL} target="_blank" rel="noopener" data-umami-event="call">
+          <small>Preferisci parlarne?</small>
+          <b>Prenota una call ↗</b>
+        </a>
+        <a class="hs-way" href={`mailto:${business.email}`}>
+          <small>Email</small>
+          <b>{business.email}</b>
+        </a>
+        <a class="hs-way" href={wa()} target="_blank" rel="noopener" data-umami-event="whatsapp">
+          <small>WhatsApp</small>
+          <b>Scrivici un messaggio ↗</b>
+        </a>
+        <a class="hs-way" href={house("/servizi/siti-web/", "attiva")}>
+          <small>Il sito non ce l'hai ancora?</small>
+          <b>Lo progetta Alpacode ↗</b>
+        </a>
+      </aside>
+    </div>
+  </section>
+</Hosting>

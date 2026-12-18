@@ -1,0 +1,20 @@
+/* rack — the motion layout (effects/rack.ts). Without it (no script,
+   reduced motion) every light is on: the end state. */
+.hs-rack[data-scene-live] .hs-unit:not(.is-on) .hs-led {
+  background: var(--led-off);
+  box-shadow: none;
+}
+.hs-rack[data-scene-live] .hs-unit:not(.is-on) .hs-unit-no {
+  color: var(--mute);
+}
+.hs-unit .hs-led {
+  transition:
+    background 0.35s ease,
+    box-shadow 0.6s ease;
+}
+.hs-rack-scan {
+  display: none;
+}
+.hs-rack[data-scene-live] .hs-rack-scan {
+  display: block;
+}

@@ -18,13 +18,13 @@ const prodottiLabel =
   lang === "it"
     ? "Cerchi una soluzione già pronta? Vedi i prodotti"
     : "Looking for a ready-made solution? See the products";
-/* Where a row leads: its page (data/service-pages), the studio for the
-   growth rows (their group's door), the products for the kits. */
-const KITS = "12";
-const rowLink = (n: string, door?: string): { href: string; label: string; out: boolean } | null => {
+/* Where a row leads: its page (data/service-pages), a compartment for
+   the rows of a group that has its door (the hosting, the studio), the products for the kits. */
+const KITS = "13";
+const rowLink = (n: string, door?: { href: string; rowLabel: string }): { href: string; label: string; out: boolean } | null => {
   const page = servicePageForRow(n);
   if (page) return { href: serviceHref(page.slug, lang), label: lang === "it" ? "Scopri il servizio" : "See the service", out: false };
-  if (door) return { href: door, label: lang === "it" ? "Su Alpacode Studio" : "On Alpacode Studio", out: true };
+  if (door) return { href: door.href, label: door.rowLabel, out: true };
   if (n === KITS) return { href: prodottiHref, label: lang === "it" ? "Vedi i prodotti" : "See the products", out: false };
   return null;
 };
@@ -42,7 +42,7 @@ const rowLink = (n: string, door?: string): { href: string; label: string; out: 
             <p class="svc-group-tag">{g.tagline}</p>
           </div>
           {g.rows.map((r) => {
-            const link = rowLink(r.n, g.door?.href);
+            const link = rowLink(r.n, g.door);
             return (
               <div class:list={["svc-row", { "svc-row--link": link }]} id={anchorOf(r.t)}>
                 <div class="svc-no">{r.n}<span class="dot">.</span></div>

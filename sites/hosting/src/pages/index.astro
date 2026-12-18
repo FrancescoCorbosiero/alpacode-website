@@ -1,0 +1,229 @@
+---
+/* The home: the hero (the domain you type goes online in the scene),
+   the plan (the rack), the person, the move, the domain that stays
+   yours, the questions, the way to start. All copy: data/home.ts and
+   data/plan.ts. */
+import Hosting from "../layouts/Hosting.astro";
+import { HOME } from "../data/home";
+import { PLAN, price } from "../data/plan";
+import { house } from "../data/site";
+import { organization, service } from "../lib/schema";
+
+const h = HOME;
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: h.qa.items.map((it) => ({
+    "@type": "Question",
+    name: it.q,
+    acceptedAnswer: { "@type": "Answer", text: it.a },
+  })),
+};
+---
+
+<Hosting title={h.meta.title} description={h.meta.description} jsonld={[organization(), service(), faq]}>
+  <section class="hs-hero" data-hero>
+    <div class="hs-wrap hs-hero-grid">
+      <div class="hs-hero-copy">
+        <p class="hs-kicker" data-intro style="--i:0">{h.hero.kicker}</p>
+        <h1 class="hs-title">
+          {
+            h.hero.lines.map((l, i) => (
+              <span class="hs-line">
+                <span style={`--i:${i + 1}`}>{l}</span>
+              </span>
+            ))
+          }
+        </h1>
+        <p class="hs-lede" data-intro style="--i:3">{h.hero.lede}</p>
+        <form class="hs-domain" action="/attiva/" method="get" data-domain data-intro style="--i:4">
+          <label for="hero-dominio">{h.hero.domain.label}</label>
+          <div class="hs-domain-row">
+            <input
+              id="hero-dominio"
+              name="dominio"
+              placeholder={h.hero.domain.placeholder}
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="80"
+            />
+            <button class="hs-btn" type="submit">{h.hero.domain.button} <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="hs-domain-note">{h.hero.domain.note}</p>
+        </form>
+        <p class="hs-price" data-intro style="--i:5">
+          <b>{price()}</b>
+          <span>{PLAN.per}<br />sito, dominio, email</span>
+        </p>
+      </div>
+
+      <div class="hs-scene" aria-hidden="true">
+        <div class="hs-browser">
+          <div class="hs-bar">
+            <span class="hs-dots"><i></i><i></i><i></i></span>
+            <span class="hs-url">
+              <span class="hs-lock"><i></i></span>
+              <span class="hs-url-text" data-domain-mirror data-fallback={h.hero.scene.domain}>{h.hero.scene.domain}</span>
+              <span class="hs-caret"></span>
+            </span>
+          </div>
+          <div class="hs-page">
+            <span class="hs-sk hs-sk-nav"></span>
+            <span class="hs-sk hs-sk-head"></span>
+            <span class="hs-sk hs-sk-sub"></span>
+            <span class="hs-sk hs-sk-btn"></span>
+            <span class="hs-sk-row"><span class="hs-sk"></span><span class="hs-sk"></span><span class="hs-sk"></span></span>
+          </div>
+          <p class="hs-status"><span class="hs-led"></span>{h.hero.scene.status}</p>
+        </div>
+        <div class="hs-mail">
+          <span class="hs-mail-ico"></span>
+          <span>
+            <small>{h.hero.scene.mail.to}<span data-domain-mirror data-fallback={h.hero.scene.domain}>{h.hero.scene.domain}</span></small>
+            <b>{h.hero.scene.mail.subject}</b>
+          </span>
+        </div>
+        <div class="hs-backup">
+          <span>Backup</span>
+          <span class="hs-backup-bar"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section" id="piano">
+    <div class="hs-wrap hs-plan">
+      <div class="hs-head">
+        <p class="hs-kicker">{h.plan.kicker}</p>
+        <h2 class="hs-h2">{h.plan.title}</h2>
+        <p class="hs-lede">{h.plan.lede}</p>
+        <a class="hs-btn" href="/attiva/">{h.plan.cta} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hs-rack" data-rack>
+        <span class="hs-rack-scan" aria-hidden="true"></span>
+        <ol class="hs-units">
+          {
+            PLAN.units.map((u, i) => (
+              <li class="hs-unit">
+                <span class="hs-unit-no">{String(i + 1).padStart(2, "0")}</span>
+                <span class="hs-led" aria-hidden="true" />
+                <span class="hs-unit-body">
+                  <b>{u.label}</b>
+                  <span>{u.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="hs-rack-total">
+          <span>{PLAN.name}</span>
+          <b>{price()}</b>
+          <span>{PLAN.per}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section hs-section--ink">
+    <div class="hs-wrap hs-person">
+      <div class="hs-head">
+        <p class="hs-kicker">{h.person.kicker}</p>
+        <h2 class="hs-h2">{h.person.title}</h2>
+        <p class="hs-lede">{h.person.text}</p>
+      </div>
+      <div class="hs-chat">
+        {
+          h.person.chat.map((m) => (
+            <p class={`hs-msg hs-msg--${m.who}`} data-reveal>
+              <small>{m.who === "tu" ? "Tu" : "Alpacode"}</small>
+              {m.text}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section" id="trasloco">
+    <div class="hs-wrap">
+      <div class="hs-head hs-head--wide">
+        <p class="hs-kicker">{h.move.kicker}</p>
+        <h2 class="hs-h2">{h.move.title}</h2>
+      </div>
+      <div class="hs-move" data-move>
+        <div class="hs-move-track">
+          <span class="hs-move-end"><span class="hs-led hs-led--off"></span>{h.move.from}</span>
+          <span class="hs-move-line">
+            <i class="hs-move-fill"></i>
+            <b class="hs-move-pack">{h.hero.scene.domain}</b>
+          </span>
+          <span class="hs-move-end is-new"><span class="hs-led"></span>{h.move.to}</span>
+        </div>
+        <ol class="hs-steps">
+          {
+            h.move.steps.map((s, i) => (
+              <li data-step>
+                <span class="hs-step-no">{i + 1}</span>
+                <b>{s.title}</b>
+                <span>{s.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section hs-section--rule">
+    <div class="hs-wrap hs-yours">
+      <div class="hs-head">
+        <p class="hs-kicker">{h.yours.kicker}</p>
+        <h2 class="hs-h2">{h.yours.title}</h2>
+        <p class="hs-lede">{h.yours.text}</p>
+      </div>
+      <div class="hs-key" data-reveal>
+        <small>{h.yours.card.label}</small>
+        <b>{h.yours.card.domain}</b>
+        <code aria-hidden="true">●●●● ●●●● ●●●●</code>
+        <span>{h.yours.card.holder}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section" id="domande">
+    <div class="hs-wrap hs-qa-grid">
+      <div class="hs-head">
+        <p class="hs-kicker">{h.qa.kicker}</p>
+        <h2 class="hs-h2">{h.qa.title}</h2>
+      </div>
+      <div class="hs-qa">
+        {
+          h.qa.items.map((it) => (
+            <details>
+              <summary>{it.q}</summary>
+              <p>{it.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-section hs-section--ink hs-end">
+    <div class="hs-wrap">
+      <h2 class="hs-h2" data-reveal>{h.end.title}</h2>
+      <p class="hs-lede" data-reveal>{h.end.text}</p>
+      <div class="hs-end-act" data-reveal>
+        <a class="hs-btn hs-btn--signal" href="/attiva/">{h.end.cta} <span aria-hidden="true">→</span></a>
+        <a class="hs-link" href={house("/servizi/siti-web/", "home-end")}>
+          {h.end.house.label} <b>{h.end.house.link} ↗</b>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../lib/domain";
+  </script>
+</Hosting>

@@ -39,11 +39,13 @@ validare», chiedi.
 | Le mosse nuove della casa | `src/engine/effects/pane.ts` (+ `pane.css`), `effects/team.ts`, `src/lib/landing/machines.ts` | **pane**: una banda di luce attraversa il vetro quando entra in vista, il chiarore segue il puntatore, i contorni SVG si disegnano a filo (`data-pane`, `data-pane-glint`); **team**: le tre lastre di «Chi siamo», legate allo scroll; **machines**: le sette macchine delle pagine servizio (in loop solo mentre sono in vista) e le correzioni a penna di «Quando serve» (`data-machine`, `data-fixes`). Tutte con lo stato finale a movimento ridotto. |
 | La direzione del movimento | `docs/motion-direction.md` | **Un brainstorm, non costruito** (tua domanda: spigoli vivi e animazioni «lit»). La proposta: «corpi rigidi, luce fluida», il vocabolario della casa (binari, cerniere, luce, costruzione, la mano poca, un'idea per sezione), le curve da mettere nei token, sei mosse da costruire in ordine di impatto, cosa rivedere. È il lavoro della prossima sessione sulla casa. |
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
-| L'hosting | `docs/hosting.md` | **Deciso, non costruito** (17 dicembre). Alpacode apre all'hosting nella formula dei grandi provider (24 €/mese: sito, anche WordPress gestito, dominio, email): un **compartimento suo**, fratello dello Studio, con la voce della casa ma i prezzi detti. Il brainstorm: perché un compartimento, il registro, cosa ci distingue, le porte sulla casa (mega menu, home, `/servizi`, footer, FAQ, le campagne `/offerta/*`), le pagine, cosa serve fuori dal sito, sette domande da chiudere prima di costruire. |
+| Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre), **non ancora online** (DNS). Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. Nessun prezzo sulla casa. |
 
 ## Decisioni del proprietario
 
 Dalla chat del 17 dicembre:
+
+- Il nome: «Alpacode Hosting» su hosting.alpacode.it («va bene»).
 
 - Alpacode apre anche all'hosting, «nella formula che offrono i
   provider più popolari (all inclusive 24 €/mese: sito, anche WordPress
@@ -176,6 +178,34 @@ Da prima, ancora valide:
 
 Decise da Claude, non confermate.
 
+**Alpacode Hosting** (18 dicembre; `docs/hosting.md`)
+- **Le righe del piano oltre sito, dominio ed email**: il certificato, i
+  backup, gli aggiornamenti di WordPress (temi e plugin), «una persona».
+  Sono quello che di solito vuol dire «gestito», ma tu hai detto «and
+  stuff»: da confermare una per una (`sites/hosting/src/data/plan.ts`).
+- **Le promesse**: il dominio registrato a nome del cliente, il codice di
+  trasferimento e una copia del sito e delle email se va via; il
+  trasloco fatto da noi, il dominio spostato «solo quando la copia è
+  pronta e l'hai vista»; un accesso a WordPress per chi vuole; ospitiamo
+  WordPress e siti statici («un'applicazione su misura, ne parliamo»).
+- **Il prezzo senza IVA né durata**: in pagina c'è «24 € al mese», niente
+  «IVA inclusa» né mensile/annuale finché non lo decidi.
+- **Nessun numero**: né caselle, né spazio, né tempi di risposta. Il
+  modulo chiede «quante caselle email ti servono».
+- **«Attiva» è una richiesta**: chi la manda riceve la risposta per email.
+  Il campo nella home («Verifichiamo noi») non controlla il dominio: lo
+  porta nel modulo. Una ricerca vera vuole un rivenditore di domini con
+  un'API.
+- **L'aspetto**: la famiglia della casa (spigoli vivi, carta e inchiostro)
+  senza la facciata di vetro, con un verde «online» `#1FD18B` e
+  JetBrains Mono. Solo italiano.
+- **Sulla casa**: il quarto gruppo in `/servizi` e il titolo cambiato,
+  il mega menu a quattro colonne, la colonna del footer «Marketing e
+  hosting». La fascia in home **non c'è ancora**.
+- **Le pagine legali** sono bozze (privacy, cookie); le condizioni del
+  servizio, l'uso accettabile e l'accordo sul trattamento dei dati dei
+  siti ospitati non sono scritte: servono prima di vendere.
+
 **La pagina per social media manager** (7 dicembre)
 - **«Tariffa fissa» sulla casa.** Il brief la chiede come prima
   garanzia; finora la casa non diceva «prezzo fisso». L'ho tenuta perché
@@ -245,7 +275,7 @@ Decise da Claude, non confermate.
   `/servizi`), siti-web (02), e-commerce (03), software-su-misura (04),
   integrazioni-ai (05), manutenzione (06), formazione (11 e 13). Gli
   indirizzi li ho scelti io; in inglese sono gli stessi, sotto `/en/`.
-- I servizi della crescita (07–10: brand, UI/UX, campagne, SEO) non hanno
+- I servizi della crescita (08–11: brand, UI/UX, campagne, SEO) non hanno
   una pagina sulla casa: sono il lavoro dello Studio e aprono la sua
   porta. «Kit & risorse pro» (12) resta su `/prodotti`.
 - **La copy delle sette pagine è mia** (quando serve, cosa comprende,
@@ -416,8 +446,7 @@ Decise da Claude, non confermate.
 
 ## Decisioni aperte
 
-- **L'hosting** (`docs/hosting.md`, «Le domande»): il nome e il
-  sottodominio, cosa comprendono i 24 €/mese, uno o tre piani e la
+- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): cosa comprendono i 24 €/mese, uno o tre piani e la
   durata, le campagne «sito a canone», la manutenzione, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server,
   l'IVA. Finché non sono decise, nessun prezzo e nessuna promessa vanno
@@ -564,3 +593,6 @@ Decise da Claude, non confermate.
   porta lì, la scena del puzzle, la card nuova.
 - Stesso branch, 7 dicembre — Chi siamo: via la lastra con i dati
   dell'attività, ritratti piccoli con le foto di Francesco e Riccardo.
+- Branch `claude/admiring-edison-2jh3m2`, 17–18 dicembre — l'hosting:
+  il brainstorm (`docs/hosting.md`), poi Alpacode Hosting
+  (`sites/hosting/`, hosting.alpacode.it) e le sue porte sulla casa.

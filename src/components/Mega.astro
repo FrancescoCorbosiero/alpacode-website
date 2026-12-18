@@ -9,10 +9,10 @@ interface Props {
 }
 const { menu, lang } = Astro.props;
 const href = localizePath(menu.feature.href, lang);
-const columns = [menu.colA, menu.colB];
+const columns = [menu.colA, menu.colB, menu.colC].filter((c) => c !== undefined);
 ---
 
-<div class="mega">
+<div class:list={["mega", { "mega--wide": columns.length > 2 }]}>
   <div class="mega-feature">
     <small>{menu.feature.small[lang]}</small>
     <div class="display">{menu.feature.display[lang]}</div>
