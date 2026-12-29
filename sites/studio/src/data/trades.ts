@@ -196,6 +196,10 @@ export const TRADE_QA: Qa[] = [
     a: "Il sito completo, il dominio, l'hosting, le caselle email professionali e la manutenzione per il primo anno.",
   },
   {
+    q: "Il sito ce l'ho già. Mi serve lo stesso?",
+    a: "No: se ti basta tenerlo online, c'è Alpacode Hosting (hosting.alpacode.it), con il sito, il dominio e l'email in un canone mensile. Qui il sito lo facciamo noi.",
+  },
+  {
     q: "E dal secondo anno?",
     a: "Il servizio si rinnova di anno in anno, con le stesse cose: sito, dominio, hosting, email e manutenzione.",
   },

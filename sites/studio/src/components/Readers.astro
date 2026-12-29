@@ -16,7 +16,7 @@ const { title = "In chi ti identifichi?", kicker = "la frase che diresti tu" } =
       <span class="fx-hand">{kicker}</span>
       <h2 class="fx-title">{title}</h2>
     </div>
-    <ul class="fx-cards" data-deal>
+    <ul class:list={["fx-cards", { "fx-cards--even": READERS.length % 2 === 0 }]} data-deal>
       {
         READERS.map((d) => (
           <li>

@@ -13,16 +13,16 @@ export interface HeroData {
 
 export const hero: Record<Lang, HeroData> = {
   it: {
-    kicker: "Studio digitale a Monza e Milano",
+    kicker: "Soluzioni digitali a Monza e Milano",
     claim: ["Digitalizziamo *privati*", "e imprese,", "in tutta Italia."],
-    lede: "Siti, e-commerce, branding, pubblicità, software e formazione: tutto il digitale della tua attività, da un solo studio.",
+    lede: "Siti, e-commerce, branding, pubblicità, software e formazione: tutto il digitale della tua attività, dalle stesse persone.",
     cta1: "Prenota una call",
     cta2: "Esplora i lavori",
   },
   en: {
-    kicker: "Digital studio in Monza & Milan",
+    kicker: "Digital solutions in Monza & Milan",
     claim: ["We digitalize *people*", "and businesses,", "right across Italy."],
-    lede: "Websites, e-commerce, branding, advertising, software and training: all the digital side of your business, from one studio.",
+    lede: "Websites, e-commerce, branding, advertising, software and training: all the digital side of your business, from the same people.",
     cta1: "Book a call",
     cta2: "See the work",
   },

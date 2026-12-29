@@ -391,7 +391,7 @@ svg {
   min-height: calc(100svh - var(--top));
   display: flex;
   align-items: center;
-  padding-block: clamp(28px, 6vh, 72px) clamp(56px, 10vh, 112px);
+  padding-block: clamp(20px, 5vh, 72px) clamp(48px, 10vh, 112px);
   overflow: hidden;
 }
 .fx-hero--solo {
@@ -427,7 +427,14 @@ svg {
 }
 @media (min-width: 901px) {
   .fx-hero:not(.fx-hero--solo) .fx-hook {
-    font-size: clamp(44px, 13.6cqi, 104px);
+    font-size: clamp(44px, min(13.6cqi, 10.5svh), 104px);
+  }
+  /* A short laptop: the hook leaves room for the buttons. */
+  .fx-feed-screen {
+    max-height: max(300px, calc(100svh - 330px));
+  }
+  .fx-hero--solo .fx-hook {
+    font-size: clamp(44px, min(10.5vw, 12svh), 104px);
   }
 }
 .fx-hero--solo .fx-hero-copy {
@@ -447,6 +454,16 @@ svg {
   width: 100%;
   display: grid;
   justify-items: end;
+}
+/* The hollow word fades into the page: the hero's edge never cuts it. */
+.fx-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(120px, 26vh, 240px);
+  z-index: 0;
+  background: linear-gradient(transparent, var(--ink));
+  pointer-events: none;
 }
 /* The page's word, huge and hollow, behind everything. */
 .fx-ghost {
@@ -494,7 +511,7 @@ svg {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0.14em 0 0.1em;
+  margin: 0.14em 0 0.26em;
   text-decoration: none;
   color: var(--mute);
   background: linear-gradient(var(--heat), var(--heat)) no-repeat 0 55% / 100% 0.11em;
@@ -896,6 +913,9 @@ svg {
   align-content: start;
 }
 @media (min-width: 901px) {
+  .fx-split-side > .fx-btn {
+    justify-self: start;
+  }
   .fx-split-side--sticky {
     position: sticky;
     top: calc(var(--top) + 24px);
@@ -944,6 +964,9 @@ svg {
 .fx-paper .fx-chapter {
   background: var(--paper-2);
   box-shadow: inset 0 0 0 1.5px var(--rule-ink);
+}
+.fx-paper .fx-chapter p {
+  color: var(--mute-ink);
 }
 .fx-paper .fx-chapter::before {
   color: var(--ink);
@@ -1625,9 +1648,9 @@ svg {
 }
 .fx-jn-note {
   position: absolute;
-  left: 4cqw;
-  right: 4cqw;
-  top: 4cqw;
+  left: 2cqw;
+  right: 2cqw;
+  top: 2cqw;
   display: flex;
   align-items: center;
   gap: 3cqw;
@@ -2361,9 +2384,7 @@ a.fx-verb:hover {
   width: min(calc(100% - 24px), 560px);
   padding: 8px 8px 8px 18px;
   border-radius: 22px;
-  background: rgba(19, 24, 35, 0.86);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--ink-2);
   box-shadow:
     inset 0 0 0 1.5px var(--rule),
     0 20px 40px -20px rgba(0, 0, 0, 0.8);

@@ -5,7 +5,7 @@
    data/plan.ts. */
 import Hosting from "../layouts/Hosting.astro";
 import { HOME } from "../data/home";
-import { PLAN, price } from "../data/plan";
+import { CARE, PLAN, price } from "../data/plan";
 import { house } from "../data/site";
 import { organization, service } from "../lib/schema";
 
@@ -122,6 +122,45 @@ const faq = {
           <span>{PLAN.per}</span>
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="hs-section hs-section--rule" id="manutenzione">
+    <div class="hs-wrap">
+      <div class="hs-head hs-head--wide">
+        <p class="hs-kicker">{CARE.kicker}</p>
+        <h2 class="hs-h2">{CARE.title}</h2>
+        <p class="hs-lede">{CARE.text}</p>
+      </div>
+      <ul class="hs-rungs">
+        {
+          CARE.rungs.map((r, i) => (
+            <li class="hs-rung" data-reveal>
+              <h3>{r.name}</h3>
+              <p class="hs-rung-price">
+                {i === 0 ? (
+                  <>
+                    <b>{price()}</b> {r.per}
+                  </>
+                ) : (
+                  <b>{r.per}</b>
+                )}
+              </p>
+              <ul>
+                {r.lines.map((l) => (
+                  <li>
+                    <span class="hs-led" aria-hidden="true" />
+                    {l}
+                  </li>
+                ))}
+              </ul>
+              <a class="hs-btn" href={r.href}>
+                {r.cta} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

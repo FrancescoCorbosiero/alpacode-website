@@ -3,6 +3,10 @@
    by day, the updates in the log, a request that comes in and is done. */
 import type { Lang } from "../../i18n/types";
 import type { ServiceCopy } from "./types";
+import { doorTo } from "@shared/data/compartments";
+
+/** The step below, on its own site: keeping the site online. */
+const hosting = doorTo("hosting", "/#piano", { site: "house", where: "manutenzione" });
 
 export const manutenzione: Record<Lang, ServiceCopy> = {
   it: {
@@ -54,7 +58,7 @@ export const manutenzione: Record<Lang, ServiceCopy> = {
         {
           t: "Non sai",
           strike: "se ci sono i backup",
-          fix: "ci sono, e funzionano",
+          fix: "ci sono, li seguiamo noi",
           d: "Non ci pensa nessuno finché non servono. E quando servono, è tardi per farli.",
         },
       ],
@@ -62,13 +66,18 @@ export const manutenzione: Record<Lang, ServiceCopy> = {
     includes: {
       title: "Cosa comprende.",
       lede: "Il lavoro che non si vede e tiene il sito in piedi, e quello che si vede: le modifiche che chiedi.",
+      door: {
+        text: "Ti basta tenerlo online? Con Alpacode Hosting il sito, il dominio e l'email stanno in un canone mensile, con aggiornamenti e backup. La manutenzione è il gradino sopra: le modifiche che chiedi, anche su un sito che sta altrove.",
+        label: "Il piano di Alpacode Hosting",
+        href: hosting,
+      },
       items: [
         { t: "Aggiornamenti", d: "Sistema, tema e plugin, provati prima di essere applicati." },
         { t: "Sicurezza", d: "Controlli, protezioni e certificato sempre in ordine." },
-        { t: "Backup", d: "Copie regolari, fuori dal server, pronte da ripristinare." },
+        { t: "Backup", d: "Copie regolari del sito, per tornare indietro quando serve." },
         { t: "Modifiche", d: "Testi, foto, orari, pagine: le chiedi, le facciamo." },
         { t: "Un canale dedicato", d: "Scrivi a una persona che conosce il tuo sito, e ti risponde entro mezza giornata." },
-        { t: "Il sito sotto controllo", d: "Se si ferma, ce ne accorgiamo noi e lo rimettiamo in piedi." },
+        { t: "Se qualcosa si rompe", d: "Se si ferma, ci scrivi e lo rimettiamo in piedi." },
       ],
     },
     steps: {
@@ -168,7 +177,7 @@ export const manutenzione: Record<Lang, ServiceCopy> = {
         {
           t: "You don't know",
           strike: "if there are backups",
-          fix: "there are, and they work",
+          fix: "there are, we handle them",
           d: "Nobody thinks of them until they're needed. And when they are, it's too late to make them.",
         },
       ],
@@ -176,13 +185,18 @@ export const manutenzione: Record<Lang, ServiceCopy> = {
     includes: {
       title: "What it covers.",
       lede: "The work nobody sees that keeps the site standing, and the work you do see: the changes you ask for.",
+      door: {
+        text: "Only need it kept online? With Alpacode Hosting the site, the domain and the email sit in one monthly fee, with updates and backups. Maintenance is the step above: the changes you ask for, even on a site that lives elsewhere. In Italian.",
+        label: "Alpacode Hosting's plan",
+        href: hosting,
+      },
       items: [
         { t: "Updates", d: "System, theme and plugins, tested before they're applied." },
         { t: "Security", d: "Checks, protections and the certificate always in order." },
-        { t: "Backups", d: "Regular copies, off the server, ready to restore." },
+        { t: "Backups", d: "Regular copies of the site, to go back when you need to." },
         { t: "Changes", d: "Texts, photos, hours, pages: you ask, we do." },
         { t: "A dedicated channel", d: "Write to a person who knows your site, and get a reply within half a day." },
-        { t: "The site, watched", d: "If it stops, we notice and get it back up." },
+        { t: "If something breaks", d: "If the site stops, write to us and we get it back up." },
       ],
     },
     steps: {

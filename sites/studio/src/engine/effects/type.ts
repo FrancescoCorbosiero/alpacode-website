@@ -5,7 +5,7 @@
    phrase, .fx-card-who, config.ts: "la frase che diresti tu"). Below
    the fold only, once, as it enters: SplitText cuts it into words and
    letters (screen readers keep the phrase: the split's aria), the
-   letters wait unseen (opacity: the card stays a link you can reach),
+   letters wait faint (FAINT: a card is never an empty box),
    then come in turn, a beat after the card has landed (the deal), the
    phrases entering together one after the other. Whether it has
    entered is the browser's to say (an IntersectionObserver): the card
@@ -25,9 +25,10 @@ gsap.registerPlugin(SplitText);
 export const hook = "[data-type]";
 
 /* ---------- Settings: the site's voice, tuned when copying ---------- */
-const PACE = 0.03; // s between one letter and the next
-const AFTER = 0.4; // s after it enters: the card lands first
-const NEXT = 0.25; // s more for each phrase entering with it
+const PACE = 0.02; // s between one letter and the next
+const AFTER = 0.25; // s after it enters: the card lands first
+const NEXT = 0.12; // s more for each phrase entering with it
+const FAINT = 0.24; // the phrase before it's written: a card is never empty
 const ENTER = "0px 0px -12% 0px"; // a phrase counts as entering past 88% of the screen
 
 /** Where a letter ends, inside the phrase, from layout (the card may
@@ -72,7 +73,7 @@ export function init(kit: Kit): void {
       const p = endOf(ch, el);
       gsap.set(caret, { x: p.x, y: p.y, height: p.h });
     };
-    gsap.set(chars, { opacity: 0 });
+    gsap.set(chars, { opacity: FAINT });
     place(chars[0]!);
     gsap.set(caret, { x: 0, opacity: 0 });
 

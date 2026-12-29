@@ -51,7 +51,7 @@ export const footer = {
   referralNew: { it: "Segnala una nuova attività", en: "Refer a new business" },
   smmOffer: { it: "Per social media manager", en: "For social media managers" },
   builders: { it: "Per chi fa siti", en: "For people who build sites" },
-  buildersHosting: { it: "Hosting per i siti dei clienti", en: "Hosting your clients' sites" },
+  buildersHosting: { it: "Un server tuo per i siti dei clienti", en: "Your own server for client sites" },
   buildersAi: { it: "Siti per i clienti con l'AI", en: "Client sites with AI" },
   commitment: { it: "Impegno", en: "Commitment" },
   sustainability: { it: "Sostenibilità ambientale", en: "Environmental sustainability" },
@@ -139,8 +139,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "Alpacode · Digital solutions for people & businesses in Italy",
     },
     description: {
-      it: "Digitalizziamo privati e imprese in tutta Italia: siti, e-commerce, branding, pubblicità, software e formazione, da un solo studio a Monza e Milano.",
-      en: "We digitalize individuals and businesses across Italy: websites, e-commerce, branding, advertising, software and training, from one studio in Monza and Milan.",
+      it: "Digitalizziamo privati e imprese in tutta Italia: siti, e-commerce, branding, pubblicità, software e formazione, dalle stesse persone, a Monza e Milano.",
+      en: "We digitalize individuals and businesses across Italy: websites, e-commerce, branding, advertising, software and training, from the same people, in Monza and Milan.",
     },
   },
   servizi: {

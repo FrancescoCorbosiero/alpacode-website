@@ -132,7 +132,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
       items: [
         {
           q: "Fate manutenzione?",
-          a: "Sì, con un canone mensile calibrato sul progetto: aggiornamenti, sicurezza, backup e piccole modifiche. Si interrompe quando vuoi.",
+          a: "Sì, con un canone mensile calibrato sul progetto: aggiornamenti, sicurezza, backup e piccole modifiche. Si interrompe quando vuoi. Se ti basta tenere il sito online, c'è il piano di Alpacode Hosting.",
         },
         {
           q: "Posso modificare il sito da solo?",
@@ -186,7 +186,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "Posso avere sito e marketing insieme?",
-          a: "Sì, ed è il modo migliore: il sito lo costruisce Alpacode, il marketing lo segue lo studio, sullo stesso progetto.",
+          a: "Sì, ed è il modo migliore: il sito lo costruisce Alpacode, il marketing lo segue Alpacode Studio, sullo stesso progetto.",
         },
       ],
     },
@@ -242,7 +242,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
       items: [
         {
           q: "Do you handle maintenance?",
-          a: "Yes, with a monthly fee sized to the project: updates, security, backups and small changes. Cancel whenever you want.",
+          a: "Yes, with a monthly fee sized to the project: updates, security, backups and small changes. Cancel whenever you want. If you only need the site kept online, there's the Alpacode Hosting plan.",
         },
         {
           q: "Can I edit the site myself?",
@@ -296,7 +296,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "Can I have the site and the marketing together?",
-          a: "Yes, and it's the best way: Alpacode builds the site, the studio runs the marketing, on the same project.",
+          a: "Yes, and it's the best way: Alpacode builds the site, Alpacode Studio runs the marketing, on the same project.",
         },
       ],
     },

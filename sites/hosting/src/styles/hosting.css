@@ -834,6 +834,66 @@ a {
   font: 400 34px/1 var(--display);
 }
 
+/* The two steps: the plan, and the plan with the changes. */
+.hs-rungs,
+.hs-rung ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hs-rungs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+.hs-rung {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+}
+/* The step above stands higher, and lit. */
+.hs-rung:last-child {
+  padding-bottom: clamp(48px, 7vw, 96px);
+  box-shadow: 12px 12px 0 var(--signal);
+}
+.hs-rung h3 {
+  margin: 0;
+  font: 400 clamp(22px, 2.4vw, 30px)/1.1 var(--display);
+}
+.hs-rung-price {
+  margin: 0;
+}
+.hs-rung-price b {
+  font: 400 clamp(26px, 3vw, 38px)/1 var(--display);
+}
+.hs-rung ul {
+  display: grid;
+  gap: 12px;
+}
+.hs-rung ul li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.hs-rung .hs-btn {
+  align-self: start;
+  margin-top: 6px;
+}
+@media (max-width: 820px) {
+  .hs-rungs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-rung:last-child {
+    padding-bottom: clamp(22px, 3vw, 36px);
+    margin-right: 12px;
+  }
+}
+
 /* The person. */
 .hs-person {
   display: grid;

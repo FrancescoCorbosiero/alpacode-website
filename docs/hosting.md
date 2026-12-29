@@ -79,8 +79,10 @@ Le porte, tutte con `doorTo("hosting", …)`:
   con dominio, hosting, email e la manutenzione del primo anno»: con
   l'hosting diventano «il sito + il piano», e il canone lo dice il
   compartimento;
-- **`/servizi/manutenzione`**: resta il servizio delle modifiche e del
-  supporto, o entra nel piano (domanda 5);
+- **`/servizi/manutenzione`**: è il gradino sopra il piano (29 dicembre):
+  il piano tiene online e aggiornato, la manutenzione aggiunge le
+  modifiche. Sul compartimento `CARE` in `data/plan.ts`, «Su proposta»;
+  la pagina della casa la racconta per intero e apre la porta al piano;
 - `/per-chi-fa-siti/hosting` resta com'è: è un altro prodotto (il
   server tuo per chi fa siti ai clienti), un altro lettore.
 
@@ -153,6 +155,7 @@ Il sito non è la parte difficile:
    stesso è compreso, o solo l'hosting di un sito che il cliente ha già?
 3. **Un piano o tre;** mensile, annuale o entrambi.
 4. **Le campagne «sito a canone»** diventano questo prodotto?
-5. **La manutenzione**: resta un servizio a parte o entra nel piano?
+5. ~~La manutenzione.~~ Il gradino sopra il piano (proposta dell'audit,
+   costruita il 29 dicembre).
 6. **Le lingue**: solo italiano (come lo Studio) o IT + EN (come la casa)?
 7. **Dopo l'acquisto**: una persona e basta, o un'area clienti?

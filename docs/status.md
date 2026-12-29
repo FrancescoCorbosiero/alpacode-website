@@ -42,6 +42,7 @@ validare», chiedi.
 | Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre); se è online va verificato. Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
 
 | Le offerte pronte sullo Studio (seconda ondata) | `sites/studio/src/data/trades.ts`, `packages.ts`, `pages/per/`, `engine/effects/search.ts`; `shared/data/trades.ts`; `src/pages/offerta/[slug].ts` | Fatta (29 dicembre). `/pacchetti/` ha due scaffali, il sito (Sito Pronto, E-commerce Starter) e il marketing. `/per/` e quattro pagine per mestiere (coach, liberi professionisti, cinofili, yoga) nel tono dello Studio: la domanda ribaltata, la ricerca che si scrive da sola, due versioni, il modulo con la versione già scelta e il mestiere nell'oggetto dell'email. I vecchi `/offerta/<mestiere>` rimandano lì (301, con utm e gclid); gli inglesi a `/en/servizi/siti-web/`. Sulla casa `/prodotti/` tiene i tre prodotti nostri e una porta ai pacchetti; menu, footer e FAQ aggiornati. |
+| Studio ripulito e un solo canone (terza ondata) | `sites/studio/src/styles/studio.css`, `engine/effects/type.ts`; `sites/hosting/src/data/plan.ts` (`CARE`); `src/data/service-pages/manutenzione.ts` | Fatta (29 dicembre). **Glitch dello Studio**: le descrizioni dei pacchetti in home quasi invisibili sul bianco; la parola gigante sullo sfondo tagliata di netto; le schede «In chi ti identifichi?» vuote mentre si scrivevano, e una rimasta sola; la notifica che non copriva la barra del sito sul telefono disegnato; la barra d'acquisto trasparente sopra i testi; i titoli troppo grandi sui portatili bassi. **Un solo canone**: su Hosting la manutenzione è il gradino sopra il piano. |
 | La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
 
 ## Decisioni del proprietario
@@ -471,6 +472,18 @@ Dalla seconda ondata (29 dicembre), scelte mie da confermare:
   prima dell'invio: corretto (Hosting non era toccato, ha la stessa regola
   per prudenza).
 
+Dalla terza ondata (29 dicembre), scelte mie da confermare:
+
+- La manutenzione su Hosting è «Su proposta», senza prezzo.
+- Via dalla pagina manutenzione le promesse non verificate: copie «fuori
+  dal server» e «ce ne accorgiamo noi» se il sito si ferma. Tornano
+  quando un ripristino è provato e c'è un controllo esterno.
+- In testa alla home «Soluzioni digitali a Monza e Milano» al posto di
+  «Studio digitale»: «Studio» resta il nome di Alpacode Studio. Le pagine
+  che si raccontano (Chi siamo, Sostenibilità) dicono ancora «uno studio
+  piccolo».
+- L'hosting per chi fa siti si chiama «Un server tuo».
+
 ## Decisioni aperte
 
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): l'IVA e la durata del canone (le righe sono confermate), uno o tre piani, le campagne «sito a canone», la manutenzione, le lingue, l'area
@@ -481,8 +494,7 @@ Dalla seconda ondata (29 dicembre), scelte mie da confermare:
   che i pacchetti e le campagne `/offerta/*` scendono allo Studio (29
   dicembre). Restano aperti: `/social-media-manager`; foglie come percorsi o subito
   sottodomini, e quali sono i primi; i prodotti (Paco, Hive, Pro Kit) su
-  un sottodominio al lancio; la riga «Studio digitale a Monza e Milano»
-  in cima alla home; Learning.
+  un sottodominio al lancio; Learning.
 - **Le pagine dei servizi**: rileggere la copy (la prima stesura è mia),
   confermare i sette servizi e i loro indirizzi, e se la crescita resta
   solo sullo Studio.

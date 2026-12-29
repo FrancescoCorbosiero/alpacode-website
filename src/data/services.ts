@@ -146,7 +146,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
         tagline: "Quello che di solito chiedi a un'agenzia di comunicazione, qui sotto lo stesso tetto.",
         door: {
           text: "Questo è il lavoro di Alpacode Studio: social e contenuti, brand, UX, campagne e SEO, con pacchetti pronti per partire.",
-          label: "Vai allo studio",
+          label: "Vai ad Alpacode Studio",
           href: studio,
           rowLabel: "Su Alpacode Studio",
         },
@@ -332,7 +332,7 @@ export const servizi: Record<Lang, ServiziPageData> = {
         tagline: "What you'd normally ask a communication agency for, here under one roof.",
         door: {
           text: "This is the work of Alpacode Studio: social and content, brand, UX, campaigns and SEO, with ready-made packages. In Italian.",
-          label: "Go to the studio",
+          label: "Go to Alpacode Studio",
           href: studio,
           rowLabel: "On Alpacode Studio",
         },
