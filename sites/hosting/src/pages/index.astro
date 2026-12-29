@@ -54,7 +54,7 @@ const faq = {
         </form>
         <p class="hs-price" data-intro style="--i:5">
           <b>{price()}</b>
-          <span>{PLAN.per}<br />sito, dominio, email</span>
+          <span>{PLAN.per}, IVA inclusa<br />disdici quando vuoi</span>
         </p>
       </div>
 
@@ -121,6 +121,7 @@ const faq = {
           <b>{price()}</b>
           <span>{PLAN.per}</span>
         </p>
+        <p class="hs-rack-terms">{PLAN.terms}</p>
       </div>
     </div>
   </section>
@@ -140,7 +141,7 @@ const faq = {
               <p class="hs-rung-price">
                 {i === 0 ? (
                   <>
-                    <b>{price()}</b> {r.per}
+                    <b>{price()}</b> {r.per}, IVA inclusa
                   </>
                 ) : (
                   <b>{r.per}</b>

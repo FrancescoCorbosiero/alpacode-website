@@ -49,6 +49,8 @@ validare», chiedi.
 
 Dalla chat del 29 dicembre:
 
+- **Le condizioni di Alpacode Hosting**: 24 € al mese, IVA inclusa,
+  nessuna durata minima, disdici quando vuoi.
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
   per mestiere passano allo Studio, con i redirect; la casa tiene i
   lavori e i progetti su misura. Costruito lo stesso giorno (vedi «Cosa
@@ -61,7 +63,7 @@ Dalla chat del 17 dicembre:
 - Il piano com'è in pagina («va bene così», 18 dicembre): sette righe,
   il sito, WordPress gestito, il dominio, l'email, il certificato, i
   backup, una persona (`sites/hosting/src/data/plan.ts`). Restano aperti
-  l'IVA, la durata, il numero di caselle e lo spazio.
+  il numero di caselle e lo spazio.
 
 - Alpacode apre anche all'hosting, «nella formula che offrono i
   provider più popolari (all inclusive 24 €/mese: sito, anche WordPress
@@ -200,8 +202,6 @@ Decise da Claude, non confermate.
   trasloco fatto da noi, il dominio spostato «solo quando la copia è
   pronta e l'hai vista»; un accesso a WordPress per chi vuole; ospitiamo
   WordPress e siti statici («un'applicazione su misura, ne parliamo»).
-- **Il prezzo senza IVA né durata**: in pagina c'è «24 € al mese», niente
-  «IVA inclusa» né mensile/annuale finché non lo decidi.
 - **Nessun numero**: né caselle, né spazio, né tempi di risposta. Il
   modulo chiede «quante caselle email ti servono».
 - **«Attiva» è una richiesta**: chi la manda riceve la risposta per email.
@@ -486,9 +486,12 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 ## Decisioni aperte
 
-- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): l'IVA e la durata del canone (le righe sono confermate), uno o tre piani, le campagne «sito a canone», la manutenzione, le lingue, l'area
-  clienti. Fuori dal sito: il rivenditore di domini, l'email, i server,
-  l'IVA. Finché non sono decise, nessun prezzo e nessuna promessa vanno
+- **Il corso «AI al lavoro»** (`sites/studio/src/data/products.ts`) dice
+  «dal secondo anno paghi il canone annuale»; Hosting è mensile. Se è lo
+  stesso servizio, il corso va allineato.
+- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le condizioni del servizio per esteso (contratto, uso accettabile, dati), le lingue, l'area
+  clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
+  Finché non sono decise, nessun prezzo e nessuna promessa vanno
   in pagina.
 - **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): deciso
   che i pacchetti e le campagne `/offerta/*` scendono allo Studio (29

@@ -834,6 +834,14 @@ a {
   font: 400 34px/1 var(--display);
 }
 
+.hs-rack-terms {
+  margin: 0;
+  padding: 14px 18px 4px;
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 15px;
+}
+
 /* The two steps: the plan, and the plan with the changes. */
 .hs-rungs,
 .hs-rung ul {
@@ -1256,6 +1264,10 @@ a {
 .hs-side-price b {
   font: 400 40px/1 var(--display);
   color: var(--ink);
+}
+.hs-side-terms {
+  margin: 0;
+  font-size: 15px;
 }
 .hs-side-list {
   display: grid;
