@@ -8,12 +8,12 @@
    until the owner gives it.
    ============================================================ */
 
+import { HOSTING_FEE } from "@shared/data/hosting-plan";
+
 export const PLAN = {
   name: "Il piano",
-  price: 24,
-  per: "al mese",
-  /** The terms, decided by the owner (29 December 2026). */
-  terms: "IVA inclusa. Disdici quando vuoi.",
+  /** price, per, terms: shared, the studio's crash course says them too. */
+  ...HOSTING_FEE,
   units: [
     { id: "sito", label: "Il sito", text: "Online sul nostro server: quello che hai già, o uno nuovo." },
     { id: "wordpress", label: "WordPress gestito", text: "Lo installiamo, lo aggiorniamo e lo teniamo in ordine, temi e plugin compresi." },

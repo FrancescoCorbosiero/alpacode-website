@@ -50,7 +50,9 @@ validare», chiedi.
 Dalla chat del 29 dicembre:
 
 - **Le condizioni di Alpacode Hosting**: 24 € al mese, IVA inclusa,
-  nessuna durata minima, disdici quando vuoi.
+  nessuna durata minima, disdici quando vuoi. È anche quello che si paga
+  dal secondo anno per il sito fatto nel corso «AI al lavoro»
+  (`shared/data/hosting-plan.ts`, un prezzo solo per i due siti).
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
   per mestiere passano allo Studio, con i redirect; la casa tiene i
   lavori e i progetti su misura. Costruito lo stesso giorno (vedi «Cosa
@@ -486,9 +488,6 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 ## Decisioni aperte
 
-- **Il corso «AI al lavoro»** (`sites/studio/src/data/products.ts`) dice
-  «dal secondo anno paghi il canone annuale»; Hosting è mensile. Se è lo
-  stesso servizio, il corso va allineato.
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le condizioni del servizio per esteso (contratto, uso accettabile, dati), le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
   Finché non sono decise, nessun prezzo e nessuna promessa vanno

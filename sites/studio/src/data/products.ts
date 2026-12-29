@@ -26,6 +26,7 @@
    guide, module and course before selling.
    ============================================================ */
 
+import { HOSTING_FEE } from "@shared/data/hosting-plan";
 export type Provider = "lemonsqueezy" | "gumroad" | "stripe";
 
 export interface Checkout {
@@ -144,13 +145,6 @@ export const COURSE = {
   ] as Chapter[],
 };
 
-/** The site built in the course, on Alpacode's hosting. */
-export const HOSTING = {
-  /** Euro per year from the second year; null until it's set (the page
-   *  then names the yearly fee without a figure). */
-  yearTwo: null as number | null,
-};
-
 /** The scene on the course page: the needle goes from fear to leverage. */
 export const METER = [
   { word: "PAURA", t: "«Mi ruberà il lavoro.»", d: "Lo ruba a chi la subisce. Non a chi la usa." },
@@ -169,7 +163,7 @@ export const COURSE_QA: Qa[] = [
   },
   {
     q: "Il sito gratis ha dei vincoli?",
-    a: "Il primo anno lo ospita Alpacode, gratis. Dal secondo anno paghi il canone annuale; se non ti serve più, non rinnovi.",
+    a: `Il primo anno lo ospita Alpacode, gratis. Dal secondo, se vuoi tenerlo online, c'è il piano di Alpacode Hosting: ${HOSTING_FEE.price} € ${HOSTING_FEE.per}, IVA inclusa, e lo disdici quando vuoi.`,
   },
 ];
 
