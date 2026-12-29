@@ -467,8 +467,9 @@ Dalla seconda ondata (29 dicembre), scelte mie da confermare:
 - Sito Pronto, E-commerce Starter e il sito annuale sono «Su richiesta».
 - «Una tantum» per i due pacchetti del sito (la manutenzione dopo è
   facoltativa); il sito per mestiere è un servizio annuale.
-- I messaggi dei moduli dello Studio e di Hosting («Grazie, è arrivato»)
-  si vedevano prima dell'invio: corretto.
+- Il messaggio del modulo dello Studio («Grazie, è arrivato») si vedeva
+  prima dell'invio: corretto (Hosting non era toccato, ha la stessa regola
+  per prudenza).
 
 ## Decisioni aperte
 
