@@ -6,7 +6,7 @@ Alpacode** (Monza · Milano, P.IVA 14463350968):
 | | Where | What |
 | --- | --- | --- |
 | **alpacode.it** — the house | `src/` | Astro 5, prerendered pages + Node standalone adapter for the API routes. IT (default, `/`) + EN (`/en/`). Authority and craft: IT consulting, digitalization, automation, sites and e-commerce, custom software, LLM integrations, professional training; the programs (partner, referral); its marketing pages in its own formal voice. People come to it. |
-| **studio.alpacode.it** — Alpacode Studio | `sites/studio/` | The first compartment: the marketing (social, brand, UX, campaigns, SEO, strategy). Its own Astro site (Node adapter for the contact form and the checkout webhooks), Italian only, young register, products bought on the site. It goes out to find clients. |
+| **studio.alpacode.it** — Alpacode Studio | `sites/studio/` | The first compartment: the marketing (social, brand, UX, campaigns, SEO, strategy) and every ready-made offer (the packages, the sites made for a trade at `/per/<slug>/`). Its own Astro site (Node adapter for the contact form and the checkout webhooks), Italian only, young register, products bought on the site. It goes out to find clients. |
 | **hosting.alpacode.it** — Alpacode Hosting | `sites/hosting/` | The second compartment: the site, the domain and the email kept online for a monthly fee (managed WordPress too). Its own Astro site (Node adapter for the request form), Italian only, the house's voice with the price said (`docs/hosting.md`). |
 
 The house includes its compartments: it talks to the same people and
@@ -66,7 +66,7 @@ is check, build and looking at the pages (below).
   routes. `pages/lavori/[slug].astro`: a page per project.
 - `data/` — **all copy and content lives here**, typed, `Record<Lang, …>`
   or `{ it, en }`. Components never hardcode copy. Key files:
-  `campaigns.ts` (the `/offerta/*` campaigns), `audiences.ts` (the
+  `audiences.ts` (the
   audience registry: which page speaks to whom, the "other doors"),
   `landing/*` and `*-landing.ts` (bespoke landings), `service-pages/*`
   (a page per service, `/servizi/<slug>`), `voucher/*`,
@@ -116,7 +116,8 @@ is check, build and looking at the pages (below).
 - `i18n/` — `ui.ts` (UI strings, meta), `utils.ts` (`localizePath`).
 
 `shared/` — what both sites use: `i18n.ts`, `data/business.ts` (the
-company facts), `data/compartments.ts` (the tree of the sites: each
+company facts), `data/trades.ts` (the trades with a page on the studio, and the
+old `/offerta/<slug>` that lead there), `data/compartments.ts` (the tree of the sites: each
 node's `kind` and `parent`, `children()`, `trail()`, `doorTo()`),
 `server/*` (env, guard, mail, JSONL), `engine/` (the motion core and
 the shared effects). Alpacode Studio (`sites/studio/`): its own
@@ -129,7 +130,7 @@ the shared effects). Alpacode Studio (`sites/studio/`): its own
 | --- | --- |
 | `docs/status.md` | where things stand, decisions, assumptions to validate (Italian) |
 | `docs/marketing-map.md` | the house and its compartments, the audiences, the ladder, the two registers |
-| `docs/landing-factory.md` | making a landing: Track A (a campaign entry), B (bespoke on the kit), C (a studio page); the house rules |
+| `docs/landing-factory.md` | making a landing: Track A (a site for a trade, on the studio), B (bespoke on the kit), C (a studio page); the house rules |
 | `docs/voucher.md` | the referral program («Segnala un amico», `/voucher`) |
 | `docs/motion-direction.md` | the house's motion direction: «corpi rigidi, luce fluida», a brainstorm to decide (Italian) |
 | `docs/domain-tree.md` | the tree of domains the owner wants (alpacode.it the root, the studio the hub of the services, more specific subdomains below): the analysis, the proposal, the questions to decide before any page changes site (Italian) |
@@ -179,7 +180,8 @@ place in `registry.ts`.
   needs no `overflow: hidden` above it (use `clip`). A scene's motion
   layout switches on `[data-scene-live]` (set by its script), never on
   `.has-motion` alone.
-- **Landings** are data-driven: a campaign is an entry, a page is a
+- **Landings** are data-driven: a trade is an entry
+  (`sites/studio/src/data/trades.ts`), a page is a
   data file + a view on the kit. Register every landing in
   `src/data/audiences.ts`.
 - **Forms**: the honeypot (`website`) is never rendered (`hidden`,

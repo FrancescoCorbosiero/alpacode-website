@@ -128,6 +128,6 @@ export const SERVICES_QA = [
   },
   {
     q: "E il sito?",
-    a: "Se ti serve, lo costruisce Alpacode (alpacode.it): siti, e-commerce e software su misura, dentro lo stesso progetto.",
+    a: "Lo facciamo noi: un pacchetto pronto, o il sito per il tuo mestiere con dominio, hosting ed email. Per i progetti su misura c'è alpacode.it.",
   },
 ];

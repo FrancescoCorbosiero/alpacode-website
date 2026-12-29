@@ -79,7 +79,7 @@ const sold = GUIDE_OFFERS.filter((o) => o.checkout && o.price !== null).map((o) 
   <Cta
     title="Non hai tempo? Te lo fa Alpacode."
     text="Il sito della tua attività fatto per te, con dominio, hosting e manutenzione."
-    primary={{ href: house("/servizi/", "guida"), label: "Siti fatti per te" }}
+    primary={{ href: "/per/", label: "Siti fatti per te" }}
   />
   <BuyBar slot="after" id={guide.id} name={`${GUIDE.name} · ${euro(GUIDE.price)}`} price={guide.price} checkout={guide.checkout} />
 </Studio>

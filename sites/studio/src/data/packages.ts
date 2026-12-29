@@ -1,5 +1,6 @@
 /* ============================================================
-   The packages: marketing with a defined scope, ready to start.
+   The packages: sites and marketing with a defined scope, ready to
+   start.
    `price: null` shows "Su richiesta" (the prices are to be set:
    docs/status.md); a package with a `checkout` (data/products.ts,
    Checkout) can be bought from the page, the others open the
@@ -23,11 +24,48 @@ export interface Package {
   checkout: Checkout | null;
   accent: string;
   featured?: boolean;
+  /** Which shelf of /pacchetti: the sites or the marketing. */
+  shelf: "siti" | "marketing";
 }
 
 export const PACKAGES: Package[] = [
   {
+    id: "sito-pronto",
+    shelf: "siti",
+    name: "Sito Pronto",
+    tag: "Avere un sito",
+    forWho: "Per professionisti e piccole imprese",
+    blurb: "Il sito della tua attività, pronto in poche settimane: design su misura, veloce, chiaro per chi deve sceglierti.",
+    includes: ["Design su misura, fino a 5 pagine", "Pronto per il telefono", "La SEO di base e la scheda Google", "Il modulo contatti", "La formazione per usarlo"],
+    meta: [
+      { k: "Tempi", v: "2 — 3 settimane" },
+      { k: "Dopo", v: "Manutenzione, se la vuoi" },
+    ],
+    price: null,
+    per: "una tantum",
+    checkout: null,
+    accent: "#d4ff3a",
+  },
+  {
+    id: "ecommerce-starter",
+    shelf: "siti",
+    name: "E-commerce Starter",
+    tag: "Vendere online",
+    forWho: "Per chi vuole iniziare a vendere online",
+    blurb: "Un negozio online pronto a vendere: catalogo, pagamenti e spedizioni configurati e collaudati.",
+    includes: ["Il catalogo prodotti", "I pagamenti", "Spedizioni e magazzino", "La gestione degli ordini", "La formazione per usarlo"],
+    meta: [
+      { k: "Tempi", v: "3 — 5 settimane" },
+      { k: "Base", v: "WooCommerce o Shopify" },
+    ],
+    price: null,
+    per: "una tantum",
+    checkout: null,
+    accent: "#3ec8ff",
+  },
+  {
     id: "social-start",
+    shelf: "marketing",
     name: "Social Start",
     tag: "Farsi vedere",
     forWho: "Per chi vuole partire bene sui social",
@@ -44,6 +82,7 @@ export const PACKAGES: Package[] = [
   },
   {
     id: "social-mese",
+    shelf: "marketing",
     name: "Social ogni mese",
     tag: "Farsi vedere",
     forWho: "Per chi vuole i social seguiti, tutti i mesi",
@@ -61,6 +100,7 @@ export const PACKAGES: Package[] = [
   },
   {
     id: "brand-kit",
+    shelf: "marketing",
     name: "Brand Kit",
     tag: "Farsi ricordare",
     forWho: "Per chi parte da zero o rinnova",
@@ -77,6 +117,7 @@ export const PACKAGES: Package[] = [
   },
   {
     id: "landing-adv",
+    shelf: "marketing",
     name: "Landing & ADV",
     tag: "Farsi scegliere",
     forWho: "Per un lancio, un evento, una promozione",
@@ -110,6 +151,6 @@ export const PACKAGES_QA = [
   },
   {
     q: "Fate anche il sito?",
-    a: "Sì: siti ed e-commerce li progetta e li costruisce Alpacode (alpacode.it), dentro lo stesso progetto.",
+    a: "Sì: Sito Pronto ed E-commerce Starter hanno un contenuto definito. Se serve qualcosa di più su misura, lo progettiamo su alpacode.it.",
   },
 ];

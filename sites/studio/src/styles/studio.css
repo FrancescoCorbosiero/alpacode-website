@@ -40,6 +40,10 @@
 *::after {
   box-sizing: border-box;
 }
+/* `hidden` wins over any display a class sets (the form's thanks). */
+[hidden] {
+  display: none !important;
+}
 html {
   background: var(--ink);
   color: var(--paper);
@@ -1123,6 +1127,75 @@ svg {
 }
 .fx-product-go {
   font-weight: 800;
+}
+
+/* The search their clients make (/per/<trade>, components/Search.astro). */
+.fx-search {
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.fx-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  background: var(--ink-3);
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+.fx-search-bar svg {
+  flex: none;
+}
+.fx-search ol {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.fx-search li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+.fx-search small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.fx-search .is-you {
+  background: var(--volt);
+  color: var(--ink);
+  box-shadow: none;
+}
+.fx-search .is-you small {
+  color: inherit;
+}
+.fx-search .is-you b {
+  font: 400 clamp(20px, 2.2vw, 28px)/1.05 var(--display);
+  text-transform: uppercase;
+}
+.fx-search .fx-sticker {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(5deg);
+}
+.fx-steps--after {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+/* Four of the same weight: no wide first card. */
+.fx-cards--even li:first-child {
+  grid-column: auto;
 }
 
 /* A line under the offers: the door to a sibling site. */
@@ -2325,7 +2398,7 @@ a.fx-verb:hover {
 }
 .fx-foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
   gap: 32px clamp(24px, 3vw, 48px);
 }
 .fx-foot-reach {
@@ -2423,7 +2496,7 @@ a.fx-verb:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .fx-foot-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .fx-foot-brand {
     grid-column: 1 / -1;

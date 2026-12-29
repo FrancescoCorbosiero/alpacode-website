@@ -1,0 +1,49 @@
+---
+/* The sites made for a trade: a card per trade (data/trades.ts). */
+import Studio from "../../layouts/Studio.astro";
+import Hero from "../../components/Hero.astro";
+import Qa from "../../components/Qa.astro";
+import Proof from "../../components/Proof.astro";
+import Cta from "../../components/Cta.astro";
+import { TRADE_PAGES, TRADE_QA, TRADES_HEAD as head } from "../../data/trades";
+import { breadcrumbs, faqPage, organization } from "../../lib/schema";
+---
+
+<Studio
+  title={head.meta.title}
+  description={head.meta.description}
+  og={head.meta.og}
+  ogAlt={head.said}
+  jsonld={[organization(), breadcrumbs([{ name: "Siti per professionisti", path: "/per/" }]), faqPage(TRADE_QA)]}
+>
+  <Hero head={head}>
+    <a class="fx-btn" href="#mestieri">Che mestiere fai? <span aria-hidden="true">↓</span></a>
+    <a class="fx-link fx-hero-more" href="/pacchetti/#siti">O guarda i pacchetti</a>
+  </Hero>
+
+  <section class="fx-section" id="mestieri">
+    <div class="fx-wrap">
+      <div class="fx-choose-head" data-reveal>
+        <span class="fx-hand">la frase che diresti tu</span>
+        <h2 class="fx-title">Che mestiere fai?</h2>
+      </div>
+      <ul class="fx-cards fx-cards--even" data-deal>
+        {
+          TRADE_PAGES.map((t) => (
+            <li>
+              <a class="fx-card" href={`/per/${t.slug}/`} style={`--ac:${t.accent}`} data-card>
+                <span class="fx-card-who">{t.who}</span>
+                <span class="fx-card-what">{t.name}</span>
+                <span class="fx-card-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Qa title="Prima che tu lo chieda." items={TRADE_QA} />
+  <Proof where="per" />
+  <Cta title="Il tuo mestiere non c'è?" text="Il sito lo facciamo anche per te: raccontaci cosa fai, ti rispondiamo con una proposta scritta." />
+</Studio>

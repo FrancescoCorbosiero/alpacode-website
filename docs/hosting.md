@@ -75,7 +75,7 @@ Le porte, tutte con `doorTo("hosting", …)`:
   chiama «Marketing», quella dello Studio); il ⌘K e «Chi siamo» lo
   leggono dal registro da soli;
 - le FAQ: un argomento «Hosting, dominio ed email»;
-- **le campagne `/offerta/*`** vendono già «il sito a canone annuale
+- **le pagine per mestiere** (dal 29 dicembre `/per/*` sullo Studio, prima `/offerta/*`) vendono già «il sito a canone annuale
   con dominio, hosting, email e la manutenzione del primo anno»: con
   l'hosting diventano «il sito + il piano», e il canone lo dice il
   compartimento;

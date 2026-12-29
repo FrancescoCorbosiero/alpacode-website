@@ -38,6 +38,7 @@ export const POST: APIRoute = async (context) => {
 
   const topic = str(body.topic) || "—";
   const offer = str(body.offer);
+  const audience = str(body.audience);
   const lines = [
     `Nome: ${name}`,
     `Email: ${email}`,
@@ -45,6 +46,7 @@ export const POST: APIRoute = async (context) => {
     str(body.company) ? `Attività: ${str(body.company)}` : null,
     `Argomento: ${topic}`,
     offer ? `Offerta scelta: ${offer}` : null,
+    audience ? `Mestiere: ${audience}` : null,
     str(body.page) ? `Pagina: ${str(body.page)}` : null,
     "Da: studio.alpacode.it",
     "",
@@ -53,7 +55,7 @@ export const POST: APIRoute = async (context) => {
 
   const sent = await sendOrQueue({
     tag: "studio",
-    subject: `Studio · ${offer || topic} · ${name}`,
+    subject: `Studio · ${offer || topic}${audience ? ` · ${audience}` : ""} · ${name}`,
     text: lines.join("\n"),
     replyTo: email,
   });

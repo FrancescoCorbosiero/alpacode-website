@@ -461,14 +461,14 @@ export interface ProductsTeaserData {
 export const productsTeaser: Record<Lang, ProductsTeaserData> = {
   it: {
     num: "Prodotti",
-    heading: "Pacchetti pronti,\nper partire subito.",
-    lede: "Non solo lavori su misura: pacchetti con contenuti e tempi già definiti, per partire in fretta.",
+    heading: "Quello che\nabbiamo costruito noi.",
+    lede: "Non solo lavori su misura: tre prodotti nostri, pronti a lavorare per te.",
     cta: "Vedi tutti i prodotti",
   },
   en: {
     num: "Products",
-    heading: "Ready packages,\nto start right away.",
-    lede: "Not only bespoke work: packages with scope and timing already set, to get going fast.",
+    heading: "What we've\nbuilt ourselves.",
+    lede: "Not only bespoke work: three products of our own, ready to work for you.",
     cta: "See all products",
   },
 };

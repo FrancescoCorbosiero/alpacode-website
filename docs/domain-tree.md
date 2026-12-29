@@ -342,7 +342,9 @@ essendo tutti siti statici questo non dovrebbe avvenire» (10 novembre).
 
 > **Deciso il 29 dicembre 2026** (domande 1 e 2): lo Studio ospita tutte le
 > offerte pronte, cioè i pacchetti e le campagne per mestiere, con i
-> redirect; la casa tiene i lavori e i progetti su misura. Da costruire.
+> redirect; la casa tiene i lavori e i progetti su misura. **Costruito** lo
+> stesso giorno: `/pacchetti/` e `/per/<mestiere>/` sullo Studio; i vecchi
+> `/offerta/<mestiere>` rimandano lì.
 
 1. **«Lo Studio, l'hub per tutti i servizi»**: tutti i servizi che compra
    un professionista o una piccola attività — siti compresi, con il

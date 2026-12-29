@@ -15,7 +15,7 @@ validare», chiedi.
 | --- | --- | --- |
 | La casa e i compartimenti | `shared/data/compartments.ts`, `shared/` | Fatto. alpacode.it è la casa; studio.alpacode.it il primo compartimento. I link tra i due passano da `doorTo()` (UTM `utm_source`, `utm_medium=door`, `utm_campaign`). Skill `new-compartment` per il prossimo. |
 | Alpacode Studio | `sites/studio/` → studio.alpacode.it: `/`, `/servizi/`, `/pacchetti/`, `/prodotti/` (guida sito vetrina, *AI al lavoro*), `/contatti/`, `/grazie/`, privacy, cookie, condizioni di vendita | Costruito; attivo sul server al 5 dicembre. Servizio già in `docker-compose.yml`. Acquisti predisposti: Lemon Squeezy, Gumroad o Stripe, webhook firmati e verificati, ordini in un ledger JSONL e per email. Niente parole chiave DM. |
-| Le pagine marketing della casa | `/offerta/*`, `/social-media-manager/`, `/partner/`, `/per-chi-fa-siti/*`, `/voucher/*`, `/prodotti/` | Rimesse nel tono della casa: header e footer completi, il blu della casa, niente giri, posti, scadenze, timbri né pillola sticky. **Niente prezzi sulla casa** (nessuna cifra, niente «prezzo fisso», niente «€/anno», niente checkout): i prezzi stanno sui prodotti dello Studio. |
+| Le pagine marketing della casa | `/social-media-manager/`, `/partner/`, `/per-chi-fa-siti/*`, `/voucher/*`, `/prodotti/` | Rimesse nel tono della casa: header e footer completi, il blu della casa, niente giri, posti, scadenze, timbri né pillola sticky. **Niente prezzi sulla casa** (nessuna cifra, niente «prezzo fisso», niente «€/anno», niente checkout): i prezzi stanno sui prodotti dello Studio. |
 | La pagina per social media manager | `/social-media-manager/` e `/en/social-media-manager/` — `src/data/smm-landing.ts`, `src/components/landing/SmmLanding.astro`, la scena `puzzle` in `src/lib/landing/scenes.ts`, `src/assets/landing/smm-puzzle.webp` | **Rifatta** (7 dicembre) dal brief per le email di primo contatto: non più «il sito per te che fai social», ma Alpacode come reparto tecnico dietro gli SMM freelance, in white label («Tu i social. Noi la tecnologia. Il cliente resta tuo.»). Le sezioni del brief: testata con il puzzle (la tua immagine, scontornata), il problema (il messaggio del cliente che arriva, le due strade barrate), la soluzione (i due pezzi si incastrano sullo scroll, la giuntura si accende), tre passi, le tre garanzie (con la call a metà pagina), cosa puoi offrire, perché adesso, per chi è e per chi no, le domande, la call di 15 minuti (il quarto d'ora che si disegna) con WhatsApp ed email, il modulo (`campaign: smm-partner`). Ora sta nel gruppo «professionisti», accanto a `/partner`. `/offerta/social-media-manager` (IT e EN) porta qui con un redirect permanente: la campagna «sito per SMM e creator» non c'è più. Card di condivisione nuova (`og-smm`). |
 | Mega menu e link allo Studio | `src/data/mega.ts`, footer «Marketing», ⌘K, `/servizi/`, `/prodotti/`, `/learning/` | La colonna «Far crescere» del mega menu porta allo Studio. La colonna «Costruire» ha quattro voci (siti, e-commerce, software, AI), ognuna alla sua pagina servizio. |
 | FAQ | `/faq/` — `src/data/faq.ts` | Rifatta: per argomento, con ricerca, legge le FAQ delle landing. |
@@ -41,6 +41,7 @@ validare», chiedi.
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
 | Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre); se è online va verificato. Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
 
+| Le offerte pronte sullo Studio (seconda ondata) | `sites/studio/src/data/trades.ts`, `packages.ts`, `pages/per/`, `engine/effects/search.ts`; `shared/data/trades.ts`; `src/pages/offerta/[slug].ts` | Fatta (29 dicembre). `/pacchetti/` ha due scaffali, il sito (Sito Pronto, E-commerce Starter) e il marketing. `/per/` e quattro pagine per mestiere (coach, liberi professionisti, cinofili, yoga) nel tono dello Studio: la domanda ribaltata, la ricerca che si scrive da sola, due versioni, il modulo con la versione già scelta e il mestiere nell'oggetto dell'email. I vecchi `/offerta/<mestiere>` rimandano lì (301, con utm e gclid); gli inglesi a `/en/servizi/siti-web/`. Sulla casa `/prodotti/` tiene i tre prodotti nostri e una porta ai pacchetti; menu, footer e FAQ aggiornati. |
 | La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
 
 ## Decisioni del proprietario
@@ -49,8 +50,8 @@ Dalla chat del 29 dicembre:
 
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
   per mestiere passano allo Studio, con i redirect; la casa tiene i
-  lavori e i progetti su misura. È la prossima ondata: prima questa base
-  stabile.
+  lavori e i progetti su misura. Costruito lo stesso giorno (vedi «Cosa
+  c'è»).
 - I repo restano pubblici (già deciso: non riproporlo).
 
 Dalla chat del 17 dicembre:
@@ -456,6 +457,19 @@ Decise da Claude, non confermate.
 - Il banner dei cookie compare solo se ci sono pixel pubblicitari (Meta,
   Google Ads); Umami è senza cookie e si carica senza banner.
 
+Dalla seconda ondata (29 dicembre), scelte mie da confermare:
+
+- Le campagne inglesi non hanno una pagina sullo Studio, che è solo in
+  italiano: portano alla pagina inglese dei siti web.
+- Dalle pagine per mestiere sono uscite le statistiche e le foto di
+  Unsplash; le due versioni, i passi e le domande dicono le stesse cose
+  di prima.
+- Sito Pronto, E-commerce Starter e il sito annuale sono «Su richiesta».
+- «Una tantum» per i due pacchetti del sito (la manutenzione dopo è
+  facoltativa); il sito per mestiere è un servizio annuale.
+- I messaggi dei moduli dello Studio e di Hosting («Grazie, è arrivato»)
+  si vedevano prima dell'invio: corretto.
+
 ## Decisioni aperte
 
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): l'IVA e la durata del canone (le righe sono confermate), uno o tre piani, le campagne «sito a canone», la manutenzione, le lingue, l'area
@@ -477,7 +491,8 @@ Decise da Claude, non confermate.
 - **Lo Studio**: la sessione che hai annunciato («ne parliamo nella
   prossima sessione»).
 - **Da provare dopo il deploy: i moduli delle pagine marketing.** Manda
-  una richiesta da una pagina `/offerta/…` (al massimo cinque invii in
+  una richiesta da una pagina `/per/…` dello Studio e una da
+  `/partner/` (al massimo cinque invii in
   dieci minuti dalla stessa connessione). Se non arriva a info@,
   `docker compose logs alpacode-website | grep -E "honeypot|rate limited"`
   dice se è stata la trappola o il limite. (La mia prima diagnosi, «in

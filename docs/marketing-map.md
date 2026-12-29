@@ -39,8 +39,11 @@ work:
 
 - the mega menu: the "Far crescere" column (social, brand, campaigns)
   leads to the studio (`src/data/mega.ts`);
-- `/servizi`: the growth group's door; `/prodotti`: Brand Kit and
-  Landing & ADV are "Su Alpacode Studio";
+- `/servizi`: the growth group's door; `/prodotti`: under the
+  house's own products, the door to the packages; the mega menu's
+  «Pacchetti pronti» column;
+- the footer's «Per professione» column (Italian only): the sites made
+  for a trade, `/per/<slug>/`;
 - the footer's «Marketing» column, the ⌘K palette and «Chi siamo» (all
   three read the registry's `DOORS`), the FAQ's answers, the learning
   page's studio card.
@@ -60,7 +63,7 @@ work (`Proof.astro`) lead back to alpacode.it.
 | Reader | Where | What they find | Next |
 | --- | --- | --- | --- |
 | Businesses and professionals who need a site, an e-commerce, a tool | alpacode.it (home, `/servizi`, `/lavori`) | the work done for you; the showcase; the method | a call, the contact form |
-| The audiences of the campaigns: small businesses, professionals, coaches, educators, wellness | `/offerta/*` (`src/data/campaigns.ts`) | a site at a yearly fee, said in the house's voice | the landing's form |
+| Who has a trade and wants the site done for them: coaches, licensed professionals, dog trainers, yoga and wellness | studio `/per/<slug>/` (`sites/studio/src/data/trades.ts`); the old `/offerta/<slug>` redirect there, the English ones to `/en/servizi/siti-web/` | a site as a yearly service, in the studio's voice | the page's form, the version already chosen |
 | People who build sites (developers, web designers) | `/per-chi-fa-siti/` (hosting, AI) | the codebase, the course, 1:1 | the form |
 | Agencies | `/partner` | the three models (refer, resell, swap) | the application |
 | Freelance social media managers | `/social-media-manager` (linked from the outreach emails) | the tech team behind them, white label: a fixed rate, their margin, the client stays theirs | a 15-minute call, WhatsApp, the form |
@@ -78,10 +81,10 @@ doors") is `src/data/audiences.ts`; the studio's doors are
 0. **Free content** — the blog (the house), the studio's social posts.
 1. **The way in** — the studio's products: the site guide (22 €), the
    marketing module (+48 €), the crash course (price to set).
-2. **The packages** — Social Start, Social ogni mese, Brand Kit, Landing
-   & ADV (prices to set).
-3. **The house** — done for you: sites and e-commerce at a yearly fee
-   (`/offerta/*`), software, LLM integrations, consulting, training; the
+2. **The ready-made offers** — on the studio: Sito Pronto, E-commerce
+   Starter, Social Start, Social ogni mese, Brand Kit, Landing & ADV, and
+   the site for a trade as a yearly service, `/per/` (prices to set).
+3. **The house** — bespoke: sites, e-commerce, software, LLM integrations, consulting, training; the
    builders' formula; the partner program.
 
 ## The two registers

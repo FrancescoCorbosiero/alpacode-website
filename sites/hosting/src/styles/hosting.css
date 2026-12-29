@@ -38,6 +38,10 @@
 *::after {
   box-sizing: border-box;
 }
+/* `hidden` wins over any display a class sets (the form's thanks). */
+[hidden] {
+  display: none !important;
+}
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 88px;

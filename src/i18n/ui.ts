@@ -159,8 +159,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "Products · Alpacode Digital Solutions",
     },
     description: {
-      it: "I prodotti digitali Alpacode — Hive Commerce, Alpacode Pro Kit e Paco — e i pacchetti pronti: Sito Pronto, E-commerce Starter, Brand Kit, Landing & ADV.",
-      en: "Alpacode's digital products — Hive Commerce, Alpacode Pro Kit and Paco — plus ready-made packages: Ready Site, E-commerce Starter, Brand Kit, Landing & ADV.",
+      it: "I prodotti digitali di Alpacode: Hive Commerce per il tuo e-commerce, Alpacode Pro Kit per chi fa siti, Paco per gestire il sito da WhatsApp.",
+      en: "Alpacode's digital products: Hive Commerce for your e-commerce, Alpacode Pro Kit for people who make sites, Paco to run your site from WhatsApp.",
     },
   },
   lavori: {

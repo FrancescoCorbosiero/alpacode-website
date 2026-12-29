@@ -14,7 +14,6 @@
 import type { Lang } from "../i18n/types";
 import { localizePath } from "../i18n/utils";
 import { doorTo } from "@shared/data/compartments";
-import { FAQ as OFFER_FAQ, t } from "./campaigns";
 import { smmLanding } from "./smm-landing";
 import { hosting } from "./landing/hosting";
 import { ai } from "./landing/ai";
@@ -64,6 +63,23 @@ const unique = (items: FaqEntry[]): FaqEntry[] => {
 const studio = (where: string) => doorTo("studio", "/servizi/", { site: "house", where });
 const hostingDoor = (where: string) => doorTo("hosting", "/", { site: "house", where });
 
+/** The site on a yearly fee: sold on Alpacode Studio (its /per/ pages
+ *  say the same, sites/studio/src/data/trades.ts). */
+const YEARLY: Record<Lang, FaqEntry[]> = {
+  it: [
+    { q: "Vedo il sito prima che vada online?", a: "Sì. Te lo mostriamo finito, lo rivediamo insieme e va online solo quando lo approvi." },
+    { q: "Cosa comprende il servizio?", a: "Il sito completo, il dominio, l'hosting, le caselle email professionali e la manutenzione per il primo anno." },
+    { q: "E dal secondo anno?", a: "Il servizio si rinnova di anno in anno, con gli stessi servizi: sito, dominio, hosting, email e manutenzione." },
+    { q: "Posso aggiornare i contenuti?", a: "Sì. Le piccole modifiche le facciamo noi, comprese nel servizio. Se preferisci gestire da solo, ti lasciamo gli accessi e una breve guida." },
+  ],
+  en: [
+    { q: "Do I see the site before it goes live?", a: "Yes. We show it to you finished, go through it together, and it goes live only once you approve it." },
+    { q: "What does the service cover?", a: "The complete site, the domain, hosting, professional email and maintenance for the first year." },
+    { q: "And from the second year?", a: "The service renews year by year, with the same services: site, domain, hosting, email and maintenance." },
+    { q: "Can I update the content?", a: "Yes. We make small changes for you, included in the service. If you prefer to manage it yourself, we hand over access and a short guide." },
+  ],
+};
+
 const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "studio" | "hosting", Omit<FaqTopic, "id">>> = {
   it: {
     costi: {
@@ -80,7 +96,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "Avete soluzioni già pronte?",
-          a: "Sì: i pacchetti e i prodotti hanno un contenuto definito, da cui partire subito. Il resto è su misura, perché dipende da quello che ti serve davvero.",
+          a: "Sì: i nostri prodotti, e i pacchetti di Alpacode Studio (studio.alpacode.it), con contenuto e tempi definiti. Il resto è su misura, perché dipende da quello che ti serve davvero.",
         },
         {
           q: "Posso pagare a rate?",
@@ -190,7 +206,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "Do you have ready-made solutions?",
-          a: "Yes: the packages and the products have a set scope, ready to start from. The rest is bespoke, because it depends on what you actually need.",
+          a: "Yes: our products, and the packages of Alpacode Studio (studio.alpacode.it, in Italian), with a set scope and timing. The rest is bespoke, because it depends on what you actually need.",
         },
         {
           q: "Can I pay in instalments?",
@@ -318,7 +334,7 @@ export function faqPage(lang: Lang): FaqPageData {
   const own = OWN[lang];
   const it = lang === "it";
   const topics: FaqTopic[] = [
-    { id: "costi", ...own.costi, link: { href: localizePath("prodotti", lang), label: it ? "Pacchetti e prodotti" : "Packages and products" } },
+    { id: "costi", ...own.costi, link: { href: localizePath("prodotti", lang), label: it ? "I prodotti" : "Products" } },
     { id: "metodo", ...own.metodo, link: { href: localizePath("chi-siamo", lang), label: it ? "Chi siamo" : "About us" } },
     { id: "dopo", ...own.dopo, link: { href: localizePath("servizi", lang), label: it ? "I servizi" : "Services" } },
     {
@@ -328,9 +344,11 @@ export function faqPage(lang: Lang): FaqPageData {
         ? "Il sito completo con dominio, hosting ed email, a un canone annuale: per professionisti e piccole attività."
         : "The complete site with domain, hosting and email, for a yearly fee: for professionals and small businesses.",
       // The SMM page's own three (Linktree, time, Instagram); its other
-      // three ask what the offer's FAQ already answers.
-      items: unique([...OFFER_FAQ.map((f) => ({ q: t(f.q, lang), a: t(f.a, lang) })), ...smmLanding[lang].qa.items.slice(0, 3)]),
-      link: { href: localizePath("offerta/liberi-professionisti", lang), label: it ? "Il sito per professionisti" : "The site for professionals" },
+      // three ask what these already answer.
+      items: unique([...YEARLY[lang], ...smmLanding[lang].qa.items.slice(0, 3)]),
+      link: it
+        ? { href: doorTo("studio", "/per/", { site: "house", where: "faq-siti" }), label: "Il sito per il tuo mestiere, su Alpacode Studio" }
+        : { href: localizePath("servizi/siti-web", lang), label: "Websites" },
     },
     {
       id: "chi-fa-siti",

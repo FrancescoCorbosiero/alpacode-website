@@ -6,9 +6,17 @@
    you to write by email. */
 import { OFFERS, TOPICS } from "../data/contact";
 import { business } from "../data/site";
+
+interface Props {
+  /** The offer already chosen when the page opens (data/contact.ts). */
+  offer?: string;
+  /** Who the page speaks to: it goes with the request. */
+  audience?: string;
+}
+const { offer, audience } = Astro.props;
 ---
 
-<form class="fx-form" data-contact novalidate data-offers={JSON.stringify(OFFERS)}>
+<form class="fx-form" data-contact novalidate data-offers={JSON.stringify(OFFERS)} data-offer={offer} data-audience={audience}>
   <div class="fx-form-row">
     <label class="fx-field">
       <span>Nome e cognome</span>

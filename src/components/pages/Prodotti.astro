@@ -14,7 +14,6 @@ const { lang } = Astro.props;
 const t = prodotti[lang];
 const start = lang === "it" ? "Inizia da qui" : "Start here";
 const learnMore = lang === "it" ? "Scopri di più" : "Learn more";
-const onStudio = lang === "it" ? "Su Alpacode Studio" : "On Alpacode Studio";
 ---
 
 <PageHero crumb={t.crumb} line1={t.h1Line1} line2={t.h1Line2} lede={t.lede} />
@@ -53,11 +52,7 @@ const onStudio = lang === "it" ? "Su Alpacode Studio" : "On Alpacode Studio";
                     </div>
                   ))}
                 </div>
-                {p.door ? (
-                  <a class="btn btn-sm" href={p.door} data-journey="product-studio">
-                    {onStudio} <span class="arrow">↗</span>
-                  </a>
-                ) : p.slug ? (
+                {p.slug ? (
                   <a class="btn btn-sm" href={localizePath(p.slug, lang)} data-journey="product-learn-more">
                     {learnMore} <span class="arrow">→</span>
                   </a>
@@ -70,6 +65,14 @@ const onStudio = lang === "it" ? "Su Alpacode Studio" : "On Alpacode Studio";
         </div>
       ))
     }
+
+    {/* The packages live on the studio: its door, as on /servizi. */}
+    <a class="svc-door" href={t.door.href} data-journey="product-studio">
+      <span class="svc-door-text">{t.door.text}</span>
+      <span class="svc-door-go">
+        {t.door.label} <span aria-hidden="true">↗</span>
+      </span>
+    </a>
   </div>
 </section>
 
