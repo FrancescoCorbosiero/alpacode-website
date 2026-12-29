@@ -1,0 +1,36 @@
+---
+/* The search their clients make: the query, the usual results, then
+   theirs, in volt. It plays once as it enters (engine/effects/search.ts);
+   laid out it's the finished page. The other results are kinds of
+   result, not real sites. */
+interface Props {
+  query: string;
+}
+const { query } = Astro.props;
+const others = [
+  { k: "Directory", t: "I 10 migliori in zona" },
+  { k: "Social", t: "Un profilo, qualche post" },
+];
+---
+
+<figure class="fx-search" data-search aria-label={`La ricerca «${query}»: tra i risultati c'è anche il tuo sito.`}>
+  <div class="fx-search-bar" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm5 11.5L20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+    <span data-search-q>{query}</span>
+  </div>
+  <ol aria-hidden="true">
+    {
+      others.map((o) => (
+        <li data-search-item>
+          <small>{o.k}</small>
+          <b>{o.t}</b>
+        </li>
+      ))
+    }
+    <li class="is-you" data-search-you>
+      <small>tuonome.it</small>
+      <b>Il tuo nome, il tuo sito</b>
+      <span class="fx-sticker">Tu</span>
+    </li>
+  </ol>
+</figure>

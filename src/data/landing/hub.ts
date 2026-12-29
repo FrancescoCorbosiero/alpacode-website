@@ -41,7 +41,7 @@ export const hub: Record<Lang, HubCopy> = {
     doors: [
       {
         slug: "per-chi-fa-siti/hosting",
-        tag: "Hosting",
+        tag: "Un server tuo",
         title: "Smetti di pagare un hosting per ogni cliente.",
         body: "Un server tuo e una codebase pronta: tutti i siti dei clienti in un posto solo, e il canone diventa margine.",
         cta: "Fai i conti",
@@ -117,7 +117,7 @@ export const hub: Record<Lang, HubCopy> = {
     doors: [
       {
         slug: "per-chi-fa-siti/hosting",
-        tag: "Hosting",
+        tag: "Your own server",
         title: "Stop paying a hosting plan per client.",
         body: "Your own server and a ready codebase: all your clients' sites in one place, and the hosting fee becomes margin.",
         cta: "Do the maths",

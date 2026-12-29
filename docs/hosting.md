@@ -75,12 +75,14 @@ Le porte, tutte con `doorTo("hosting", …)`:
   chiama «Marketing», quella dello Studio); il ⌘K e «Chi siamo» lo
   leggono dal registro da soli;
 - le FAQ: un argomento «Hosting, dominio ed email»;
-- **le campagne `/offerta/*`** vendono già «il sito a canone annuale
+- **le pagine per mestiere** (dal 29 dicembre `/per/*` sullo Studio, prima `/offerta/*`) vendono già «il sito a canone annuale
   con dominio, hosting, email e la manutenzione del primo anno»: con
   l'hosting diventano «il sito + il piano», e il canone lo dice il
   compartimento;
-- **`/servizi/manutenzione`**: resta il servizio delle modifiche e del
-  supporto, o entra nel piano (domanda 5);
+- **`/servizi/manutenzione`**: è il gradino sopra il piano (29 dicembre):
+  il piano tiene online e aggiornato, la manutenzione aggiunge le
+  modifiche. Sul compartimento `CARE` in `data/plan.ts`, «Su proposta»;
+  la pagina della casa la racconta per intero e apre la porta al piano;
 - `/per-chi-fa-siti/hosting` resta com'è: è un altro prodotto (il
   server tuo per chi fa siti ai clienti), un altro lettore.
 
@@ -117,7 +119,8 @@ Il sito non è la parte difficile:
 - un fornitore per l'email (un server di posta proprio a 24 €/mese è un
   rischio che non consiglio);
 - dove girano i siti (server nell'UE) e come si fanno i backup;
-- fatture e IVA: 24 € IVA inclusa o più IVA; privati o solo partite IVA.
+- fatture: privati o solo partite IVA (24 € è IVA inclusa, deciso il 29
+  dicembre).
 
 ## Cosa c'è (18 dicembre)
 
@@ -151,8 +154,10 @@ Il sito non è la parte difficile:
    confermate («va bene così», 18 dicembre); restano aperti i numeri. Solo WordPress gestito, o anche i
    siti che costruiamo noi? Quante caselle email, quanto spazio? Il sito
    stesso è compreso, o solo l'hosting di un sito che il cliente ha già?
-3. **Un piano o tre;** mensile, annuale o entrambi.
+3. **Un piano o tre.** Le condizioni sono decise (29 dicembre): 24 € al
+   mese, IVA inclusa, nessuna durata minima, si disdice quando si vuole.
 4. **Le campagne «sito a canone»** diventano questo prodotto?
-5. **La manutenzione**: resta un servizio a parte o entra nel piano?
+5. ~~La manutenzione.~~ Il gradino sopra il piano (proposta dell'audit,
+   costruita il 29 dicembre).
 6. **Le lingue**: solo italiano (come lo Studio) o IT + EN (come la casa)?
 7. **Dopo l'acquisto**: una persona e basta, o un'area clienti?

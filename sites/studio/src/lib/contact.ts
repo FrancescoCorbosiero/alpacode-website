@@ -1,6 +1,9 @@
 /* The contact form (components/ContactForm.astro): the offer a link
-   chose (?pacchetto= / ?prodotto=), the checks, the post to
+   chose (?pacchetto= / ?prodotto=), the page's own ([data-offer]) or a
+   button on the page ([data-pick]), the checks, the post to
    /api/contact, the answer. */
+import { track } from "./consent";
+
 const form = document.querySelector<HTMLFormElement>("[data-contact]");
 if (form) {
   const done = document.querySelector<HTMLElement>("[data-done]");
@@ -11,8 +14,9 @@ if (form) {
   // A link chose the offer: pick its topic and name it.
   const params = new URLSearchParams(location.search);
   const id = params.get("pacchetto") ?? params.get("prodotto");
-  const offer = id ? offers[id] : undefined;
-  if (offer) {
+  const choose = (key: string | null | undefined): void => {
+    const offer = key ? offers[key] : undefined;
+    if (!offer) return;
     const radio = form.querySelector<HTMLInputElement>(`input[name="topic"][value="${offer.topic}"]`);
     if (radio) radio.checked = true;
     (form.elements.namedItem("offer") as HTMLInputElement).value = offer.name;
@@ -22,7 +26,9 @@ if (form) {
       name.textContent = offer.name;
       line.hidden = false;
     }
-  }
+  };
+  choose(id ?? form.dataset.offer);
+  document.querySelectorAll<HTMLElement>("[data-pick]").forEach((el) => el.addEventListener("click", () => choose(el.dataset.pick)));
 
   const say = (text: string, bad = false) => {
     if (!status) return;
@@ -50,6 +56,7 @@ if (form) {
       company: data.get("company"),
       topic: topicLabel,
       offer: data.get("offer"),
+      audience: form.dataset.audience ?? "",
       message: data.get("message"),
       consent: data.get("consent") === "on",
       website: data.get("website"),
@@ -70,7 +77,7 @@ if (form) {
         done.hidden = false;
         done.focus();
       }
-      (window as unknown as { umami?: { track: (e: string, d?: object) => void } }).umami?.track("lead", { topic });
+      track("lead", { topic });
     } catch (err) {
       const rate = String(err).includes("rate_limited");
       say(

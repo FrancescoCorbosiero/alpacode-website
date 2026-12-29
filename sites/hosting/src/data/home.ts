@@ -10,7 +10,7 @@ export const HOME = {
   meta: {
     title: "Alpacode Hosting — il sito, il dominio e l'email, tenuti online da noi",
     description:
-      "Hosting per professionisti e piccole attività: il sito (anche WordPress gestito), il dominio a tuo nome e l'email in un canone di 24 € al mese. E una persona che conosce il tuo sito.",
+      "Hosting per professionisti e piccole attività: il sito (anche WordPress gestito), il dominio a tuo nome e l'email in un canone di 24 € al mese, IVA inclusa. E una persona che conosce il tuo sito.",
   },
   hero: {
     kicker: "Alpacode Hosting",
@@ -66,7 +66,7 @@ export const HOME = {
     items: [
       {
         q: "Quanto costa?",
-        a: "24 € al mese per il sito, il dominio e l'email. Se ti serve qualcosa in più, ne parliamo prima e te lo mettiamo per iscritto.",
+        a: "24 € al mese, IVA inclusa, per il sito, il dominio e l'email. Se ti serve qualcosa in più, ne parliamo prima e te lo mettiamo per iscritto.",
       },
       {
         q: "Posso portare il sito che ho già?",
@@ -85,8 +85,12 @@ export const HOME = {
         a: "Non ti serve: ci scrivi e lo facciamo noi. Se vuoi mettere mano a WordPress, hai il tuo accesso.",
       },
       {
+        q: "Per quanto tempo mi impegno?",
+        a: "Nessuna durata minima: il canone è mensile e lo disdici quando vuoi.",
+      },
+      {
         q: "E se voglio andare via?",
-        a: "Il dominio è a tuo nome: ti diamo il codice per trasferirlo e una copia del sito e delle email.",
+        a: "Ce lo scrivi e fermiamo il canone. Il dominio è a tuo nome: ti diamo il codice per trasferirlo e una copia del sito e delle email.",
       },
     ],
   },

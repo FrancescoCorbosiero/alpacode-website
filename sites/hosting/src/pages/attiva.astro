@@ -28,6 +28,7 @@ import { breadcrumbs, organization } from "../lib/schema";
       </div>
       <aside class="hs-side" data-intro style="--i:4">
         <p class="hs-side-price"><b>{price()}</b> {PLAN.per}</p>
+        <p class="hs-side-terms">{PLAN.terms}</p>
         <ul class="hs-side-list">
           {PLAN.units.map((u) => <li><span class="hs-led" aria-hidden="true"></span>{u.label}</li>)}
         </ul>

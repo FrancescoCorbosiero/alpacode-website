@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { sendMail } from "@shared/server/mail";
+import { sendOrQueue } from "@shared/server/outbox";
 import { autoReply, replyAllowed } from "@shared/server/reply";
 import { clientIp, isEmail, json, notJson, rateLimiter, readJson, str } from "@shared/server/guard";
 import { CAL_LINK, CAL_ORIGIN } from "../../lib/calcom";
@@ -91,7 +92,8 @@ export const POST: APIRoute = async (context) => {
     .filter((l) => l !== null)
     .join("\n");
 
-  const sent = await sendMail({ tag: "contact", subject, text: lines, replyTo: email });
+  const sent = await sendOrQueue({ tag: "contact", subject, text: lines, replyTo: email });
+  // "queued": the mail is down but the request is kept, and leaves later.
   if (sent === "failed") {
     // 503, not 502: Cloudflare swaps an origin's 502/504 for its own
     // "Bad gateway" page, which hides this JSON and reads as an outage.

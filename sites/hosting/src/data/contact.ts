@@ -1,6 +1,7 @@
 /* ============================================================
    The request form (/attiva/): where the reader stands. A link can
-   name the domain: /attiva/?dominio=<name> (the home's hero sends it).
+   name the domain, /attiva/?dominio=<name> (the home's hero sends it),
+   and the topic, /attiva/?serve=<id>.
    ============================================================ */
 
 export const ATTIVA = {
@@ -16,6 +17,7 @@ export const ATTIVA = {
 export const TOPICS = [
   { id: "nuovo", label: "Un dominio nuovo" },
   { id: "trasloco", label: "Ho già un sito: il trasloco" },
+  { id: "manutenzione", label: "Il piano + la manutenzione" },
   { id: "sito", label: "Mi serve anche il sito" },
   { id: "domanda", label: "Ho una domanda" },
 ] as const;

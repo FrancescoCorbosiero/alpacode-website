@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState, type FormEvent } from "react";
 import type { Lang } from "../../i18n/types";
 import type { WizardData } from "../../data/wizard";
+import { track } from "../../lib/track";
 import FormError from "./FormError";
 
 interface Props {
@@ -29,18 +30,6 @@ interface Draft {
 
 const KEY = "alpacode_brief";
 const EMPTY: Fields = { name: "", email: "", phone: "", message: "" };
-
-/** The provider-agnostic tracking the Cal embed uses too (CalEmbed.astro). */
-function track(name: string, detail: Record<string, string> = {}): void {
-  try {
-    const w = window as unknown as { dataLayer?: unknown[] };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: name, ...detail });
-  } catch {
-    /* no analytics: nothing to do */
-  }
-  document.dispatchEvent(new CustomEvent(`alpa:${name}`, { detail }));
-}
 
 /** The studio's hours, in Rome: Monday to Friday, 9 to 18. */
 function studioNow(lang: Lang): { open: boolean; time: string } {

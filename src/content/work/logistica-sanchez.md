@@ -10,9 +10,4 @@ tags: ["Portale clienti", "Gestionale", "Tracciamento"]
 kind: software
 place: seregno
 url: "https://logisticasanchez.com/"
-# Citazione PLACEHOLDER (verosimile) — da far confermare al cliente; poi quoteConfirmed: true.
-quote:
-  it: "«I clienti scaricano documenti e tracking da soli: telefono libero, meno errori.»"
-  en: "“Clients download documents and tracking on their own: phones free, fewer errors.”"
-quoteAttr: "— Logistica Sanchez"
 ---

@@ -12,8 +12,9 @@ import Qa from "../../components/Qa.astro";
 import Proof from "../../components/Proof.astro";
 import Cta from "../../components/Cta.astro";
 import { PAGES } from "../../data/pages";
-import { COURSE, COURSE_QA, HOSTING } from "../../data/products";
-import { euro, house } from "../../data/site";
+import { HOSTING_FEE } from "@shared/data/hosting-plan";
+import { COURSE, COURSE_QA } from "../../data/products";
+import { euro, hosting, house } from "../../data/site";
 import { breadcrumbs, faqPage, organization, product } from "../../lib/schema";
 
 const head = PAGES.corso;
@@ -78,12 +79,12 @@ const name = `Crash course «${COURSE.name}»`;
       <div class="fx-free" data-reveal>
         <div>
           <h2 class="fx-title">Perché pagare migliaia di euro per un sito?</h2>
-          <p>Nel corso lo costruisci tu, con l'AI. Lo ospita Alpacode: il primo anno è gratis, paghi solo dal secondo.</p>
+          <p>Nel corso lo costruisci tu, con l'AI. Lo ospita Alpacode: il primo anno è gratis, poi, se vuoi tenerlo online, c'è il piano di <a href={hosting("/#piano", "corso")}>Alpacode Hosting</a>. {HOSTING_FEE.terms}</p>
         </div>
         <ul class="fx-years">
           <li><span>Primo anno</span><b>Gratis</b></li>
           <li>
-            <span>Dal secondo anno</span><b>{HOSTING.yearTwo !== null ? `${euro(HOSTING.yearTwo)}/anno` : "il canone annuale"}</b>
+            <span>Dal secondo anno</span><b style="white-space:nowrap">{euro(HOSTING_FEE.price)} {HOSTING_FEE.per}</b>
           </li>
         </ul>
       </div>

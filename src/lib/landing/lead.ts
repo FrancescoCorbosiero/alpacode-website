@@ -10,6 +10,7 @@
    (data-ready keeps it to once per form).
    ============================================================ */
 import { celebrate } from "../../engine/effects/celebrate";
+import { track } from "../track";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -101,6 +102,7 @@ function wire(form: HTMLFormElement): void {
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      track("lead_sent", { form: d.campaign ?? "landing" });
       form.hidden = true;
       if (done) {
         done.hidden = false;

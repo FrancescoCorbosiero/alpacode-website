@@ -2601,6 +2601,8 @@ cal-modal-box iframe,
   }
   .faq-side {
     position: static;
+    /* The column stays as wide as the screen: the index scrolls inside it. */
+    grid-template-columns: minmax(0, 1fr);
   }
   /* The index becomes a row to swipe. */
   .faq-index ol {

@@ -9,9 +9,4 @@ descriptor:
 tags: ["Shopify", "E-commerce", "Digital marketing"]
 kind: ecommerce
 place: cesano-maderno
-# Citazione PLACEHOLDER (verosimile) — da far confermare al cliente; poi quoteConfirmed: true.
-quote:
-  it: "«Il negozio adesso è aperto anche quando siamo sul lago.»"
-  en: "“The shop is now open even when we're out on the lake.”"
-quoteAttr: "— Eternal Fishing Shop"
 ---

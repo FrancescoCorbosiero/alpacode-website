@@ -25,7 +25,7 @@ export const service = () => ({
     "@type": "Offer",
     priceCurrency: "EUR",
     price: PLAN.price,
-    priceSpecification: { "@type": "UnitPriceSpecification", price: PLAN.price, priceCurrency: "EUR", unitCode: "MON" },
+    priceSpecification: { "@type": "UnitPriceSpecification", price: PLAN.price, priceCurrency: "EUR", unitCode: "MON", valueAddedTaxIncluded: true },
   },
 });
 

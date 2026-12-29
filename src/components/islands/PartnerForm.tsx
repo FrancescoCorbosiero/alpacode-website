@@ -1,6 +1,7 @@
 import { memo, useEffect, useState, type FormEvent } from "react";
 import type { Lang } from "../../i18n/types";
 import FormError from "./FormError";
+import { track } from "../../lib/track";
 
 export interface PartnerFormLabels {
   name: string;
@@ -82,6 +83,7 @@ function PartnerForm({ lang, labels, campaign = "partner-landing", topic = "Part
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
+      track("lead_sent", { form: campaign });
       form.reset();
     } catch {
       setStatus("error");

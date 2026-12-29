@@ -24,11 +24,27 @@ const head = PAGES.pacchetti;
     <a class="fx-link fx-hero-more" href="/servizi/">O tutti i servizi</a>
   </Hero>
 
-  <section class="fx-section" id="pacchetti">
-    <div class="fx-wrap">
-      <Packages packages={PACKAGES} />
-    </div>
-  </section>
+  <div id="pacchetti">
+    <section class="fx-section" id="siti">
+      <div class="fx-wrap">
+        <div class="fx-choose-head" data-reveal>
+          <h2 class="fx-title">Il sito.</h2>
+        </div>
+        <Packages packages={PACKAGES.filter((p) => p.shelf === "siti")} />
+        <p class="fx-aside" data-reveal>
+          Preferisci un servizio annuale, con dominio, hosting ed email? <a class="fx-link" href="/per/">Il sito per il tuo mestiere →</a>
+        </p>
+      </div>
+    </section>
+    <section class="fx-section" id="marketing">
+      <div class="fx-wrap">
+        <div class="fx-choose-head" data-reveal>
+          <h2 class="fx-title">Il marketing.</h2>
+        </div>
+        <Packages packages={PACKAGES.filter((p) => p.shelf === "marketing")} />
+      </div>
+    </section>
+  </div>
 
   <Qa title="Prima che tu lo chieda." items={PACKAGES_QA} />
   <Cta title="Non trovi il tuo?" text="Raccontaci cosa vuoi far crescere: ne facciamo uno su misura, con una proposta scritta." />

@@ -4,8 +4,9 @@
 .hs-move .hs-move-end.is-new {
   --on: 1;
 }
-.hs-move [data-step] {
-  opacity: calc(0.32 + 0.68 * var(--on));
+/* An unlit step is quieter, never too faint to read. */
+.hs-move [data-step] b {
+  color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--mute));
 }
 .hs-move [data-step] .hs-step-no {
   background: color-mix(in srgb, var(--signal) calc(var(--on) * 100%), transparent);

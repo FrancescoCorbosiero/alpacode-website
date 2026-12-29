@@ -2,9 +2,10 @@
 /* The footer: the studio in a line and the ways to write, the pages, the
    products, the sites and software on alpacode.it, the legal pages; then
    the company's data and the fine print of selling online. */
-import { NAV, STUDIO, business, house, wa, CAL } from "../data/site";
+import { NAV, STUDIO, business, hosting, house, wa, CAL } from "../data/site";
 import { companyLine } from "@shared/data/business";
 import { PRODUCTS } from "../data/products";
+import { TRADE_PAGES } from "../data/trades";
 
 const year = new Date().getFullYear();
 // The cookie preferences exist only when the build sets ad pixels.
@@ -31,9 +32,14 @@ const pixels = Boolean(import.meta.env.PUBLIC_META_PIXEL_ID || import.meta.env.P
         <b>Prodotti</b>
         {PRODUCTS.map((p) => <a href={`/prodotti/${p.slug}/`}>{p.name}</a>)}
       </nav>
-      <nav class="fx-foot-col" aria-label="Siti e software, su alpacode.it">
-        <b>Siti e software</b>
+      <nav class="fx-foot-col" aria-label="Il sito per il tuo mestiere">
+        <b>Il tuo sito</b>
+        {TRADE_PAGES.map((t) => <a href={`/per/${t.slug}/`}>{t.name}</a>)}
+      </nav>
+      <nav class="fx-foot-col" aria-label="Alpacode, gli altri siti">
+        <b>Alpacode</b>
         <a href={house("/servizi/", "footer")}>Servizi ↗</a>
+        <a href={hosting("/", "footer")}>Hosting ↗</a>
         <a href={house("/lavori/", "footer")}>I lavori ↗</a>
         <a href={house("/chi-siamo/", "footer")}>Chi siamo ↗</a>
         <a href={house("/learning/", "footer")}>Formazione ↗</a>

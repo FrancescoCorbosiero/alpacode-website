@@ -51,7 +51,7 @@ export const footer = {
   referralNew: { it: "Segnala una nuova attività", en: "Refer a new business" },
   smmOffer: { it: "Per social media manager", en: "For social media managers" },
   builders: { it: "Per chi fa siti", en: "For people who build sites" },
-  buildersHosting: { it: "Hosting per i siti dei clienti", en: "Hosting your clients' sites" },
+  buildersHosting: { it: "Un server tuo per i siti dei clienti", en: "Your own server for client sites" },
   buildersAi: { it: "Siti per i clienti con l'AI", en: "Client sites with AI" },
   commitment: { it: "Impegno", en: "Commitment" },
   sustainability: { it: "Sostenibilità ambientale", en: "Environmental sustainability" },
@@ -139,8 +139,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "Alpacode · Digital solutions for people & businesses in Italy",
     },
     description: {
-      it: "Digitalizziamo privati e imprese in tutta Italia: siti, e-commerce, branding, pubblicità, software e formazione, da un solo studio a Monza e Milano.",
-      en: "We digitalize individuals and businesses across Italy: websites, e-commerce, branding, advertising, software and training, from one studio in Monza and Milan.",
+      it: "Digitalizziamo privati e imprese in tutta Italia: siti, e-commerce, branding, pubblicità, software e formazione, dalle stesse persone, a Monza e Milano.",
+      en: "We digitalize individuals and businesses across Italy: websites, e-commerce, branding, advertising, software and training, from the same people, in Monza and Milan.",
     },
   },
   servizi: {
@@ -159,8 +159,8 @@ export const meta: Record<PageKey, { title: Localized; description: Localized }>
       en: "Products · Alpacode Digital Solutions",
     },
     description: {
-      it: "I prodotti digitali Alpacode — Hive Commerce, Alpacode Pro Kit e Paco — e i pacchetti pronti: Sito Pronto, E-commerce Starter, Brand Kit, Landing & ADV.",
-      en: "Alpacode's digital products — Hive Commerce, Alpacode Pro Kit and Paco — plus ready-made packages: Ready Site, E-commerce Starter, Brand Kit, Landing & ADV.",
+      it: "I prodotti digitali di Alpacode: Hive Commerce per il tuo e-commerce, Alpacode Pro Kit per chi fa siti, Paco per gestire il sito da WhatsApp.",
+      en: "Alpacode's digital products: Hive Commerce for your e-commerce, Alpacode Pro Kit for people who make sites, Paco to run your site from WhatsApp.",
     },
   },
   lavori: {

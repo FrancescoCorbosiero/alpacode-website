@@ -30,6 +30,8 @@ export interface MegaMenu {
 
 /** The studio's services, from the house's mega menu. */
 const studio = (hash: string) => doorTo("studio", `/servizi/${hash}`, { site: "house", where: "mega" });
+/** The studio's packages, by id. */
+const studioPack = (id: string) => doorTo("studio", `/pacchetti/#${id}`, { site: "house", where: "mega" });
 /** The hosting's sections, from the house's mega menu (no prices here:
  *  the fee is said on hosting.alpacode.it). */
 const hosting = (hash: string) => doorTo("hosting", `/${hash}`, { site: "house", where: "mega" });
@@ -195,8 +197,10 @@ export const megaProdotti: MegaMenu = {
       },
     ],
   },
+  // The ready-made packages are the studio's: the column opens its door.
   colB: {
     title: { it: "Pacchetti pronti", en: "Ready-made packages" },
+    door: { it: "Alpacode Studio", en: "Alpacode Studio, in Italian" },
     items: [
       {
         n: "04",
@@ -205,14 +209,25 @@ export const megaProdotti: MegaMenu = {
           it: "Il sito della tua attività, pronto in poche settimane",
           en: "Your business website, ready in a few weeks",
         },
+        href: studioPack("sito-pronto"),
       },
       {
         n: "05",
+        t: { it: "E-commerce Starter", en: "E-commerce Starter" },
+        d: {
+          it: "Un negozio online configurato e collaudato",
+          en: "An online shop, set up and tested",
+        },
+        href: studioPack("ecommerce-starter"),
+      },
+      {
+        n: "06",
         t: { it: "Landing & ADV", en: "Landing & ADV" },
         d: {
           it: "Una landing e una campagna pubblicitaria avviata",
           en: "A landing and an advertising campaign, launched",
         },
+        href: studioPack("landing-adv"),
       },
     ],
   },

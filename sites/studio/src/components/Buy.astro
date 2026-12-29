@@ -30,9 +30,7 @@ const cls = ["fx-btn", { "fx-btn--ghost": ghost, "fx-btn--block": block }];
       class:list={cls}
       href={checkout.url}
       data-checkout={checkout.provider}
-      data-umami-event="checkout"
-      data-umami-event-offer={id}
-      data-umami-event-provider={checkout.provider}
+      data-offer={id}
     >
       {buy} <span aria-hidden="true">→</span>
     </a>

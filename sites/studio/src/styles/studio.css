@@ -40,6 +40,10 @@
 *::after {
   box-sizing: border-box;
 }
+/* `hidden` wins over any display a class sets (the form's thanks). */
+[hidden] {
+  display: none !important;
+}
 html {
   background: var(--ink);
   color: var(--paper);
@@ -387,7 +391,7 @@ svg {
   min-height: calc(100svh - var(--top));
   display: flex;
   align-items: center;
-  padding-block: clamp(28px, 6vh, 72px) clamp(56px, 10vh, 112px);
+  padding-block: clamp(20px, 5vh, 72px) clamp(48px, 10vh, 112px);
   overflow: hidden;
 }
 .fx-hero--solo {
@@ -423,7 +427,14 @@ svg {
 }
 @media (min-width: 901px) {
   .fx-hero:not(.fx-hero--solo) .fx-hook {
-    font-size: clamp(44px, 13.6cqi, 104px);
+    font-size: clamp(44px, min(13.6cqi, 10.5svh), 104px);
+  }
+  /* A short laptop: the hook leaves room for the buttons. */
+  .fx-feed-screen {
+    max-height: max(300px, calc(100svh - 330px));
+  }
+  .fx-hero--solo .fx-hook {
+    font-size: clamp(44px, min(10.5vw, 12svh), 104px);
   }
 }
 .fx-hero--solo .fx-hero-copy {
@@ -443,6 +454,16 @@ svg {
   width: 100%;
   display: grid;
   justify-items: end;
+}
+/* The hollow word fades into the page: the hero's edge never cuts it. */
+.fx-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(120px, 26vh, 240px);
+  z-index: 0;
+  background: linear-gradient(transparent, var(--ink));
+  pointer-events: none;
 }
 /* The page's word, huge and hollow, behind everything. */
 .fx-ghost {
@@ -490,7 +511,7 @@ svg {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0.14em 0 0.1em;
+  margin: 0.14em 0 0.26em;
   text-decoration: none;
   color: var(--mute);
   background: linear-gradient(var(--heat), var(--heat)) no-repeat 0 55% / 100% 0.11em;
@@ -787,6 +808,10 @@ svg {
 .fx-choose-head .fx-title {
   margin: 0;
 }
+.fx-section:has(> .fx-wrap > .fx-cards) {
+  /* The cards land tilted (effects/deal): their corners stay in the page. */
+  overflow-x: clip;
+}
 .fx-cards {
   list-style: none;
   margin: 0;
@@ -888,6 +913,9 @@ svg {
   align-content: start;
 }
 @media (min-width: 901px) {
+  .fx-split-side > .fx-btn {
+    justify-self: start;
+  }
   .fx-split-side--sticky {
     position: sticky;
     top: calc(var(--top) + 24px);
@@ -936,6 +964,9 @@ svg {
 .fx-paper .fx-chapter {
   background: var(--paper-2);
   box-shadow: inset 0 0 0 1.5px var(--rule-ink);
+}
+.fx-paper .fx-chapter p {
+  color: var(--mute-ink);
 }
 .fx-paper .fx-chapter::before {
   color: var(--ink);
@@ -1103,6 +1134,9 @@ svg {
   color: var(--mute);
 }
 .fx-product-from {
+  /* As wide as its words: the stamp lands from 2.3 times its size, and a
+     full-width box would push the page wider than the screen. */
+  justify-self: start;
   font-family: var(--display);
   font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1;
@@ -1116,6 +1150,81 @@ svg {
 }
 .fx-product-go {
   font-weight: 800;
+}
+
+/* The search their clients make (/per/<trade>, components/Search.astro). */
+.fx-search {
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.fx-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  background: var(--ink-3);
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+.fx-search-bar svg {
+  flex: none;
+}
+.fx-search ol {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.fx-search li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+.fx-search small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.fx-search .is-you {
+  background: var(--volt);
+  color: var(--ink);
+  box-shadow: none;
+}
+.fx-search .is-you small {
+  color: inherit;
+}
+.fx-search .is-you b {
+  font: 400 clamp(20px, 2.2vw, 28px)/1.05 var(--display);
+  text-transform: uppercase;
+}
+.fx-search .fx-sticker {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(5deg);
+}
+.fx-steps--after {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+/* Four of the same weight: no wide first card. */
+.fx-cards--even li:first-child {
+  grid-column: auto;
+}
+
+/* A line under the offers: the door to a sibling site. */
+.fx-aside {
+  margin: 28px 0 0;
+  color: var(--mute);
 }
 
 /* ---------- Packages ---------- */
@@ -1539,9 +1648,9 @@ svg {
 }
 .fx-jn-note {
   position: absolute;
-  left: 4cqw;
-  right: 4cqw;
-  top: 4cqw;
+  left: 2cqw;
+  right: 2cqw;
+  top: 2cqw;
   display: flex;
   align-items: center;
   gap: 3cqw;
@@ -2275,9 +2384,7 @@ a.fx-verb:hover {
   width: min(calc(100% - 24px), 560px);
   padding: 8px 8px 8px 18px;
   border-radius: 22px;
-  background: rgba(19, 24, 35, 0.86);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--ink-2);
   box-shadow:
     inset 0 0 0 1.5px var(--rule),
     0 20px 40px -20px rgba(0, 0, 0, 0.8);
@@ -2312,7 +2419,7 @@ a.fx-verb:hover {
 }
 .fx-foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
   gap: 32px clamp(24px, 3vw, 48px);
 }
 .fx-foot-reach {
@@ -2410,7 +2517,7 @@ a.fx-verb:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .fx-foot-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .fx-foot-brand {
     grid-column: 1 / -1;

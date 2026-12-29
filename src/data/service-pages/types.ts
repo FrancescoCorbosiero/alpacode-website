@@ -101,7 +101,13 @@ export interface ServiceCopy {
     title: string;
     items: { t: string; strike: string; fix: string; d: string }[];
   };
-  includes: { title: string; lede: string; items: { t: string; d: string }[] };
+  includes: {
+    title: string;
+    lede: string;
+    items: { t: string; d: string }[];
+    /** A compartment that sells the step next to this one. */
+    door?: { text: string; label: string; href: string };
+  };
   steps: { title: string; items: { t: string; d: string }[] };
   /** The works that prove it, when there are any (index.ts picks them). */
   works?: { title: string; lede: string };

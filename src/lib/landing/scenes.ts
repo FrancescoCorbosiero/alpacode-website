@@ -15,8 +15,6 @@
      press    hero: the press stamps out a site per client, on a loop
      shift    the repetitive jobs move to the agents' lane
      line     a site travels the six stations of the assembly line
-     found    offers: the search their clients make, and the result
-              that's finally them
      puzzle   SMM: their piece and ours slide together, the seam
               lights up, each side says what it takes on
      loop     partner hero: clients go round from you to us and back
@@ -51,7 +49,6 @@ const SCENES: Record<string, Scene> = {
   press,
   shift,
   line,
-  found,
   puzzle,
   loop,
   channel,
@@ -414,33 +411,6 @@ function line(root: HTMLElement, kit: Kit): void {
     tl.fromTo(product, { x: () => at(i) }, { x: () => at(i + 1), duration: 0.5, ease: "power2.inOut", immediateRender: false }, i + 0.5);
   }
   tl.to({}, { duration: 0.5 }, n - 1);
-}
-
-/** Offers: the query types itself, the usual results, then theirs. */
-function found(root: HTMLElement, kit: Kit): void {
-  const q = root.querySelector<HTMLElement>(".lnd-serp-q");
-  const others = gsap.utils.toArray<HTMLElement>(".lnd-serp-item:not(.lnd-serp-item--you)", root);
-  const you = root.querySelector<HTMLElement>(".lnd-serp-item--you");
-  const hand = root.querySelector<HTMLElement>(".lnd-serp-hand");
-  const site = root.querySelector<HTMLElement>(".lnd-serp-site");
-  const tl = scrubbed(kit, root);
-  beats(tl, root, [0.36, 0.7]);
-  if (q) {
-    const n = (q.textContent ?? "").length || 20;
-    tl.fromTo(q, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.12, ease: `steps(${n})` }, 0.02);
-  }
-  tl.fromTo(others, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.06, stagger: 0.03, ease: "power2.out" }, 0.14);
-  if (you) {
-    tl.fromTo(
-      you,
-      { height: 0, autoAlpha: 0, paddingTop: 0, paddingBottom: 0 },
-      { height: "auto", autoAlpha: 1, paddingTop: 14, paddingBottom: 14, duration: 0.1, ease: "power2.out" },
-      0.38,
-    );
-  }
-  if (hand) tl.fromTo(hand, { clipPath: "inset(-30% 100% -30% -8%)" }, { clipPath: "inset(-30% -8% -30% -8%)", duration: 0.08 }, 0.5);
-  if (site) tl.fromTo(site, { yPercent: 104 }, { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.72);
-  tl.to({}, { duration: 0.12 }, 0.88);
 }
 
 /** SMM: the puzzle. Your piece and ours come in from either side,

@@ -14,6 +14,7 @@
    "gratis" only where it's true; no digs at anyone the studio
    also works with.
    ============================================================ */
+import { ON_SALE } from "./products";
 import { house } from "./site";
 
 export type Turn = (string | { from: string; to: string; quiet?: boolean })[];
@@ -37,7 +38,7 @@ export const PAGES: Record<PageId, PageHead> = {
     ghost: "STUDIO",
     turn: ["Il tuo brand ", { from: "si perde nel feed?", to: "si fa ricordare." }],
     said: "Il tuo brand si perde nel feed? Da oggi si fa ricordare.",
-    lede: "Lo studio di marketing di Alpacode: social e contenuti, brand, UX, campagne e SEO. Per attività e professionisti che vogliono crescere online, anche fuori dal mondo IT.",
+    lede: "Lo studio di marketing di Alpacode: social e contenuti, brand, UX, campagne, SEO, e il sito dove portano. Per attività e professionisti che vogliono crescere online, anche fuori dal mondo IT.",
     meta: {
       title: "Alpacode Studio · Marketing digitale, brand e social",
       description:
@@ -63,11 +64,11 @@ export const PAGES: Record<PageId, PageHead> = {
     ghost: "PRONTI",
     turn: [{ from: "Non sai da dove partire?", to: "Parti da qui." }],
     said: "Non sai da dove partire? Parti da qui.",
-    lede: "Pacchetti con un contenuto definito e tempi chiari: i social, il brand, una campagna. Il punto di partenza, il resto si costruisce.",
+    lede: "Pacchetti con un contenuto definito e tempi chiari: il sito, i social, il brand, una campagna. Il punto di partenza, il resto si costruisce.",
     meta: {
-      title: "Pacchetti · Social, Brand Kit, Landing & ADV — Alpacode Studio",
+      title: "Pacchetti · Siti, social, brand e campagne — Alpacode Studio",
       description:
-        "Social Start, Social ogni mese, Brand Kit, Landing & ADV: i pacchetti di marketing di Alpacode Studio, con un contenuto definito e tempi chiari.",
+        "Sito Pronto, E-commerce Starter, Social Start, Social ogni mese, Brand Kit, Landing & ADV: i pacchetti di Alpacode Studio, con un contenuto definito e tempi chiari.",
       og: "/og-studio-pacchetti.png",
     },
   },
@@ -76,7 +77,7 @@ export const PAGES: Record<PageId, PageHead> = {
     ghost: "DA TE",
     turn: ["Fallo ", { from: "fare a qualcuno?", to: "da te." }],
     said: "Fallo fare a qualcuno? O fallo da te.",
-    lede: "Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. Li compri qui, li ricevi subito.",
+    lede: `Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. ${ON_SALE ? "Li compri qui, li ricevi subito." : "Dicci quale vuoi: ti scriviamo come averlo."}`,
     meta: {
       title: "Prodotti · Guide e crash course — Alpacode Studio",
       description:
@@ -142,6 +143,7 @@ export const READERS: Reader[] = [
   { id: "social", who: "Voglio crescere sui social.", what: "Social e contenuti", href: "/servizi/#vedere", accent: "#ff2e88" },
   { id: "brand", who: "Il mio brand non lo ricorda nessuno.", what: "Brand e identità", href: "/servizi/#ricordare", accent: "#ff6b1a" },
   { id: "clienti", who: "Mi vedono, ma non mi scrivono.", what: "UX, campagne e SEO", href: "/servizi/#scegliere", accent: "#2ee6c5" },
+  { id: "sito-fatto", who: "Mi serve un sito. Fatto bene, da voi.", what: "Il sito per il tuo mestiere", href: "/per/", accent: "#3ec8ff" },
   { id: "sito", who: "Voglio il mio sito, da solo.", what: "Guida Sito Vetrina · 22 €", href: "/prodotti/guida-sito-vetrina/", accent: "#d4ff3a" },
   { id: "ai", who: "Ho la partita IVA. E l'AI mi preoccupa.", what: "Crash course · AI al lavoro", href: "/prodotti/ai-al-lavoro/", accent: "#9d8cff" },
   {

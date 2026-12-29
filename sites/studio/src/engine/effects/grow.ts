@@ -3,8 +3,8 @@
    other, like the bars of a chart going up.
    Markup: data-grow on the word (the studio's last call, «Hai qualcosa
    da far crescere?», Cta.astro). Below the fold only, once, as it
-   enters: SplitText cuts it into letters (screen readers keep the word:
-   the split's aria), each starts flat on the baseline and springs up
+   enters: SplitText cuts it into letters (its heading
+   carries the whole sentence for screen readers until it's undone), each starts flat on the baseline and springs up
    to its height, left to right. When it's done the split is undone.
    Sources: H sites/studio (new: the studio's call to action).
    ============================================================ */
@@ -28,7 +28,10 @@ const START = "top 85%"; // where the word counts as entering
 export function init(kit: Kit): void {
   kit.query(hook).forEach((el) => {
     if (skipIntro(el) || inFirstView(el)) return;
-    const split = SplitText.create(el, { type: "chars", aria: "auto" });
+    // A name is allowed on a heading, not on the word's own <span>.
+    const heading = el.closest<HTMLElement>("h1, h2, h3");
+    heading?.setAttribute("aria-label", heading.textContent ?? "");
+    const split = SplitText.create(el, { type: "chars", aria: "none" });
     gsap.set(split.chars, { scaleY: FLAT, transformOrigin: "50% 90%" });
     gsap.to(split.chars, {
       scaleY: 1,
@@ -36,7 +39,10 @@ export function init(kit: Kit): void {
       stagger: EACH,
       ease: EASE,
       scrollTrigger: { trigger: el, start: START, once: true },
-      onComplete: () => split.revert(),
+      onComplete: () => {
+        split.revert();
+        heading?.removeAttribute("aria-label");
+      },
     });
   });
 }

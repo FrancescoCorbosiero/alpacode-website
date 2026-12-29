@@ -13,6 +13,11 @@ if (form) {
   const named = cleanDomain(new URLSearchParams(location.search).get("dominio") ?? "");
   if (named && domainField) domainField.value = named;
 
+  // A link named the topic (?serve=, data/contact.ts).
+  const serve = new URLSearchParams(location.search).get("serve");
+  const radio = [...form.querySelectorAll<HTMLInputElement>('input[name="topic"]')].find((r) => r.value === serve);
+  if (radio) radio.checked = true;
+
   const say = (text: string, bad = false) => {
     if (!status) return;
     status.textContent = text;

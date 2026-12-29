@@ -1,8 +1,8 @@
 import type { Lang } from "../i18n/types";
 import { doorTo } from "@shared/data/compartments";
 
-/** A package the studio runs: its card opens the studio's page. */
-const studioPack = (id: string) => doorTo("studio", `/pacchetti/#${id}`, { site: "house", where: "prodotti" });
+/** The ready-made packages, sites and marketing, are the studio's. */
+const packages = doorTo("studio", "/pacchetti/", { site: "house", where: "prodotti" });
 
 export interface ProductMeta {
   k: string;
@@ -10,7 +10,7 @@ export interface ProductMeta {
 }
 export interface Product {
   n: string;
-  /** Short badge, e.g. "Prodotto di punta", "Kit digitale", "Pacchetto". */
+  /** Short badge, e.g. "Prodotto di punta", "Kit digitale". */
   tag: string;
   t: string;
   d: string;
@@ -19,9 +19,6 @@ export interface Product {
   meta: ProductMeta[];
   /** When set, the card links to a dedicated product page under /<slug>. */
   slug?: string;
-  /** When set, the card opens a compartment's page instead (the studio's
-   *  marketing packages). */
-  door?: string;
 }
 export interface ProductGroup {
   label: string;
@@ -37,15 +34,22 @@ export interface ProdottiPageData {
   lede: string;
   intro: string;
   groups: ProductGroup[];
+  /** Under the products: the door to the studio's packages. */
+  door: { text: string; label: string; href: string };
 }
 
 export const prodotti: Record<Lang, ProdottiPageData> = {
   it: {
     crumb: "Prodotti",
-    h1Line1: "Prodotti &",
-    h1Line2: "pacchetti.",
-    lede: "I nostri prodotti digitali e i pacchetti pronti: soluzioni già definite, da cui partire subito. Scegli il punto da cui iniziare: il resto lo decidiamo insieme.",
-    intro: "Ogni pacchetto dice cosa contiene e in quanto tempo arriva. Se ti serve qualcosa di più su misura, ci sono i servizi.",
+    h1Line1: "I nostri",
+    h1Line2: "prodotti.",
+    lede: "I prodotti digitali che abbiamo costruito noi: un plugin per il tuo e-commerce, un kit per chi fa siti, un assistente che il sito lo gestisce in chat.",
+    intro: "Se ti serve qualcosa di più su misura, ci sono i servizi.",
+    door: {
+      text: "Cerchi un pacchetto pronto? Il sito, l'e-commerce, i social, il brand e le campagne sono su Alpacode Studio, con contenuti e tempi già definiti.",
+      label: "I pacchetti di Alpacode Studio",
+      href: packages,
+    },
     groups: [
       {
         label: "Prodotti digitali",
@@ -96,74 +100,19 @@ export const prodotti: Record<Lang, ProdottiPageData> = {
           },
         ],
       },
-      {
-        label: "Pacchetti pronti",
-        tagline: "Soluzioni già definite, per partire in fretta.",
-        list: [
-          {
-            n: "04",
-            tag: "Pacchetto",
-            t: "Sito Pronto",
-            d: "Il sito della tua attività, pronto in poche settimane. Design su misura, veloce e pensato per portarti clienti.",
-            forWho: "Per professionisti e piccole imprese",
-            items: ["Design su misura", "Fino a 5 pagine", "Ottimizzato per mobile", "SEO di base + Google", "Modulo contatti", "Formazione all'uso"],
-            meta: [
-              { k: "Tempi", v: "2 — 3 settimane" },
-              { k: "Pagine", v: "Fino a 5" },
-              { k: "Dopo", v: "Manutenzione opzionale" },
-            ],
-          },
-          {
-            n: "05",
-            tag: "Pacchetto",
-            t: "E-commerce Starter",
-            d: "Un negozio online pronto a vendere: catalogo, pagamenti e spedizioni già configurati e collaudati.",
-            forWho: "Per chi vuole iniziare a vendere online",
-            items: ["Catalogo prodotti", "Pagamenti sicuri", "Spedizioni & magazzino", "Gestione ordini", "Pronto da mobile", "Formazione all'uso"],
-            meta: [
-              { k: "Tempi", v: "3 — 5 settimane" },
-              { k: "Consegna", v: "Configurato e collaudato" },
-              { k: "Base", v: "WooCommerce / Shopify" },
-            ],
-          },
-          {
-            n: "06",
-            tag: "Pacchetto",
-            t: "Brand Kit",
-            d: "Logo, colori e identità visiva pronti all'uso. Tutto quello che serve per presentarti bene, ovunque.",
-            forWho: "Per chi parte da zero o rinnova",
-            items: ["Logo e varianti", "Palette e font", "Linee guida d'uso", "Template per i social", "Biglietti & firme email"],
-            meta: [
-              { k: "Tempi", v: "~ 2 settimane" },
-              { k: "Dove", v: "Alpacode Studio" },
-              { k: "Consegna", v: "File pronti all'uso" },
-            ],
-            door: studioPack("brand-kit"),
-          },
-          {
-            n: "07",
-            tag: "Pacchetto",
-            t: "Landing & ADV",
-            d: "Una pagina pensata per convertire e una campagna pubblicitaria avviata e tracciata. Per un lancio o una promozione.",
-            forWho: "Per lanci, eventi e promozioni",
-            items: ["Landing page mirata", "Tracciamento conversioni", "Setup campagne Google & Meta", "Primo mese di gestione", "Report dei risultati"],
-            meta: [
-              { k: "Tempi", v: "1 — 2 settimane" },
-              { k: "Dove", v: "Alpacode Studio" },
-              { k: "Canali", v: "Google · Meta" },
-            ],
-            door: studioPack("landing-adv"),
-          },
-        ],
-      },
     ],
   },
   en: {
     crumb: "Products",
-    h1Line1: "Products &",
-    h1Line2: "packages.",
-    lede: "Our digital products and ready-made packages: solutions already defined, ready to start from. Pick where to begin — we'll work out the rest together.",
-    intro: "Each package spells out what's inside and how long it takes. If you need something more bespoke, that's what services are for.",
+    h1Line1: "Our own",
+    h1Line2: "products.",
+    lede: "The digital products we've built ourselves: a plugin for your e-commerce, a kit for people who make sites, an assistant that runs your site by chat.",
+    intro: "If you need something more bespoke, that's what services are for.",
+    door: {
+      text: "Looking for a ready-made package? Website, e-commerce, social, brand and campaigns are on Alpacode Studio, with scope and timing already set. The site is in Italian.",
+      label: "Alpacode Studio's packages",
+      href: packages,
+    },
     groups: [
       {
         label: "Digital products",
@@ -211,66 +160,6 @@ export const prodotti: Record<Lang, ProdottiPageData> = {
               { k: "License", v: "On request" },
             ],
             slug: "paco",
-          },
-        ],
-      },
-      {
-        label: "Ready-made packages",
-        tagline: "Solutions already defined, to get going fast.",
-        list: [
-          {
-            n: "04",
-            tag: "Package",
-            t: "Ready Site",
-            d: "Your business website, ready in a few weeks. Custom design, fast, and built to bring you clients.",
-            forWho: "For professionals and small businesses",
-            items: ["Custom design", "Up to 5 pages", "Mobile-optimized", "Basic SEO + Google", "Contact form", "Hands-on training"],
-            meta: [
-              { k: "Lead time", v: "2 — 3 weeks" },
-              { k: "Pages", v: "Up to 5" },
-              { k: "After", v: "Optional maintenance" },
-            ],
-          },
-          {
-            n: "05",
-            tag: "Package",
-            t: "E-commerce Starter",
-            d: "An online shop ready to sell: catalog, payments and shipping already set up and tested.",
-            forWho: "For those starting to sell online",
-            items: ["Product catalog", "Secure payments", "Shipping & stock", "Order management", "Mobile-ready", "Hands-on training"],
-            meta: [
-              { k: "Lead time", v: "3 — 5 weeks" },
-              { k: "Delivery", v: "Set up and tested" },
-              { k: "Base", v: "WooCommerce / Shopify" },
-            ],
-          },
-          {
-            n: "06",
-            tag: "Package",
-            t: "Brand Kit",
-            d: "Logo, colors and a visual identity ready to use. Everything you need to present yourself well, everywhere.",
-            forWho: "For starting from scratch or refreshing",
-            items: ["Logo and variants", "Palette and fonts", "Usage guidelines", "Social templates", "Cards & email signatures"],
-            meta: [
-              { k: "Lead time", v: "~ 2 weeks" },
-              { k: "Where", v: "Alpacode Studio" },
-              { k: "Delivery", v: "Ready-to-use files" },
-            ],
-            door: studioPack("brand-kit"),
-          },
-          {
-            n: "07",
-            tag: "Package",
-            t: "Landing & ADV",
-            d: "A page built to convert and an advertising campaign launched and tracked. For a launch or a promotion.",
-            forWho: "For launches, events and promotions",
-            items: ["Focused landing page", "Conversion tracking", "Google & Meta campaign setup", "First month of management", "Results report"],
-            meta: [
-              { k: "Lead time", v: "1 — 2 weeks" },
-              { k: "Where", v: "Alpacode Studio" },
-              { k: "Channels", v: "Google · Meta" },
-            ],
-            door: studioPack("landing-adv"),
           },
         ],
       },

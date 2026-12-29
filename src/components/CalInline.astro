@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "../i18n/types";
 import { localizePath } from "../i18n/utils";
-import { CAL_LINK, CAL_NAMESPACE, CAL_CONFIGURED } from "../lib/calcom";
+import { CAL_LINK, CAL_ORIGIN, CAL_CONFIGURED } from "../lib/calcom";
 
 interface Props {
   lang: Lang;
@@ -10,26 +10,17 @@ const { lang } = Astro.props;
 const contattiHref = localizePath("contatti", lang);
 const t =
   lang === "it"
-    ? { soon: "Le prenotazioni online arrivano a breve.", write: "Nel frattempo, scrivici" }
-    : { soon: "Online booking is coming soon.", write: "In the meantime, write us" };
+    ? { soon: "Le prenotazioni online arrivano a breve.", write: "Nel frattempo, scrivici", lost: "Il calendario non si carica da qui.", open: "Aprilo su Cal.com" }
+    : { soon: "Online booking is coming soon.", write: "In the meantime, write us", lost: "The calendar can't load here.", open: "Open it on Cal.com" };
 ---
 
 {
   CAL_CONFIGURED ? (
     <Fragment>
-      <div id="cal-inline" class="cal-inline" />
-      <script is:inline define:vars={{ link: CAL_LINK, ns: CAL_NAMESPACE }}>
-        (function mount() {
-          var el = document.getElementById("cal-inline");
-          if (!el || el.dataset.calMounted) return;
-          if (window.Cal && window.Cal.ns && window.Cal.ns[ns]) {
-            el.dataset.calMounted = "1";
-            window.Cal.ns[ns]("inline", { elementOrSelector: "#cal-inline", calLink: link, config: { layout: "month_view" } });
-          } else {
-            setTimeout(mount, 120);
-          }
-        })();
-      </script>
+      <div id="cal-inline" class="cal-inline" data-cal-inline />
+      <p class="cal-fallback-msg" data-cal-lost hidden>
+        {t.lost} <a href={`${CAL_ORIGIN}/${CAL_LINK}`}>{t.open}</a>
+      </p>
     </Fragment>
   ) : (
     <div class="cal-fallback">

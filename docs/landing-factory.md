@@ -8,17 +8,18 @@ page» below).
 
 | Track | When | Cost | Examples |
 | --- | --- | --- | --- |
-| **A — Campaign** | Selling the site offer to a new audience | 1 data entry, ~15 min | `/offerta/educatori-cinofili`, `/offerta/olistica-yoga` |
+| **A — A site for a trade** | Selling the site as a yearly service to a new trade | 2 data entries + 1 card, ~15 min | studio.alpacode.it `/per/educatori-cinofili`, `/per/olistica-yoga` |
 | **B — Bespoke** | A different pitch (product, program, formula) | data file + view + CSS block + 2 pages + OG card, half a day | `/social-media-manager`, `/partner`, `/per-chi-fa-siti/*` |
 | **C — A studio page** | The marketing compartment: a service, a package, a product bought on the site | data entries in `sites/studio/src/data/` + 1 card, under an hour | studio.alpacode.it `/servizi`, `/pacchetti`, `/prodotti/*` |
 
-Tracks A and B are alpacode.it, the house's voice: formal, never the
-aggressive register. Track C is Alpacode Studio, its own site
+Track B is alpacode.it, the house's voice: formal, never the
+aggressive register. Tracks A and C are Alpacode Studio (the ready-made
+offers moved there on 29 December 2026), its own site
 (`sites/studio/`): the young register, the worry named and turned
 around, products bought on the site — on its own subdomain on purpose
 (`docs/marketing-map.md`).
 
-Tracks A and B ship IT + EN, SEO meta with FAQPage + BreadcrumbList
+Track B ships IT + EN, SEO meta with FAQPage + BreadcrumbList
 JSON-LD, a lead form wired to `/api/contact` with per-landing
 attribution, and the same motion; the house's full header and footer
 (the landings are pages of the house, not a separate funnel). No new
@@ -33,7 +34,6 @@ registry is `src/data/audiences.ts`:
 
 | Group | Who | Pages |
 | --- | --- | --- |
-| `attivita` | own a business or a practice, need it online | `/offerta/*` |
 | `professionisti` | work with clients and would bring them digital work | `/partner`, `/social-media-manager`, `/collabora-con-noi` |
 | `segnalatori` | know someone who needs it | `/voucher`, `/voucher/nuova-attivita` |
 | `chi-fa-siti` | build sites for clients (developers, web designers) | `/per-chi-fa-siti`, `/hosting`, `/ai` |
@@ -41,7 +41,7 @@ registry is `src/data/audiences.ts`:
 - **Every landing is one entry in `LANDINGS`**: slug, group, the line
   other pages use to point at it, its accent. The "other doors"
   (`Portals.astro`, via `portals([...slugs], lang)`) and the footer
-  read it; `siblings(slug)` gives the rest of a group.
+  read it.
 - **A new group gets an audience-first path**: a hub at its root
   (`/per-chi-fa-siti/`: the doors, a band, the shared formula) and one
   page per pitch under it. Pages that already exist keep their URLs —
@@ -148,33 +148,32 @@ registry is `src/data/audiences.ts`:
   in `scenes.ts`. alpacode-motion, the motion catalog, is reference
   only: read it for the contract, never edit it.
 
-## Track A — Campaign landing (`/offerta/<slug>`)
+## Track A — A site for a trade (studio.alpacode.it `/per/<slug>/`)
 
-Everything lives in `src/data/campaigns.ts`. One entry in `CAMPAIGNS`
-generates `/offerta/<slug>` and `/en/offerta/<slug>` on
-`OfferLanding`: the pen's correction in the hero, the search scene
-(what their clients type, and the result that's finally them), the
-stats, the proposal sheet with the two versions as tabs, the steps,
-the objections and the form, plus the group's other doors.
+One template on Alpacode Studio (`sites/studio/src/pages/per/[slug].astro`):
+the hook, the search their clients make (the `search` effect), three
+reasons, the two versions, the steps, the questions, the form with the
+version already chosen. In the studio's register, Italian only.
 
-1. Extend the `CampaignSlug` union with the new slug.
-2. Add one `Campaign` to `CAMPAIGNS` — copy an entry and rewrite:
-   - `audience`, `eyebrow` — who it's for, in their own words.
-   - `hero.line1` / `line2` — a two-beat mirror of their situation
-     ("Bravissimo sul campo." / "Invisibile su Google."); `hero.fix`
-     (optional): the pen strikes `strike` out of line 2 and writes
-     `write` above it. `lede` says what's included, plainly ("con
-     hosting ed email").
+1. `shared/data/trades.ts`: the slug and the trade's name (IT, EN). The
+   house's footer reads it.
+2. `sites/studio/src/data/trades.ts`: its entry in `COPY` — copy one and
+   rewrite:
+   - `who` — the sentence they'd say, for the card on `/per/`.
+   - `head.turn` — the worry, turned around in the same line; `lede` says
+     what's included, plainly; `meta` (no figures).
    - `search` — what their clients type into Google.
-   - `pains` — exactly three, from the audience's real workflow (what
-     they cobble together today), not generic marketing.
-   - `heroImage` — `unsplash("<photo-id>")`, or drop
-     `src/assets/campaigns/<id>.jpg` to override it.
-   - `meta.title` — "Sito per X, con dominio e hosting — Alpacode";
-     `meta.description` (no figures: "Lo vedi finito prima che vada
-     online."); `portal` — the line other pages use to point here.
-3. Verify: `npm run check && npm run build` — the pages must appear in
-   `dist/client/offerta/<slug>/`.
+   - `why` — exactly three, from their real working day (what they
+     cobble together today), not generic marketing.
+   What's shared (`VERSIONS`, `TRADE_STEPS`, `TRADE_QA`) is the same for
+   every trade: change it for all or not at all.
+3. The card: an entry in `tools/og/studio.mjs`, `npm run og -- studio`.
+4. Verify: `npm run studio:check && npm run studio:build`, and send the
+   form once: the log says the offer and the trade.
+
+The old addresses, `/offerta/<slug>`, are redirects on the house
+(`src/pages/offerta/[slug].ts`): 301 with the query kept, so ads that
+still point there keep their attribution.
 
 ## Track B — Bespoke landing
 

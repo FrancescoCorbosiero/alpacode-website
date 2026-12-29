@@ -11,13 +11,14 @@ This skill is the operational checklist.
 ## 1. Place it: audience, then track
 
 - **Audience** — which group in `src/data/audiences.ts` reads it
-  (`attivita`, `professionisti`, `segnalatori`, `chi-fa-siti`)? A new
+  (`professionisti`, `segnalatori`, `chi-fa-siti`)? A new
   kind of reader is a new group with an audience-first path and a hub
   (`/per-chi-fa-siti/` is the model). One reader with two profiles is
   the profile switch, not two pages.
 - **Track A** — the pitch is "we build and look after your website,
-  with domain, hosting and email" for a new audience: one entry in `CAMPAIGNS` (`src/data/campaigns.ts`).
-  That is the whole job.
+  with domain, hosting and email" for a new trade: a page on Alpacode
+  Studio, `/per/<slug>/` — the slug in `shared/data/trades.ts`, the copy
+  in `sites/studio/src/data/trades.ts`, its card. That is the whole job.
 - **Track B** — anything else (product, program, partnership,
   formula): data file + view on the kit + a CSS block in
   `landing.css` + its scenes + IT/EN pages + OG card.
@@ -41,8 +42,8 @@ in the reply.
 
 Follow `docs/landing-factory.md` for the track. Non-negotiables:
 
-- IT + EN always; copy in the data layer, never in components.
-- Register the page in `LANDINGS` (`data/audiences.ts`) and give it
+- IT + EN always on alpacode.it (the studio is Italian only); copy in the data layer, never in components.
+- A page of the house: register it in `LANDINGS` (`data/audiences.ts`) and give it
   portals to its group.
 - No invented numbers, stats or promises; on offers, the site approved
   finished before it goes live. No prices on alpacode.it (they live on
