@@ -2,7 +2,7 @@
 /* The footer: the studio in a line and the ways to write, the pages, the
    products, the sites and software on alpacode.it, the legal pages; then
    the company's data and the fine print of selling online. */
-import { NAV, STUDIO, business, house, wa, CAL } from "../data/site";
+import { NAV, STUDIO, business, hosting, house, wa, CAL } from "../data/site";
 import { companyLine } from "@shared/data/business";
 import { PRODUCTS } from "../data/products";
 
@@ -34,6 +34,7 @@ const pixels = Boolean(import.meta.env.PUBLIC_META_PIXEL_ID || import.meta.env.P
       <nav class="fx-foot-col" aria-label="Siti e software, su alpacode.it">
         <b>Siti e software</b>
         <a href={house("/servizi/", "footer")}>Servizi ↗</a>
+        <a href={hosting("/", "footer")}>Hosting ↗</a>
         <a href={house("/lavori/", "footer")}>I lavori ↗</a>
         <a href={house("/chi-siamo/", "footer")}>Chi siamo ↗</a>
         <a href={house("/learning/", "footer")}>Formazione ↗</a>

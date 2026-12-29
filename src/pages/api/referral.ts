@@ -27,6 +27,7 @@ import { nameFromCode, normalizeCode } from "../../lib/voucher/referral-code";
 import { issueCode } from "../../lib/server/codes";
 import { append, priorReferral, referrerByCode, type LedgerEntry, type Person } from "../../lib/server/ledger";
 import { sendMail } from "@shared/server/mail";
+import { sendOrQueue } from "@shared/server/outbox";
 import { autoReply, replyAllowed } from "@shared/server/reply";
 import { readEnv } from "@shared/server/env";
 import { CAL_LINK, CAL_ORIGIN } from "../../lib/calcom";
@@ -121,7 +122,7 @@ export const POST: APIRoute = async (context) => {
     const link = `${site}${invitePath(code, lang, program)}`;
 
     const stored = await append({ t, kind: "referrer", program, lang, code, referrer, payout });
-    const mailed = await sendMail({
+    const mailed = await sendOrQueue({
       tag: "referral",
       subject: `Nuovo link di segnalazione · ${code} · ${referrer.name}`,
       replyTo: referrer.email,
@@ -169,7 +170,7 @@ export const POST: APIRoute = async (context) => {
     const prior = await priorReferral(friend);
 
     const stored = await append({ t, kind: "direct", program, lang, code, referrer, payout, friend });
-    const mailed = await sendMail({
+    const mailed = await sendOrQueue({
       tag: "referral",
       subject: `${prior ? "[GIÀ SEGNALATA] " : ""}Segnalazione diretta · ${friend.name} · da ${referrer.name} (${code})`,
       replyTo: referrer.email,
@@ -219,7 +220,7 @@ export const POST: APIRoute = async (context) => {
         ? `Segnalatore: ${owner.name} · ${owner.email}${owner.phone ? ` · ${owner.phone}` : ""} (codice ${ref})`
         : `Segnalatore: ${nameFromCode(ref) ?? "—"} · codice ${ref} (non nel registro: cerca il codice nella casella)`;
     const wanted = [...(need ? [need] : []), ...needs.filter((n) => n !== need)].map((n) => NEED_LABEL[n]);
-    const mailed = await sendMail({
+    const mailed = await sendOrQueue({
       tag: "referral",
       subject: `${prior ? "[GIÀ SEGNALATA] " : ""}${ref ? `Richiesta da invito · ${ref}` : "Richiesta dalla pagina invito"} · ${friend.name}`,
       replyTo: friend.email,

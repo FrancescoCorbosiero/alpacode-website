@@ -3,6 +3,7 @@
    invite pages: validation with field highlighting, the JSON POST
    to /api/referral, busy state and status messages. Vanilla, no deps.
    ============================================================ */
+import { track } from "../track";
 
 export interface FormErrors {
   generic: string;
@@ -147,6 +148,12 @@ export async function postReferral(body: Record<string, unknown>): Promise<{ sta
       data = (await res.json()) as ApiResult;
     } catch {
       /* non-JSON error page */
+    }
+    // A personal link is the program working; a friend's request, or a
+    // friend sent to us, is a lead.
+    if (res.ok && data.ok) {
+      if (body.kind === "referrer") track("referral_link", { program: String(body.program ?? "") });
+      else track("lead_sent", { form: `voucher-${String(body.kind ?? "")}` });
     }
     return { status: res.status, data };
   } catch {

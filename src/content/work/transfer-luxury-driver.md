@@ -20,9 +20,4 @@ case:
     en: "A site with online booking: the services, the fleet and the areas served, and a form that asks up front for what's needed (a transfer or by the hour, pick-up, destination, date, time, passengers) to answer with a quote. Today the site brings in clients and partnerships, and the service shows up on Google."
   before: { v: { it: "Offline", en: "Offline" }, d: { it: "nessuno spazio online", en: "no space online" } }
   after: { v: { it: "Su Google", en: "On Google" }, d: { it: "clienti e collaborazioni dal sito", en: "clients and partners from the site" } }
-# Citazione PLACEHOLDER (verosimile) — da far confermare al cliente; poi quoteConfirmed: true.
-quote:
-  it: "«Prenotazioni chiare e un'immagine all'altezza del servizio.»"
-  en: "“Clear bookings and an image worthy of the service.”"
-quoteAttr: "— Transfer Luxury Driver"
 ---

@@ -787,6 +787,10 @@ svg {
 .fx-choose-head .fx-title {
   margin: 0;
 }
+.fx-section:has(> .fx-wrap > .fx-cards) {
+  /* The cards land tilted (effects/deal): their corners stay in the page. */
+  overflow-x: clip;
+}
 .fx-cards {
   list-style: none;
   margin: 0;
@@ -1103,6 +1107,9 @@ svg {
   color: var(--mute);
 }
 .fx-product-from {
+  /* As wide as its words: the stamp lands from 2.3 times its size, and a
+     full-width box would push the page wider than the screen. */
+  justify-self: start;
   font-family: var(--display);
   font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1;
@@ -1116,6 +1123,12 @@ svg {
 }
 .fx-product-go {
   font-weight: 800;
+}
+
+/* A line under the offers: the door to a sibling site. */
+.fx-aside {
+  margin: 28px 0 0;
+  color: var(--mute);
 }
 
 /* ---------- Packages ---------- */

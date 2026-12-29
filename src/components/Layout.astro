@@ -15,7 +15,7 @@ import { localizePath } from "../i18n/utils";
 import { ui, cmdk, footer } from "../i18n/ui";
 import { business, tagline } from "@shared/data/business";
 import { COMPARTMENTS, DOORS, doorTo } from "@shared/data/compartments";
-import { CAL_CONFIGURED, CAL_ORIGIN } from "../lib/calcom";
+import { CAL_CONFIGURED } from "../lib/calcom";
 import { organizationSchema, websiteSchema } from "../lib/schema";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -247,7 +247,6 @@ const cmdLabels: CmdLabels = {
     <meta name="twitter:image:alt" content={ogAlt ?? title} />
     <meta name="generator" content={Astro.generator} />
 
-    {CAL_CONFIGURED && <link rel="preconnect" href={CAL_ORIGIN} crossorigin />}
 
     <link rel="alternate" type="application/rss+xml" title="Alpacode · Blog" href={rssHref} />
     <script type="application/ld+json" is:inline set:html={ldJson} />

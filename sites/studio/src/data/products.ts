@@ -193,3 +193,7 @@ export const PRODUCTS: Product[] = [
     accent: "#9d8cff",
   },
 ];
+
+/** True once at least one product can be bought here: until then the
+ *  pages say "write to us", not "you buy it here". */
+export const ON_SALE: boolean = [...GUIDE_OFFERS, COURSE].some((o) => o.checkout !== null);

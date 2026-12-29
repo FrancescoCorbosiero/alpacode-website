@@ -340,6 +340,10 @@ essendo tutti siti statici questo non dovrebbe avvenire» (10 novembre).
 
 ## Le domande (per decidere)
 
+> **Deciso il 29 dicembre 2026** (domande 1 e 2): lo Studio ospita tutte le
+> offerte pronte, cioè i pacchetti e le campagne per mestiere, con i
+> redirect; la casa tiene i lavori e i progetti su misura. Da costruire.
+
 1. **«Lo Studio, l'hub per tutti i servizi»**: tutti i servizi che compra
    un professionista o una piccola attività — siti compresi, con il
    prezzo — o solo marketing e campagne, con i siti che restano sulla

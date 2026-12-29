@@ -12,7 +12,7 @@ import Proof from "../../components/Proof.astro";
 import Cta from "../../components/Cta.astro";
 import { PAGES } from "../../data/pages";
 import { GUIDE, GUIDE_OFFERS, GUIDE_QA, MARKETING } from "../../data/products";
-import { euro, house } from "../../data/site";
+import { euro, hosting, house } from "../../data/site";
 import { breadcrumbs, faqPage, organization, product } from "../../lib/schema";
 
 const head = PAGES.guida;
@@ -67,6 +67,10 @@ const sold = GUIDE_OFFERS.filter((o) => o.checkout && o.price !== null).map((o) 
     <div class="fx-wrap">
       <h2 class="fx-title" data-reveal>Scegli come partire.</h2>
       <Offers offers={GUIDE_OFFERS} />
+      <p class="fx-aside" data-reveal>
+        Il sito ce l'hai già, e vuoi che qualcuno lo tenga online?
+        <a class="fx-link" href={hosting("/", "guida")}>Alpacode Hosting ↗</a>
+      </p>
     </div>
   </section>
 

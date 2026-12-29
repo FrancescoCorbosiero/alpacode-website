@@ -256,19 +256,11 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
 <Coverage lang={lang} bare />
 
 <script>
+  import { track } from "../../lib/track";
+
   /* The email way in: copy the address, say so for a moment. And every
      way in reports which one it was (the booking's own tracking reports
-     the call: CalEmbed.astro). */
-  const track = (name: string, detail: Record<string, string>) => {
-    try {
-      const w = window as unknown as { dataLayer?: unknown[] };
-      w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ event: name, ...detail });
-    } catch {
-      /* no analytics */
-    }
-    document.dispatchEvent(new CustomEvent(`alpa:${name}`, { detail }));
-  };
+     the call: lib/booking.ts). */
   function wire(): void {
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
       if (btn.dataset.wired) return;

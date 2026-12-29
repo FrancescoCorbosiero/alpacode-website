@@ -1,6 +1,6 @@
 # Stato del progetto
 
-_Aggiornato il 17 dicembre 2026. Si aggiorna a fine sessione (skill
+_Aggiornato il 29 dicembre 2026. Si aggiorna a fine sessione (skill
 `handoff`). È scritto in italiano perché è anche la lista che il
 proprietario rilegge e corregge._
 
@@ -14,7 +14,7 @@ validare», chiedi.
 | Area | Dove | Stato |
 | --- | --- | --- |
 | La casa e i compartimenti | `shared/data/compartments.ts`, `shared/` | Fatto. alpacode.it è la casa; studio.alpacode.it il primo compartimento. I link tra i due passano da `doorTo()` (UTM `utm_source`, `utm_medium=door`, `utm_campaign`). Skill `new-compartment` per il prossimo. |
-| Alpacode Studio | `sites/studio/` → studio.alpacode.it: `/`, `/servizi/`, `/pacchetti/`, `/prodotti/` (guida sito vetrina, *AI al lavoro*), `/contatti/`, `/grazie/`, privacy, cookie, condizioni di vendita | Costruito, **non ancora online** (DNS). Servizio già in `docker-compose.yml`. Acquisti predisposti: Lemon Squeezy, Gumroad o Stripe, webhook firmati e verificati, ordini in un ledger JSONL e per email. Niente parole chiave DM. |
+| Alpacode Studio | `sites/studio/` → studio.alpacode.it: `/`, `/servizi/`, `/pacchetti/`, `/prodotti/` (guida sito vetrina, *AI al lavoro*), `/contatti/`, `/grazie/`, privacy, cookie, condizioni di vendita | Costruito; attivo sul server al 5 dicembre. Servizio già in `docker-compose.yml`. Acquisti predisposti: Lemon Squeezy, Gumroad o Stripe, webhook firmati e verificati, ordini in un ledger JSONL e per email. Niente parole chiave DM. |
 | Le pagine marketing della casa | `/offerta/*`, `/social-media-manager/`, `/partner/`, `/per-chi-fa-siti/*`, `/voucher/*`, `/prodotti/` | Rimesse nel tono della casa: header e footer completi, il blu della casa, niente giri, posti, scadenze, timbri né pillola sticky. **Niente prezzi sulla casa** (nessuna cifra, niente «prezzo fisso», niente «€/anno», niente checkout): i prezzi stanno sui prodotti dello Studio. |
 | La pagina per social media manager | `/social-media-manager/` e `/en/social-media-manager/` — `src/data/smm-landing.ts`, `src/components/landing/SmmLanding.astro`, la scena `puzzle` in `src/lib/landing/scenes.ts`, `src/assets/landing/smm-puzzle.webp` | **Rifatta** (7 dicembre) dal brief per le email di primo contatto: non più «il sito per te che fai social», ma Alpacode come reparto tecnico dietro gli SMM freelance, in white label («Tu i social. Noi la tecnologia. Il cliente resta tuo.»). Le sezioni del brief: testata con il puzzle (la tua immagine, scontornata), il problema (il messaggio del cliente che arriva, le due strade barrate), la soluzione (i due pezzi si incastrano sullo scroll, la giuntura si accende), tre passi, le tre garanzie (con la call a metà pagina), cosa puoi offrire, perché adesso, per chi è e per chi no, le domande, la call di 15 minuti (il quarto d'ora che si disegna) con WhatsApp ed email, il modulo (`campaign: smm-partner`). Ora sta nel gruppo «professionisti», accanto a `/partner`. `/offerta/social-media-manager` (IT e EN) porta qui con un redirect permanente: la campagna «sito per SMM e creator» non c'è più. Card di condivisione nuova (`og-smm`). |
 | Mega menu e link allo Studio | `src/data/mega.ts`, footer «Marketing», ⌘K, `/servizi/`, `/prodotti/`, `/learning/` | La colonna «Far crescere» del mega menu porta allo Studio. La colonna «Costruire» ha quattro voci (siti, e-commerce, software, AI), ognuna alla sua pagina servizio. |
@@ -39,9 +39,19 @@ validare», chiedi.
 | Le mosse nuove della casa | `src/engine/effects/pane.ts` (+ `pane.css`), `effects/team.ts`, `src/lib/landing/machines.ts` | **pane**: una banda di luce attraversa il vetro quando entra in vista, il chiarore segue il puntatore, i contorni SVG si disegnano a filo (`data-pane`, `data-pane-glint`); **team**: le tre lastre di «Chi siamo», legate allo scroll; **machines**: le sette macchine delle pagine servizio (in loop solo mentre sono in vista) e le correzioni a penna di «Quando serve» (`data-machine`, `data-fixes`). Tutte con lo stato finale a movimento ridotto. |
 | La direzione del movimento | `docs/motion-direction.md` | **Un brainstorm, non costruito** (tua domanda: spigoli vivi e animazioni «lit»). La proposta: «corpi rigidi, luce fluida», il vocabolario della casa (binari, cerniere, luce, costruzione, la mano poca, un'idea per sezione), le curve da mettere nei token, sei mosse da costruire in ordine di impatto, cosa rivedere. È il lavoro della prossima sessione sulla casa. |
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
-| Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre), **non ancora online** (DNS). Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
+| Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre); se è online va verificato. Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
+
+| La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
 
 ## Decisioni del proprietario
+
+Dalla chat del 29 dicembre:
+
+- **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
+  per mestiere passano allo Studio, con i redirect; la casa tiene i
+  lavori e i progetti su misura. È la prossima ondata: prima questa base
+  stabile.
+- I repo restano pubblici (già deciso: non riproporlo).
 
 Dalla chat del 17 dicembre:
 
@@ -396,8 +406,9 @@ Decise da Claude, non confermate.
   Puglia; Roma non c'è più).
 - Settori riscritti in minuscolo; Eternal Fishing Shop è «Pesca» (era
   «E-commerce»), Transfer Luxury Driver «NCC di lusso».
-- **Le citazioni dei clienti sono segnaposto**: restano nei file ma non
-  si vedono finché `quoteConfirmed: true`.
+- **Le citazioni dei clienti**: le bozze che avevo scritto non stanno più
+  nei file (il repo è pubblico). Una citazione entra quando il cliente
+  l'ha detta, con `quoteConfirmed: true`.
 - I casi della home sono i primi tre della tua lista: ResellPiacenza,
   Transfer Luxury Driver e Cesana (EdilCalmi esce dalla home, resta in
   /lavori). Il caso di Transfer Luxury Driver è scritto dalle tue parole
@@ -451,15 +462,12 @@ Decise da Claude, non confermate.
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server,
   l'IVA. Finché non sono decise, nessun prezzo e nessuna promessa vanno
   in pagina.
-- **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): lo
-  Studio hub di tutti i servizi per professionisti e piccole attività
-  (siti compresi) o solo marketing; le campagne `/offerta/*` e
-  `/social-media-manager` che scendono allo Studio come foglie (con i
-  redirect) o restano sulla casa; foglie come percorsi o subito
+- **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): deciso
+  che i pacchetti e le campagne `/offerta/*` scendono allo Studio (29
+  dicembre). Restano aperti: `/social-media-manager`; foglie come percorsi o subito
   sottodomini, e quali sono i primi; i prodotti (Paco, Hive, Pro Kit) su
   un sottodominio al lancio; la riga «Studio digitale a Monza e Milano»
-  in cima alla home; Learning; lo Studio online. Finché non sono decise,
-  nessuna pagina cambia sito.
+  in cima alla home; Learning.
 - **Le pagine dei servizi**: rileggere la copy (la prima stesura è mia),
   confermare i sette servizi e i loro indirizzi, e se la crescita resta
   solo sullo Studio.
@@ -492,13 +500,14 @@ Decise da Claude, non confermate.
 - GT Cars: cos'è e cosa abbiamo fatto (le sue parole chiave).
 - Shoes Clothing Store: l'anno, e come si scrive il marchio («Shoes
   Clothing Store» o «Shoes & Clothing»).
-- La conferma delle citazioni dei clienti.
+- Le citazioni dei clienti: da chiedere a loro.
 - La copy dei casi studio: il corpo di `src/content/work/<id>.md`.
 - Bio, foto e LinkedIn di Irene e Riccardo (e il LinkedIn e la foto di
   Francesco, che compare anche nei contatti: `src/assets/people/`).
 - Prezzi dei pacchetti e del crash course; il provider di pagamento e i
   link dei prodotti; i contenuti veri di guida, modulo e corso.
-- DNS di studio.alpacode.it (poi basta il solito deploy).
+- Studio risultava attivo sul server, con DNS, il 5 dicembre. Hosting è
+  stato costruito dopo: da verificare dal browser se rispondono.
 - I testi legali dello Studio.
 - Lo Studio anche in inglese?
 - Archiviare il repo `alpacode-voucher` e far puntare voucher.alpacode.it

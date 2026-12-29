@@ -27,7 +27,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
   privacy: {
     title: "Privacy",
     lede: "Come trattiamo i tuoi dati su studio.alpacode.it. In parole semplici.",
-    updated: "Bozza · 10.2026",
+    updated: "Bozza · 12.2026",
     sections: [
       { h: "Titolare del trattamento", body: controller },
       {
@@ -44,7 +44,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Chi ci aiuta",
-        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami</strong>, sul nostro server, conta le visite senza cookie e senza dati personali. Per i pagamenti usiamo un fornitore che agisce come venditore o come processore dei pagamenti (<strong>Lemon Squeezy</strong>, <strong>Gumroad</strong> o <strong>Stripe</strong>): i dati della carta li tratta solo lui, secondo la sua informativa. Se accetti i cookie di marketing, <strong>Meta</strong> e <strong>Google</strong> misurano l'efficacia degli annunci.</p>",
+        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito. Per i pagamenti usiamo un fornitore che agisce come venditore o come processore dei pagamenti (<strong>Lemon Squeezy</strong>, <strong>Gumroad</strong> o <strong>Stripe</strong>): i dati della carta li tratta solo lui, secondo la sua informativa. Se accetti i cookie di marketing, <strong>Meta</strong> e <strong>Google</strong> misurano l'efficacia degli annunci.</p>",
       },
       { h: "Cookie", body: '<p>I dettagli, e come cambiare idea, nella <a href="/cookie/">Cookie policy</a>.</p>' },
       {
@@ -56,7 +56,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
   cookie: {
     title: "Cookie",
     lede: "Cosa salviamo sul tuo dispositivo, e come decidi tu.",
-    updated: "Bozza · 10.2026",
+    updated: "Bozza · 12.2026",
     sections: [
       {
         h: "Tecnici, sempre attivi",
@@ -64,7 +64,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Statistiche, senza cookie",
-        body: "<p>Contiamo le visite con <strong>Umami</strong>, sul nostro server: nessun cookie, nessun dato personale, nessun incrocio con altri siti.</p>",
+        body: "<p>Contiamo le visite, e quante diventano una richiesta, con <strong>Umami Cloud</strong> (cloud.umami.is): nessun cookie, dati in forma aggregata, nessun incrocio con altri siti.</p>",
       },
       {
         h: "Marketing, solo se accetti",

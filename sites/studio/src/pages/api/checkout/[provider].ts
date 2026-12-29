@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { readEnv } from "@shared/server/env";
 import { appendLine, jsonlPath } from "@shared/server/jsonl";
-import { sendMail } from "@shared/server/mail";
+import { sendOrQueue } from "@shared/server/outbox";
 import { json } from "@shared/server/guard";
 
 /* ============================================================
@@ -21,7 +22,9 @@ import { json } from "@shared/server/guard";
    emailed to the studio. The providers deliver the files and the
    receipt themselves: this is the studio's own record. A provider
    without its secret answers 503, so the provider retries once it's
-   configured instead of losing the event.
+   configured instead of losing the event. The providers may deliver
+   the same event twice: the second time it is answered ok and not
+   recorded again.
    ============================================================ */
 export const prerender = false;
 
@@ -143,6 +146,32 @@ function gumroad(request: Request, raw: string): Parsed {
   };
 }
 
+/* The orders seen by this process: two deliveries at the same moment
+   both find the ledger without the order. */
+const seen = new Set<string>();
+const keyOf = (o: Order): string => `${o.provider}|${o.event}|${o.id}`;
+
+/** True when the order is already recorded (an order without an id is
+ *  always taken as new). */
+async function known(ledger: string | null, order: Order): Promise<boolean> {
+  if (!order.id) return false;
+  const key = keyOf(order);
+  if (seen.has(key)) return true;
+  seen.add(key);
+  if (!ledger) return false;
+  try {
+    return (await readFile(ledger, "utf8")).split("\n").some((line) => {
+      try {
+        return keyOf(JSON.parse(line) as Order) === key;
+      } catch {
+        return false; // an empty or torn line
+      }
+    });
+  } catch {
+    return false; // no ledger yet
+  }
+}
+
 const PROVIDERS: Record<string, (request: Request, raw: string) => Parsed> = { lemonsqueezy, stripe, gumroad };
 
 export const POST: APIRoute = async ({ params, request }) => {
@@ -160,8 +189,10 @@ export const POST: APIRoute = async ({ params, request }) => {
   const { order } = parsed;
   if (!order) return json({ ok: true, ignored: true }); // an event the studio doesn't record
 
-  const saved = await appendLine(jsonlPath("ORDERS_LEDGER", "./data/orders.jsonl"), order, "order");
-  const sent = await sendMail({
+  const ledger = jsonlPath("ORDERS_LEDGER", "./data/orders.jsonl");
+  if (await known(ledger, order)) return json({ ok: true, duplicate: true });
+  const saved = await appendLine(ledger, order, "order");
+  const sent = await sendOrQueue({
     tag: "order",
     subject: `${order.test ? "[TEST] " : ""}Ordine · ${order.product || "prodotto"} · ${order.email || order.id}`,
     text: [

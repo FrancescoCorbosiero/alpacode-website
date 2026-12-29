@@ -20,9 +20,4 @@ case:
     en: "A full e-commerce to sell collectible apparel and sneakers across Italy: sales, categories, authenticated pieces and fast checkout. Instagram, TikTok and WhatsApp built in to turn followers into customers."
   before: { v: { it: "Locale", en: "Local" }, d: { it: "vendite in negozio", en: "in-store sales" } }
   after: { v: { it: "Online", en: "Online" }, d: { it: "vendite in tutta Italia", en: "sales across Italy" } }
-# Citazione PLACEHOLDER (verosimile) — da far confermare al cliente; poi quoteConfirmed: true.
-quote:
-  it: "«Vendiamo a clienti che non sarebbero mai entrati in negozio.»"
-  en: "“We sell to customers who'd never have walked into the shop.”"
-quoteAttr: "— ResellPiacenza"
 ---

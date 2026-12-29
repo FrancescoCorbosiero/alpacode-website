@@ -44,8 +44,8 @@ else comes from the site itself.
      if the owner gave it.
    - `featured` — the home tells three cases: the first three of the
      list that have a `case`.
-   - `quote` — never written by us: a quote stays out, or stays a
-     placeholder with `quoteConfirmed: false` (it doesn't show).
+   - `quote` — never written by us: a quote stays out until the client
+     said it, in their words (the repo is public).
    - The body (the long case study) is the owner's: leave it empty
      unless they wrote it.
    - Then remove `draft: true`.

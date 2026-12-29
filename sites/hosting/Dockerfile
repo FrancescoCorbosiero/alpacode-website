@@ -37,6 +37,9 @@ ENV NODE_ENV=production \
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/sites/hosting/dist ./dist
+# The outbox lives here (docker-compose mounts the hosting-data volume):
+# requests kept while the mail is down (shared/server/outbox.ts).
+RUN mkdir -p /app/data && chown node:node /app/data
 EXPOSE 4321
 USER node
 CMD ["node", "./dist/server/entry.mjs"]

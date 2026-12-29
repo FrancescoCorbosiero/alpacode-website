@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { sendMail } from "@shared/server/mail";
+import { sendOrQueue } from "@shared/server/outbox";
 import { autoReply, replyAllowed } from "@shared/server/reply";
 import { clientIp, isEmail, json, notJson, rateLimiter, readJson, str } from "@shared/server/guard";
 import { CAL } from "../../data/site";
@@ -50,12 +51,13 @@ export const POST: APIRoute = async (context) => {
     str(body.message, MAX_MESSAGE) || "(nessun messaggio)",
   ].filter((l) => l !== null);
 
-  const sent = await sendMail({
+  const sent = await sendOrQueue({
     tag: "studio",
     subject: `Studio · ${offer || topic} · ${name}`,
     text: lines.join("\n"),
     replyTo: email,
   });
+  // "queued": the mail is down but the request is kept, and leaves later.
   if (sent === "failed") return json({ ok: false, error: "send_failed" }, 503);
   // The person who wrote gets a reply in the studio's look (it doesn't
   // hold the answer up).

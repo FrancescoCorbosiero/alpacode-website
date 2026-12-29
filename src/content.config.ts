@@ -65,8 +65,9 @@ const work = defineCollection({
         after: z.object({ v: localized, d: localized }),
       })
       .optional(),
-    /** A client quote. Kept here while it waits for the client's word:
-     *  it shows only with quoteConfirmed: true. */
+    /** A client quote, in the client's own words: this repo is public, so
+     *  it's written here only once they said it. It shows with
+     *  quoteConfirmed: true. */
     quote: localized.optional(),
     quoteAttr: z.string().optional(),
     quoteConfirmed: z.boolean().default(false),

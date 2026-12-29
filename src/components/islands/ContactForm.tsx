@@ -2,6 +2,7 @@ import { memo, useEffect, useState, type FormEvent } from "react";
 import type { Lang } from "../../i18n/types";
 import type { ContattiData } from "../../data/contatti";
 import FormError from "./FormError";
+import { track } from "../../lib/track";
 
 interface Props {
   lang: Lang;
@@ -42,7 +43,7 @@ function ContactForm({ lang, labels }: Props) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
       form.reset();
-      document.dispatchEvent(new CustomEvent("alpa:lead_sent", { detail: { form: "contact" } }));
+      track("lead_sent", { form: "contact" });
     } catch {
       setStatus("error");
     }

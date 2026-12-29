@@ -45,7 +45,7 @@ export const LEGAL: Record<"privacy" | "cookie", LegalDoc> = {
       },
       {
         h: "Chi ci aiuta",
-        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami</strong>, sul nostro server, conta le visite senza cookie e senza dati personali.</p>",
+        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito.</p>",
       },
       { h: "Cookie", body: '<p>I dettagli nella <a href="/cookie/">Cookie policy</a>.</p>' },
       {
@@ -65,7 +65,7 @@ export const LEGAL: Record<"privacy" | "cookie", LegalDoc> = {
       },
       {
         h: "Statistiche, senza cookie",
-        body: "<p>Contiamo le visite con <strong>Umami</strong>, sul nostro server: nessun cookie, nessun dato personale, nessun incrocio con altri siti.</p>",
+        body: "<p>Contiamo le visite, e quante diventano una richiesta, con <strong>Umami Cloud</strong> (cloud.umami.is): nessun cookie, dati in forma aggregata, nessun incrocio con altri siti.</p>",
       },
       {
         h: "Prenotazioni",

@@ -25,6 +25,9 @@ volumes:
   # The studio's orders, as the payment providers notify them (one JSON
   # per line). The providers keep their own records too; back it up anyway.
   studio-data:
+  # The hosting site's requests kept while the mail is down (the outbox,
+  # shared/server/outbox.ts; the other two keep theirs in the volumes above).
+  hosting-data:
 
 services:
   alpacode-website:
@@ -182,6 +185,8 @@ services:
       - caddy
     expose:
       - "4321"
+    volumes:
+      - hosting-data:/app/data
     environment:
       HOST: "0.0.0.0"
       PORT: "4321"

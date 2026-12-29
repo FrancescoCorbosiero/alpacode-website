@@ -54,7 +54,7 @@ document.addEventListener("focusin", warm);
 document.addEventListener("click", (e) => {
   const any = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[data-checkout]") : null;
   if (!any) return;
-  track("checkout", { provider: any.dataset.checkout ?? "" });
+  track("checkout", { provider: any.dataset.checkout ?? "", offer: any.dataset.offer ?? "" });
   const a = lemonLink(e.target);
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab: let the browser go
   e.preventDefault();

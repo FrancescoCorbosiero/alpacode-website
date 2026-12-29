@@ -14,6 +14,7 @@
    "gratis" only where it's true; no digs at anyone the studio
    also works with.
    ============================================================ */
+import { ON_SALE } from "./products";
 import { house } from "./site";
 
 export type Turn = (string | { from: string; to: string; quiet?: boolean })[];
@@ -76,7 +77,7 @@ export const PAGES: Record<PageId, PageHead> = {
     ghost: "DA TE",
     turn: ["Fallo ", { from: "fare a qualcuno?", to: "da te." }],
     said: "Fallo fare a qualcuno? O fallo da te.",
-    lede: "Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. Li compri qui, li ricevi subito.",
+    lede: `Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. ${ON_SALE ? "Li compri qui, li ricevi subito." : "Dicci quale vuoi: ti scriviamo come averlo."}`,
     meta: {
       title: "Prodotti · Guide e crash course — Alpacode Studio",
       description:

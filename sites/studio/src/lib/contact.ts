@@ -1,6 +1,8 @@
 /* The contact form (components/ContactForm.astro): the offer a link
    chose (?pacchetto= / ?prodotto=), the checks, the post to
    /api/contact, the answer. */
+import { track } from "./consent";
+
 const form = document.querySelector<HTMLFormElement>("[data-contact]");
 if (form) {
   const done = document.querySelector<HTMLElement>("[data-done]");
@@ -70,7 +72,7 @@ if (form) {
         done.hidden = false;
         done.focus();
       }
-      (window as unknown as { umami?: { track: (e: string, d?: object) => void } }).umami?.track("lead", { topic });
+      track("lead", { topic });
     } catch (err) {
       const rate = String(err).includes("rate_limited");
       say(
