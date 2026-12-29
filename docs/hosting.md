@@ -119,8 +119,8 @@ Il sito non è la parte difficile:
 - un fornitore per l'email (un server di posta proprio a 24 €/mese è un
   rischio che non consiglio);
 - dove girano i siti (server nell'UE) e come si fanno i backup;
-- fatture: privati o solo partite IVA (24 € è IVA inclusa, deciso il 29
-  dicembre).
+- fatture: privati o solo partite IVA (24 € è il prezzo finale, senza diciture
+  sull'IVA).
 
 ## Cosa c'è (18 dicembre)
 
@@ -155,7 +155,7 @@ Il sito non è la parte difficile:
    siti che costruiamo noi? Quante caselle email, quanto spazio? Il sito
    stesso è compreso, o solo l'hosting di un sito che il cliente ha già?
 3. **Un piano o tre.** Le condizioni sono decise (29 dicembre): 24 € al
-   mese, IVA inclusa, nessuna durata minima, si disdice quando si vuole.
+   mese, prezzo finale, nessuna durata minima, si disdice quando si vuole.
 4. **Le campagne «sito a canone»** diventano questo prodotto?
 5. ~~La manutenzione.~~ Il gradino sopra il piano (proposta dell'audit,
    costruita il 29 dicembre).

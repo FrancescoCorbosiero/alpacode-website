@@ -52,8 +52,8 @@ book a call. WhatsApp is one way to write among the others.
 - `src/data/trades.ts` — the sites made for a trade: the copy of each,
   the two versions, the steps, the questions (the slugs:
   `shared/data/trades.ts`). A new one: `docs/landing-factory.md`, Track A.
-- `src/data/products.ts` — the products, their offers, prices (VAT
-  included), contents (a draft: line them up with the real products) and
+- `src/data/products.ts` — the products, their offers, prices (final,
+  no word on VAT), contents (a draft: line them up with the real products) and
   their checkout.
 - `src/data/site.ts` — the navigation and the links into the house
   (`house(path, where)`, tagged for the house's analytics).

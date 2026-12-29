@@ -21,7 +21,7 @@
    https://studio.alpacode.it/grazie/ and its webhook to
    /api/checkout/<provider> (README, "Buying on the site").
 
-   Prices are final prices to the consumer (VAT included). The
+   Prices are final prices to the consumer (no page says anything about VAT). The
    contents are a draft of each product: line them up with the real
    guide, module and course before selling.
    ============================================================ */
@@ -37,7 +37,7 @@ export interface Checkout {
 export interface Offer {
   id: string;
   name: string;
-  /** Euro, VAT included; null until it's set. */
+  /** Euro, the final price; null until it's set. */
   price: number | null;
   checkout: Checkout | null;
   blurb: string;
@@ -134,7 +134,7 @@ export const GUIDE_QA: Qa[] = [
 
 export const COURSE = {
   name: "AI al lavoro",
-  /** Euro, VAT included; null until it's set (the page then asks). */
+  /** Euro, the final price; null until it's set (the page then asks). */
   price: null as number | null,
   checkout: null as Checkout | null,
   modules: [
@@ -163,7 +163,7 @@ export const COURSE_QA: Qa[] = [
   },
   {
     q: "Il sito gratis ha dei vincoli?",
-    a: `Il primo anno lo ospita Alpacode, gratis. Dal secondo, se vuoi tenerlo online, c'è il piano di Alpacode Hosting: ${HOSTING_FEE.price} € ${HOSTING_FEE.per}, IVA inclusa, e lo disdici quando vuoi.`,
+    a: `Il primo anno lo ospita Alpacode, gratis. Dal secondo, se vuoi tenerlo online, c'è il piano di Alpacode Hosting: ${HOSTING_FEE.price} € ${HOSTING_FEE.per}, e lo disdici quando vuoi.`,
   },
 ];
 
