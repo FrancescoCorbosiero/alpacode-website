@@ -3,8 +3,8 @@
 import Hosting from "../layouts/Hosting.astro";
 import RequestForm from "../components/RequestForm.astro";
 import { ATTIVA } from "../data/contact";
-import { PLAN, price } from "../data/plan";
-import { CAL, business, house, wa } from "../data/site";
+import { NEW_SITE, PLAN, price } from "../data/plan";
+import { CAL, business, studio, wa } from "../data/site";
 import { breadcrumbs, organization } from "../lib/schema";
 ---
 
@@ -44,9 +44,9 @@ import { breadcrumbs, organization } from "../lib/schema";
           <small>WhatsApp</small>
           <b>Scrivici un messaggio ↗</b>
         </a>
-        <a class="hs-way" href={house("/servizi/siti-web/", "attiva")}>
-          <small>Il sito non ce l'hai ancora?</small>
-          <b>Lo progetta Alpacode ↗</b>
+        <a class="hs-way" href={studio(NEW_SITE.path, "attiva")}>
+          <small>{NEW_SITE.title}</small>
+          <b>{NEW_SITE.link} ↗</b>
         </a>
       </aside>
     </div>

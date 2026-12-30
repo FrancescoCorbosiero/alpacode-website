@@ -88,7 +88,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       { h: "Chi vende", body: controller },
       {
         h: "Cosa compri",
-        body: "<p>Prodotti digitali (guide, moduli, corsi) descritti nella loro pagina. Il prezzo indicato è il prezzo finale, IVA inclusa per i consumatori.</p>",
+        body: "<p>Prodotti digitali (guide, moduli, corsi) descritti nella loro pagina. Il prezzo indicato è il prezzo finale.</p>",
       },
       {
         h: "Il pagamento",

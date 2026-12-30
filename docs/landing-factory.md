@@ -249,7 +249,7 @@ The marketing compartment's pages are data. The playbook is
    vedere, farsi ricordare, farsi scegliere). A package:
    `sites/studio/src/data/packages.ts` (`price: null` reads "Su
    richiesta"). A product: `sites/studio/src/data/products.ts` (price
-   VAT included, contents, `checkout` or `null`: then the button asks
+   the final price, contents, `checkout` or `null`: then the button asks
    instead), with its page in `sites/studio/src/pages/prodotti/`.
 2. A card on the studio's home («In chi ti identifichi?»), if it's a
    new reader: `sites/studio/src/data/pages.ts` (`READERS`), with its

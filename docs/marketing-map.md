@@ -117,7 +117,7 @@ of their values ("Sources: FAST …"), lines of that history.
 
 - The hosting compartment (Alpacode Hosting, hosting.alpacode.it,
   `sites/hosting/`; built 18 December, not online): the plan's contents,
-  VAT and term, the checkout, the service terms. `docs/hosting.md`.
+  the checkout, the service terms. `docs/hosting.md`.
 - The packages' prices and the crash course's; the checkout links of
   every product (`sites/studio/src/data/products.ts`, `packages.ts`).
 - The real contents of the guide, the module and the course.

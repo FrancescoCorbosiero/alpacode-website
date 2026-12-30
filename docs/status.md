@@ -49,10 +49,17 @@ validare», chiedi.
 
 Dalla chat del 29 dicembre:
 
-- **Le condizioni di Alpacode Hosting**: 24 € al mese, IVA inclusa,
+- **Le condizioni di Alpacode Hosting**: 24 € al mese,
   nessuna durata minima, disdici quando vuoi. È anche quello che si paga
   dal secondo anno per il sito fatto nel corso «AI al lavoro»
   (`shared/data/hosting-plan.ts`, un prezzo solo per i due siti).
+- **Hosting o sito annuale** (30 dicembre): il piano di Hosting è per chi
+  un sito ce l'ha già; chi parte da zero va ai siti per mestiere dello
+  Studio (`/per/`), un servizio annuale con le piccole modifiche
+  comprese. Hosting lo dice sotto il piano, nelle domande, in fondo e su
+  `/attiva/` (`NEW_SITE` in `sites/hosting/src/data/plan.ts`).
+- **Niente «IVA inclusa» sui siti**: i prezzi sono quelli finali e basta.
+  La formula fiscale esatta, dove serve, la dà il commercialista.
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
   per mestiere passano allo Studio, con i redirect; la casa tiene i
   lavori e i progetti su misura. Costruito lo stesso giorno (vedi «Cosa

@@ -10,17 +10,17 @@ export const HOME = {
   meta: {
     title: "Alpacode Hosting — il sito, il dominio e l'email, tenuti online da noi",
     description:
-      "Hosting per professionisti e piccole attività: il sito (anche WordPress gestito), il dominio a tuo nome e l'email in un canone di 24 € al mese, IVA inclusa. E una persona che conosce il tuo sito.",
+      "Hosting per professionisti e piccole attività: il sito (anche WordPress gestito), il dominio a tuo nome e l'email in un canone di 24 € al mese. E una persona che conosce il tuo sito.",
   },
   hero: {
     kicker: "Alpacode Hosting",
     lines: ["Il tuo sito, online.", "Lo teniamo noi."],
     lede: "Il sito, il dominio e l'email in un canone mensile. Anche WordPress, gestito da noi. E quando serve qualcosa, una persona che conosce il tuo sito.",
     domain: {
-      label: "Il nome che vuoi",
+      label: "Il nome che hai, o quello che vuoi",
       placeholder: "latuaattivita.it",
       button: "Verifichiamo noi",
-      note: "Ti diciamo se è libero e ti scriviamo noi.",
+      note: "Se è nuovo, ti diciamo se è libero. Ti scriviamo noi.",
     },
     scene: {
       domain: "latuaattivita.it",
@@ -66,7 +66,7 @@ export const HOME = {
     items: [
       {
         q: "Quanto costa?",
-        a: "24 € al mese, IVA inclusa, per il sito, il dominio e l'email. Se ti serve qualcosa in più, ne parliamo prima e te lo mettiamo per iscritto.",
+        a: "24 € al mese per il sito, il dominio e l'email. Se ti serve qualcosa in più, ne parliamo prima e te lo mettiamo per iscritto.",
       },
       {
         q: "Posso portare il sito che ho già?",
@@ -78,7 +78,8 @@ export const HOME = {
       },
       {
         q: "Il sito lo fate voi?",
-        a: "Se non ce l'hai ancora, lo progetta Alpacode: è un lavoro a parte, su alpacode.it. Quando è pronto, lo teniamo online qui.",
+        a: "Sì, ma non con questo piano, che è per chi un sito ce l'ha già. Su Alpacode Studio c'è il sito per il tuo mestiere: un servizio annuale con il dominio, l'hosting, l'email e le piccole modifiche. Per un progetto su misura c'è alpacode.it.",
+        studio: true,
       },
       {
         q: "Ho un pannello di controllo?",
@@ -96,8 +97,7 @@ export const HOME = {
   },
   end: {
     title: "Mettiamolo online.",
-    text: "Scrivici il nome che vuoi o l'indirizzo del sito che hai: ti rispondiamo con i passi per partire.",
+    text: "Scrivici l'indirizzo del sito che hai, o il nome che vuoi: ti rispondiamo con i passi per partire.",
     cta: "Attiva il tuo hosting",
-    house: { label: "Il sito non ce l'hai ancora?", link: "Lo progetta Alpacode" },
   },
 } as const;

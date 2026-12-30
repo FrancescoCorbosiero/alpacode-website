@@ -17,7 +17,7 @@ export interface Package {
   blurb: string;
   includes: string[];
   meta: { k: string; v: string }[];
-  /** Euro, VAT excluded for businesses; null shows "Su richiesta". */
+  /** Euro, the final price; null shows "Su richiesta". */
   price: number | null;
   /** What the price is for ("una tantum", "al mese"). */
   per?: string;

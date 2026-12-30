@@ -21,6 +21,9 @@ export const NAV = [
 /** A page of the house (alpacode.it), tagged with where the door is. */
 export const house = (path: string, where: string): string => doorTo("house", path, { site: "hosting", where });
 
+/** A page of the studio (the sites made for a trade), tagged the same way. */
+export const studio = (path: string, where: string): string => doorTo("studio", path, { site: "hosting", where });
+
 /** WhatsApp, a way to write among the others (never the main button). */
 export const wa = (text = "Ciao Alpacode, vorrei informazioni sull'hosting."): string =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`;

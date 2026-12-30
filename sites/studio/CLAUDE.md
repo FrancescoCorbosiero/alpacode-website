@@ -11,7 +11,7 @@ compartments, who each speaks to). The repo-level `CLAUDE.md` and
 - Everything that changes is data: `src/data/pages.ts` (hooks, doors,
   meta), `src/data/services.ts`, `src/data/packages.ts`,
   `src/data/trades.ts` (the sites made for a trade, `/per/`),
-  `src/data/products.ts` (prices VAT included, checkout), `src/data/site.ts`.
+  `src/data/products.ts` (final prices, checkout), `src/data/site.ts`.
   Company facts and the compartments come from `shared/`.
 - The register is the studio's: young, direct, provocative — and honest.
   The worry named and turned around in the same line; no countdowns,

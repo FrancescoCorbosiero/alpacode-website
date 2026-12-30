@@ -5,8 +5,8 @@
    data/plan.ts. */
 import Hosting from "../layouts/Hosting.astro";
 import { HOME } from "../data/home";
-import { CARE, PLAN, price } from "../data/plan";
-import { house } from "../data/site";
+import { CARE, NEW_SITE, PLAN, price } from "../data/plan";
+import { studio } from "../data/site";
 import { organization, service } from "../lib/schema";
 
 const h = HOME;
@@ -54,7 +54,7 @@ const faq = {
         </form>
         <p class="hs-price" data-intro style="--i:5">
           <b>{price()}</b>
-          <span>{PLAN.per}, IVA inclusa<br />disdici quando vuoi</span>
+          <span>{PLAN.per}<br />disdici quando vuoi</span>
         </p>
       </div>
 
@@ -141,7 +141,7 @@ const faq = {
               <p class="hs-rung-price">
                 {i === 0 ? (
                   <>
-                    <b>{price()}</b> {r.per}, IVA inclusa
+                    <b>{price()}</b> {r.per}
                   </>
                 ) : (
                   <b>{r.per}</b>
@@ -162,6 +162,11 @@ const faq = {
           ))
         }
       </ul>
+      <div class="hs-new" id="sito-nuovo" data-reveal>
+        <h3>{NEW_SITE.title}</h3>
+        <p>{NEW_SITE.text}</p>
+        <a class="hs-link" href={studio(NEW_SITE.path, "home-plan")}><b>{NEW_SITE.link} ↗</b></a>
+      </div>
     </div>
   </section>
 
@@ -242,7 +247,15 @@ const faq = {
           h.qa.items.map((it) => (
             <details>
               <summary>{it.q}</summary>
-              <p>{it.a}</p>
+              <p>
+                {it.a}
+                {"studio" in it && (
+                  <>
+                    {" "}
+                    <a href={studio(NEW_SITE.path, "home-qa")}>{NEW_SITE.link} ↗</a>
+                  </>
+                )}
+              </p>
             </details>
           ))
         }
@@ -256,8 +269,8 @@ const faq = {
       <p class="hs-lede" data-reveal>{h.end.text}</p>
       <div class="hs-end-act" data-reveal>
         <a class="hs-btn hs-btn--signal" href="/attiva/">{h.end.cta} <span aria-hidden="true">→</span></a>
-        <a class="hs-link" href={house("/servizi/siti-web/", "home-end")}>
-          {h.end.house.label} <b>{h.end.house.link} ↗</b>
+        <a class="hs-link" href={studio(NEW_SITE.path, "home-end")}>
+          {NEW_SITE.title} <b>{NEW_SITE.link} ↗</b>
         </a>
       </div>
     </div>
