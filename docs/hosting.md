@@ -99,9 +99,7 @@ Le porte, tutte con `doorTo("hosting", …)`:
   cosa.
 - **WordPress gestito**.
 - **FAQ**: email, DNS, rinnovi, cosa succede se disdici.
-- **Legali**: condizioni del servizio, uso accettabile, accordo sul
-  trattamento dei dati (per i dati dei siti ospitati Alpacode diventa
-  responsabile del trattamento), privacy, cookie.
+- **Legali**: fatti (sotto, «Le condizioni»).
 - **Dopo l'acquisto**: niente pannello, una persona (più coerente con la
   promessa) oppure un'area clienti; una pagina di stato in ogni caso
   (vera, mai simulata).
@@ -125,7 +123,7 @@ Il sito non è la parte difficile:
 ## Cosa c'è (18 dicembre)
 
 - **Il sito**: `sites/hosting/` (il suo `README.md`), sul motore
-  condiviso. `/` e `/attiva/`, privacy e cookie in bozza, 404. Le mosse
+  condiviso. `/`, `/attiva/`, `/condizioni/`, privacy e cookie, 404. Le mosse
   sue: la scena della testata in CSS (l'indirizzo si scrive, il lucchetto
   si chiude, la pagina si costruisce, la luce si accende, arriva la prima
   mail, il backup si riempie; il nome che scrivi nel campo finisce nella
@@ -143,8 +141,22 @@ Il sito non è la parte difficile:
 - **Il deploy**: il servizio `alpacode-hosting` in `docker-compose.yml`
   (`HOSTING_DOMAIN`), la CI, la card di condivisione.
 - **Non c'è ancora**: il checkout (Stripe con abbonamenti), la ricerca
-  vera del dominio, le condizioni del servizio, l'area clienti o la
-  pagina di stato.
+  vera del dominio, l'area clienti o la pagina di stato.
+
+## Le condizioni (30 dicembre)
+
+`/condizioni/` (`sites/hosting/src/data/terms.ts`) è il contratto, con
+dentro l'accordo sui dati dei siti ospitati (art. 28 GDPR, `#dati`): una
+pagina, un'accettazione. La pagina da sola non basta: il contratto nasce
+quando il cliente accetta il **riepilogo di attivazione** (dominio,
+canone, caselle, partenza, elenco dei fornitori), a cui la pagina rimanda.
+
+- Con un'azienda o un professionista, i limiti di responsabilità, la
+  sospensione e il foro valgono solo con una **seconda firma** su quelle
+  clausole (art. 1341 c.c.; una spunta non basta, Cass. 20945/2026).
+- Con un consumatore: il recesso di 14 giorni va detto nel riepilogo, e
+  serve la sua richiesta esplicita per partire prima.
+- Un termine che cambia qui si cambia anche nel riepilogo.
 
 ## Le domande (per decidere)
 

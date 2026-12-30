@@ -1,0 +1,9 @@
+---
+import Hosting from "../layouts/Hosting.astro";
+import Legal from "../components/Legal.astro";
+import { TERMS } from "../data/terms";
+---
+
+<Hosting title="Condizioni del servizio — Alpacode Hosting" description={TERMS.lede}>
+  <Legal doc={TERMS} />
+</Hosting>

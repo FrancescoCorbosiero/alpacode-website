@@ -1,6 +1,6 @@
 # Stato del progetto
 
-_Aggiornato il 29 dicembre 2026. Si aggiorna a fine sessione (skill
+_Aggiornato il 30 dicembre 2026. Si aggiorna a fine sessione (skill
 `handoff`). È scritto in italiano perché è anche la lista che il
 proprietario rilegge e corregge._
 
@@ -44,8 +44,15 @@ validare», chiedi.
 | Le offerte pronte sullo Studio (seconda ondata) | `sites/studio/src/data/trades.ts`, `packages.ts`, `pages/per/`, `engine/effects/search.ts`; `shared/data/trades.ts`; `src/pages/offerta/[slug].ts` | Fatta (29 dicembre). `/pacchetti/` ha due scaffali, il sito (Sito Pronto, E-commerce Starter) e il marketing. `/per/` e quattro pagine per mestiere (coach, liberi professionisti, cinofili, yoga) nel tono dello Studio: la domanda ribaltata, la ricerca che si scrive da sola, due versioni, il modulo con la versione già scelta e il mestiere nell'oggetto dell'email. I vecchi `/offerta/<mestiere>` rimandano lì (301, con utm e gclid); gli inglesi a `/en/servizi/siti-web/`. Sulla casa `/prodotti/` tiene i tre prodotti nostri e una porta ai pacchetti; menu, footer e FAQ aggiornati. |
 | Studio ripulito e un solo canone (terza ondata) | `sites/studio/src/styles/studio.css`, `engine/effects/type.ts`; `sites/hosting/src/data/plan.ts` (`CARE`); `src/data/service-pages/manutenzione.ts` | Fatta (29 dicembre). **Glitch dello Studio**: le descrizioni dei pacchetti in home quasi invisibili sul bianco; la parola gigante sullo sfondo tagliata di netto; le schede «In chi ti identifichi?» vuote mentre si scrivevano, e una rimasta sola; la notifica che non copriva la barra del sito sul telefono disegnato; la barra d'acquisto trasparente sopra i testi; i titoli troppo grandi sui portatili bassi. **Un solo canone**: su Hosting la manutenzione è il gradino sopra il piano. |
 | La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
+| Condizioni di Hosting e informative | `sites/hosting/src/data/terms.ts` (`/condizioni/`), `data/legal.ts` dei tre siti, `src/data/voucher/privacy.ts` | Fatte (30 dicembre). **Una pagina sola** per Hosting: il servizio, il canone, la disdetta, cosa si porta via chi va, il recesso, l'uso accettabile, le responsabilità e l'accordo sui dati dei siti ospitati (`#dati`, art. 28 GDPR). Linkata dal piano, da `/attiva/`, dal footer e dai Termini della casa. **Informative**: via la dicitura «Bozza», aggiunti i trasferimenti fuori UE, i dati tecnici, WhatsApp, la revoca; la casa non dice più insieme «consenso» e «legittimo interesse» per le statistiche. |
 
 ## Decisioni del proprietario
+
+Dalla chat del 30 dicembre:
+
+- **I testi legali**: «le condizioni più generali e "safe" possibili»,
+  curate ma senza che diventino «un intralcio ai veri obiettivi». Niente
+  attese per la burocrazia.
 
 Dalla chat del 29 dicembre:
 
@@ -224,9 +231,12 @@ Decise da Claude, non confermate.
   il mega menu a quattro colonne, la colonna del footer «Marketing e
   hosting». La fascia in home dopo «Cosa facciamo», senza prezzo e
   senza monospazio (la casa l'ha ritirato).
-- **Le pagine legali** sono bozze (privacy, cookie); le condizioni del
-  servizio, l'uso accettabile e l'accordo sul trattamento dei dati dei
-  siti ospitati non sono scritte: servono prima di vendere.
+- **I termini delle condizioni** (30 dicembre): canone anticipato di mese
+  in mese, sospensione 15 giorni dopo il sollecito, 30 giorni di preavviso
+  se cambiano canone o condizioni, 60 se smettiamo noi, dati tenuti 30
+  giorni dopo la fine, 15 giorni per un fornitore nuovo, responsabilità
+  fino a 12 mesi di canone, un dominio nel piano. Nessuna promessa su
+  uptime, frequenza dei backup, copie fuori dal server o luogo dei server.
 
 **La pagina per social media manager** (7 dicembre)
 - **«Tariffa fissa» sulla casa.** Il brief la chiede come prima
@@ -463,7 +473,6 @@ Decise da Claude, non confermate.
 - «Crescere» è in volt in tutte le chiamate finali che lo contengono.
 - I bottoni d'acquisto dicono «Chiedi» finché un prodotto non ha il suo
   link di checkout.
-- Privacy, cookie e condizioni di vendita dello Studio: bozze.
 - Il banner dei cookie compare solo se ci sono pixel pubblicitari (Meta,
   Google Ads); Umami è senza cookie e si carica senza banner.
 
@@ -495,10 +504,15 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 ## Decisioni aperte
 
-- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le condizioni del servizio per esteso (contratto, uso accettabile, dati), le lingue, l'area
+- **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
   Finché non sono decise, nessun prezzo e nessuna promessa vanno
   in pagina.
+- **Prima del primo pagamento online** (Studio o Hosting): la funzione
+  digitale di recesso per i consumatori (art. 54-bis del Codice del
+  consumo, in vigore dal 2026: «recedere dal contratto qui», conferma,
+  ricevuta per email). Oggi non si compra nulla sul sito e il recesso è
+  per email.
 - **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): deciso
   che i pacchetti e le campagne `/offerta/*` scendono allo Studio (29
   dicembre). Restano aperti: `/social-media-manager`; foglie come percorsi o subito
@@ -526,7 +540,8 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   collaborazione). `up --build` ricrea il container e quei log si
   perdono: salvali prima. Dopo il deploy, prova a generare un link da
   `/voucher/` con il riempimento automatico.
-- **I dati legali mancanti** per il footer: sede legale, REA, PEC
+- **I dati legali mancanti** per il footer e le condizioni di Hosting
+  (con un consumatore l'indirizzo è obbligatorio): sede legale, REA, PEC
   (`shared/data/business.ts`, `legal`).
 - **La rete per i lavori**: per leggere i siti e scattare le schermate a
   pagina intera (`npm run work-pull`) l'ambiente deve poter raggiungere
@@ -545,7 +560,6 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   link dei prodotti; i contenuti veri di guida, modulo e corso.
 - Studio risultava attivo sul server, con DNS, il 5 dicembre. Hosting è
   stato costruito dopo: da verificare dal browser se rispondono.
-- I testi legali dello Studio.
 - Lo Studio anche in inglese?
 - Archiviare il repo `alpacode-voucher` e far puntare voucher.alpacode.it
   (se è ancora online) su alpacode.it/voucher/.
@@ -642,3 +656,5 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 - Branch `claude/admiring-edison-2jh3m2`, 17–18 dicembre — l'hosting:
   il brainstorm (`docs/hosting.md`), poi Alpacode Hosting
   (`sites/hosting/`, hosting.alpacode.it) e le sue porte sulla casa.
+- Branch `claude/project-thread-qo1ede`, 30 dicembre — le condizioni di
+  Alpacode Hosting (`/condizioni/`) e le informative dei tre siti.

@@ -6,8 +6,7 @@
    referred) and payout preferences, so it gets its own short
    notice, written in the same plain register.
 
-   DRAFT — have it checked by whoever reviews the site's policy
-   before going live.
+   Keep it in step with what the program collects.
    ============================================================ */
 import type { Lang } from "../../i18n/types";
 import type { LegalDoc } from "../legal";
@@ -26,7 +25,7 @@ export const privacy: Record<Lang, ProgramPrivacy> = {
     h1Line1: "Informativa",
     h1Line2: "privacy.",
     lede: "Quali dati raccogliamo quando segnali qualcuno o ci scrivi da un invito, perché e per quanto. Linguaggio semplice.",
-    updated: "Ultimo aggiornamento · 10.2026",
+    updated: "Ultimo aggiornamento · 12.2026",
     sections: [
       {
         h: "Titolare del trattamento",
@@ -50,7 +49,7 @@ export const privacy: Record<Lang, ProgramPrivacy> = {
       },
       {
         h: "Chi li vede",
-        body: "<p>Solo il team Alpacode. Per consegnare le email del programma usiamo <strong>Amazon Web Services (SES)</strong>, che agisce come fornitore del servizio. Non vendiamo né cediamo i dati a terzi per fini commerciali.</p>",
+        body: "<p>Solo il team Alpacode. Per consegnare le email del programma usiamo <strong>Amazon Web Services (SES)</strong>, che agisce come fornitore del servizio. Non vendiamo né cediamo i dati a terzi per fini commerciali.</p><p>Amazon ha sede negli Stati Uniti e può trattare dati lì: in quel caso il trasferimento si appoggia alle garanzie del GDPR, cioè una decisione di adeguatezza o le clausole contrattuali tipo della Commissione europea.</p>",
       },
       {
         h: "I tuoi diritti",
@@ -70,7 +69,7 @@ export const privacy: Record<Lang, ProgramPrivacy> = {
     h1Line1: "Privacy",
     h1Line2: "notice.",
     lede: "What data we collect when you refer someone or write to us from an invite, why, and for how long. Plain language.",
-    updated: "Last updated · 10.2026",
+    updated: "Last updated · 12.2026",
     sections: [
       {
         h: "Data controller",
@@ -94,7 +93,7 @@ export const privacy: Record<Lang, ProgramPrivacy> = {
       },
       {
         h: "Who sees it",
-        body: "<p>Only the Alpacode team. To deliver the program's emails we use <strong>Amazon Web Services (SES)</strong>, acting as a service provider. We don't sell or hand over data to third parties for marketing.</p>",
+        body: "<p>Only the Alpacode team. To deliver the program's emails we use <strong>Amazon Web Services (SES)</strong>, acting as a service provider. We don't sell or hand over data to third parties for marketing.</p><p>Amazon is based in the United States and may process data there: in that case the transfer relies on the GDPR's safeguards, meaning an adequacy decision or the European Commission's standard contractual clauses.</p>",
       },
       {
         h: "Your rights",

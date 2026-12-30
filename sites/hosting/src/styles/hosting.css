@@ -841,6 +841,9 @@ a {
   font-weight: 700;
   font-size: 15px;
 }
+.hs-rack-terms a {
+  color: inherit;
+}
 
 /* The two steps: the plan, and the plan with the changes. */
 .hs-rungs,
