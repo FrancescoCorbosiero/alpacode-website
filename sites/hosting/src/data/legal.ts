@@ -46,7 +46,7 @@ export const LEGAL: Record<"privacy" | "cookie", LegalDoc> = {
       },
       {
         h: "Chi ci aiuta",
-        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito. I fornitori che servono al tuo hosting sono elencati nel riepilogo di attivazione.</p><p>Se ci scrivi su <strong>WhatsApp</strong>, il messaggio passa anche da Meta, secondo la sua informativa.</p><p>Alcuni di questi fornitori hanno sede negli Stati Uniti o possono trattare dati lì: in quel caso il trasferimento si appoggia alle garanzie del GDPR, cioè una decisione di adeguatezza o le clausole contrattuali tipo della Commissione europea.</p>",
+        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito e ne misura visite e velocità, in forma aggregata e senza cookie. I fornitori che servono al tuo hosting sono elencati nel riepilogo di attivazione.</p><p>Se ci scrivi su <strong>WhatsApp</strong>, il messaggio passa anche da Meta, secondo la sua informativa.</p><p>Alcuni di questi fornitori hanno sede negli Stati Uniti o possono trattare dati lì: in quel caso il trasferimento si appoggia alle garanzie del GDPR, cioè una decisione di adeguatezza o le clausole contrattuali tipo della Commissione europea.</p>",
       },
       { h: "Cookie", body: '<p>I dettagli nella <a href="/cookie/">Cookie policy</a>.</p>' },
       {
@@ -66,7 +66,7 @@ export const LEGAL: Record<"privacy" | "cookie", LegalDoc> = {
       },
       {
         h: "Statistiche, senza cookie",
-        body: "<p>Contiamo le visite, e quante diventano una richiesta, con <strong>Umami Cloud</strong> (cloud.umami.is): nessun cookie, dati in forma aggregata, nessun incrocio con altri siti.</p>",
+        body: "<p>Contiamo le visite, e quante diventano una richiesta, con <strong>Umami Cloud</strong> (cloud.umami.is): nessun cookie, dati in forma aggregata, nessun incrocio con altri siti. <strong>Cloudflare</strong>, che distribuisce e protegge il sito, misura visite e velocità in forma aggregata, senza cookie.</p>",
       },
       {
         h: "Prenotazioni",
