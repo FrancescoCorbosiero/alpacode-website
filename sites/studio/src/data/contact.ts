@@ -4,7 +4,7 @@
    (components/Buy.astro) picks the topic and names the offer.
    ============================================================ */
 import { PACKAGES } from "./packages";
-import { GUIDE_OFFERS, COURSE, PRODUCTS } from "./products";
+import { GUIDE_LIVE, GUIDE_OFFERS, COURSE, PRODUCTS } from "./products";
 import { VERSIONS } from "./trades";
 
 export const TOPICS = [
@@ -23,7 +23,7 @@ export const TOPICS = [
 export const OFFERS: Record<string, { name: string; topic: "pacchetto" | "prodotto" | "sito" }> = Object.fromEntries([
   ...PACKAGES.map((p) => [p.id, { name: p.name, topic: "pacchetto" as const }]),
   ...VERSIONS.map((v) => [v.id, { name: v.name, topic: "sito" as const }]),
-  ...GUIDE_OFFERS.map((o) => [o.id, { name: o.id === "guida" ? "Guida Sito Vetrina" : "Guida Sito Vetrina + Modulo Marketing", topic: "prodotto" as const }]),
+  ...(GUIDE_LIVE ? GUIDE_OFFERS : []).map((o) => [o.id, { name: o.id === "guida" ? "Guida Sito Vetrina" : "Guida Sito Vetrina + Modulo Marketing", topic: "prodotto" as const }]),
   ["corso", { name: `Crash course «${COURSE.name}»`, topic: "prodotto" as const }],
   ...PRODUCTS.map((p) => [p.slug, { name: p.name, topic: "prodotto" as const }]),
 ]);

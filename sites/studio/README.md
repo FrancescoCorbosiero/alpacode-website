@@ -29,7 +29,7 @@ npm run studio:start    # node sites/studio/dist/server/entry.mjs
 | `/servizi/` | strategy first, then the three verbs — farsi vedere (social, formats), farsi ricordare (brand, positioning), farsi scegliere (UX, campaigns, SEO) — the method, the questions |
 | `/pacchetti/` | the site (Sito Pronto, E-commerce Starter) and the marketing (Social Start, Social ogni mese, Brand Kit, Landing & ADV) |
 | `/per/`, `/per/<slug>/` | the site made for a trade, a yearly service: a page per trade, with the form in it. The house has its own page per trade, for the bespoke site (`/offerta/<slug>`) |
-| `/prodotti/` | the do-it-yourself products: `/prodotti/guida-sito-vetrina/` (22 € + the marketing module, 48 €), `/prodotti/ai-al-lavoro/` (the crash course) |
+| `/prodotti/` | the do-it-yourself products: `/prodotti/ai-al-lavoro/` (the crash course). The guide is set aside: its address redirects to `/pacchetti/` |
 | `/contatti/` | the form (a link can choose the offer: `?pacchetto=<id>`, `?prodotto=<id>`), the call, email, WhatsApp |
 | `/grazie/` | where a payment provider brings the buyer back (`noindex`) |
 | `/recesso/` | the withdrawal function for consumers (art. 54-bis, Codice del consumo): fill, confirm, a receipt by email; recorded in `ORDERS_LEDGER` |
@@ -101,6 +101,16 @@ Putting a product on sale:
 
 With Stripe alone the seller is Alpacode: invoices and VAT are ours.
 Lemon Squeezy was removed: it closes on 31 March 2027.
+
+### The guide, set aside
+
+The owner put the guide on hold on 30 December 2026. Its copy, page,
+share card and delivery are all still here. To bring it back:
+`GUIDE_LIVE = true` in `products.ts`, delete the redirect
+`src/pages/prodotti/guida-sito-vetrina.ts` and take the underscore off
+`_guida-sito-vetrina.astro` next to it; then the mentions edited by hand: the share card
+`og-studio-prodotti` (`tools/og/studio.mjs`), the terms of sale, the
+trades' questions, and alpacode.it's `courses.ts` and `faq.ts`.
 
 ## Ads, consent, analytics
 

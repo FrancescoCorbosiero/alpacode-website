@@ -20,7 +20,7 @@ const head = PAGES.prodotti;
   jsonld={[organization(), breadcrumbs([{ name: "Prodotti", path: "/prodotti/" }])]}
 >
   <Hero head={head}>
-    <a class="fx-btn" href="#prodotti">Guarda i prodotti <span aria-hidden="true">↓</span></a>
+    <a class="fx-btn" href="#prodotti">{PRODUCTS.length > 1 ? "Guarda i prodotti" : "Guarda il corso"} <span aria-hidden="true">↓</span></a>
   </Hero>
 
   <section class="fx-section" id="prodotti">

@@ -154,7 +154,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "Quanto costano i corsi?",
-          a: "Dipende dal percorso e dal formato: ti mandiamo il programma e la proposta su richiesta. Le guide e i corsi brevi da fare da sé si comprano su Alpacode Studio.",
+          a: "Dipende dal percorso e dal formato: ti mandiamo il programma e la proposta su richiesta. Il corso breve sull'AI per chi ha la partita IVA è su Alpacode Studio.",
         },
       ],
     },
@@ -264,7 +264,7 @@ const OWN: Record<Lang, Record<"costi" | "metodo" | "dopo" | "formazione" | "stu
         },
         {
           q: "How much do the courses cost?",
-          a: "It depends on the track and the format: we send you the programme and a proposal on request. The do-it-yourself guides and short courses are sold on Alpacode Studio, in Italian.",
+          a: "It depends on the track and the format: we send you the programme and a proposal on request. The short course on AI for freelancers is on Alpacode Studio, in Italian.",
         },
       ],
     },

@@ -75,6 +75,11 @@ export interface Product {
 
 /* ---------- The site guide ---------- */
 
+/** Off since 30 December 2026: the owner isn't convinced by the guide
+ *  "for now". Everything about it stays here, unseen; how to bring it
+ *  back: README, "The guide, set aside". */
+export const GUIDE_LIVE: boolean = false;
+
 export const GUIDE = {
   name: "Guida Sito Vetrina",
   price: 22,
@@ -182,15 +187,17 @@ export const COURSE_QA: Qa[] = [
 
 /* ---------- The index ---------- */
 
+const GUIDE_PRODUCT: Product = {
+  slug: "guida-sito-vetrina",
+  name: GUIDE.name,
+  kind: "Guida · fai da te",
+  line: "Il tuo sito vetrina, fatto da te con l'AI: dalla prima pagina al sito online. Con il modulo Marketing, anche i clienti che lo trovano.",
+  from: GUIDE.price,
+  accent: "#d4ff3a",
+};
+
 export const PRODUCTS: Product[] = [
-  {
-    slug: "guida-sito-vetrina",
-    name: GUIDE.name,
-    kind: "Guida · fai da te",
-    line: "Il tuo sito vetrina, fatto da te con l'AI: dalla prima pagina al sito online. Con il modulo Marketing, anche i clienti che lo trovano.",
-    from: GUIDE.price,
-    accent: "#d4ff3a",
-  },
+  ...(GUIDE_LIVE ? [GUIDE_PRODUCT] : []),
   {
     slug: "ai-al-lavoro",
     name: `Crash course «${COURSE.name}»`,
@@ -203,4 +210,4 @@ export const PRODUCTS: Product[] = [
 
 /** True once at least one product can be bought here: until then the
  *  pages say "write to us", not "you buy it here". */
-export const ON_SALE: boolean = [...GUIDE_OFFERS, COURSE].some((o) => o.checkout !== null);
+export const ON_SALE: boolean = [...(GUIDE_LIVE ? GUIDE_OFFERS : []), COURSE].some((o) => o.checkout !== null);
