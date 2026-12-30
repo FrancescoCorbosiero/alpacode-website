@@ -53,6 +53,11 @@ Dalla chat del 30 dicembre:
 - **I testi legali**: «le condizioni più generali e "safe" possibili»,
   curate ma senza che diventino «un intralcio ai veri obiettivi». Niente
   attese per la burocrazia.
+- **I termini delle condizioni di Hosting** («le condizioni vanno bene»):
+  sospensione 15 giorni dopo il sollecito, preavviso di 30 giorni se
+  cambia il canone e di 60 se smettiamo noi, dati tenuti 30 giorni dopo
+  la fine, responsabilità fino a 12 mesi di canone.
+- **I dati legali**: PEC e REA sono in `shared/data/business.ts`.
 
 Dalla chat del 29 dicembre:
 
@@ -231,12 +236,11 @@ Decise da Claude, non confermate.
   il mega menu a quattro colonne, la colonna del footer «Marketing e
   hosting». La fascia in home dopo «Cosa facciamo», senza prezzo e
   senza monospazio (la casa l'ha ritirato).
-- **I termini delle condizioni** (30 dicembre): canone anticipato di mese
-  in mese, sospensione 15 giorni dopo il sollecito, 30 giorni di preavviso
-  se cambiano canone o condizioni, 60 se smettiamo noi, dati tenuti 30
-  giorni dopo la fine, 15 giorni per un fornitore nuovo, responsabilità
-  fino a 12 mesi di canone, un dominio nel piano. Nessuna promessa su
-  uptime, frequenza dei backup, copie fuori dal server o luogo dei server.
+- **Nelle condizioni** (30 dicembre), i dettagli che il proprietario non
+  ha visto uno per uno: canone anticipato di mese in mese, un dominio nel
+  piano, 15 giorni di preavviso per un fornitore nuovo. Nessuna promessa
+  su uptime, frequenza dei backup, copie fuori dal server o luogo dei
+  server.
 
 **La pagina per social media manager** (7 dicembre)
 - **«Tariffa fissa» sulla casa.** Il brief la chiede come prima
@@ -540,9 +544,9 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   collaborazione). `up --build` ricrea il container e quei log si
   perdono: salvali prima. Dopo il deploy, prova a generare un link da
   `/voucher/` con il riempimento automatico.
-- **I dati legali mancanti** per il footer e le condizioni di Hosting
-  (con un consumatore l'indirizzo è obbligatorio): sede legale, REA, PEC
-  (`shared/data/business.ts`, `legal`).
+- **La sede legale** per i footer e le condizioni di Hosting (con un
+  consumatore l'indirizzo è obbligatorio): Via Galvani, 18; mancano CAP e
+  comune (`shared/data/business.ts`, `registeredOffice`).
 - **La rete per i lavori**: per leggere i siti e scattare le schermate a
   pagina intera (`npm run work-pull`) l'ambiente deve poter raggiungere
   resellpiacenza.shop, transferluxurydriverncc.it, cesanaassicuratori.it,
