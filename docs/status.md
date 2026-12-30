@@ -63,7 +63,7 @@ Dalla chat del 30 dicembre:
   sospensione 15 giorni dopo il sollecito, preavviso di 30 giorni se
   cambia il canone e di 60 se smettiamo noi, dati tenuti 30 giorni dopo
   la fine, responsabilità fino a 12 mesi di canone.
-- **I dati legali**: PEC e REA sono in `shared/data/business.ts`.
+- **I dati legali**: sede, PEC e REA sono in `shared/data/business.ts`.
 
 Dalla chat del 29 dicembre:
 
@@ -549,9 +549,6 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   collaborazione). `up --build` ricrea il container e quei log si
   perdono: salvali prima. Dopo il deploy, prova a generare un link da
   `/voucher/` con il riempimento automatico.
-- **La sede legale** per i footer e le condizioni di Hosting (con un
-  consumatore l'indirizzo è obbligatorio): Via Galvani, 18; mancano CAP e
-  comune (`shared/data/business.ts`, `registeredOffice`).
 - **La rete per i lavori**: per leggere i siti e scattare le schermate a
   pagina intera (`npm run work-pull`) l'ambiente deve poter raggiungere
   resellpiacenza.shop, transferluxurydriverncc.it, cesanaassicuratori.it,
