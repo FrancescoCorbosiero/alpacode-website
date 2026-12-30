@@ -82,6 +82,9 @@ is check, build and looking at the pages (below).
   owner's "URL -> keywords" lines); screenshots in
   `assets/work/<id>.png` or `.webp`, one per id (`<id>-full.jpg`: the
   whole page, scrolled inside the case page's frame).
+- `data/cases/` — the long case studies, one file per project
+  (`types.ts` says what goes in), laid out by `components/cases/CaseStory.astro`
+  on `/lavori/<id>/`; results only from the owner.
 - `components/` — `Layout.astro` (head, header, footer), `landing/` (the
   landing kit and its views; `ServiceLanding.astro` and `machines/`, the
   service pages), `voucher/` (the referral program),

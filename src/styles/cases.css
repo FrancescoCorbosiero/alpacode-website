@@ -1,0 +1,520 @@
+/* ============================================================
+   The case studies (/lavori/<id>/, CaseStory.astro). Laid out complete
+   here; the journey switches to its stage on [data-scene-live], set by
+   its script (engine/effects/journey.ts).
+   ============================================================ */
+.cst h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.cst h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ---------- The statement, and where it started ---------- */
+.cst-open {
+  padding: 56px 0 140px;
+}
+.cst-statement {
+  max-width: 21ch;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 6vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.cst-before {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: clamp(80px, 11vw, 160px);
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+.cst-before .label {
+  grid-column: 1 / span 3;
+  align-self: start;
+}
+.cst-before h2 {
+  grid-column: 4 / -1;
+}
+.cst-before > p:last-child {
+  grid-column: 4 / span 6;
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+
+/* ---------- The phone ---------- */
+.cst-phone {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border: 1px solid rgba(240, 243, 249, 0.3);
+  outline: 7px solid #05070b;
+  background: #05070b;
+  overflow: hidden;
+}
+.cst-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- The journey ---------- */
+.cst-journey {
+  background: #0b0e14;
+  color: #f0f3f9;
+}
+.cst-journey .label--on-ink,
+.cst-after .label--on-ink {
+  color: #f0f3f9;
+}
+.cst-journey-head {
+  display: grid;
+  gap: 24px;
+  padding-top: clamp(80px, 10vw, 150px);
+  padding-bottom: 56px;
+}
+.cst-journey-head h2 {
+  max-width: 16ch;
+  font-size: clamp(38px, 6.6vw, 104px);
+  line-height: 0.96;
+}
+.cst-journey-head > p:last-child {
+  max-width: 48ch;
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: rgba(240, 243, 249, 0.72);
+}
+.cst-stage {
+  position: relative;
+  padding-bottom: 96px;
+}
+.cst-stage > .wrap-wide {
+  position: relative;
+}
+.cst-light,
+.cst-line {
+  display: none;
+}
+.cst-stops {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 40px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cst-stop {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 28px;
+}
+.cst-stop-no {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-size: 20px;
+  color: #8fb0f5;
+}
+.cst-stop h3 {
+  font-size: 24px;
+  line-height: 1.08;
+}
+.cst-stop-text p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(240, 243, 249, 0.74);
+}
+@media (max-width: 900px) {
+  .cst-stops {
+    grid-template-columns: 1fr;
+    gap: 72px;
+  }
+  .cst-stop .cst-phone {
+    width: min(72%, 300px);
+  }
+}
+
+/* The stage: one phone, the texts beside it, the line at its foot. */
+.cst-ride[data-scene-live] .cst-stage {
+  padding: 0;
+}
+.cst-ride[data-scene-live] .cst-stage > .wrap-wide {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: 40px;
+  padding-bottom: 34px;
+}
+.cst-ride[data-scene-live] .cst-stops {
+  display: block;
+  position: relative;
+  min-height: 0;
+}
+.cst-ride[data-scene-live] .cst-stop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+.cst-ride[data-scene-live] .cst-stop-no {
+  display: none;
+}
+.cst-ride[data-scene-live] .cst-stop h3 {
+  max-width: 13ch;
+  font-size: clamp(36px, 5vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.cst-ride[data-scene-live] .cst-stop-text p {
+  max-width: 40ch;
+  margin-top: 26px;
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+.cst-ride[data-scene-live] .cst-phone {
+  justify-self: center;
+  height: min(100%, 720px);
+}
+/* One phone on stage: the later stops only bring their screen. */
+.cst-ride[data-scene-live] .cst-stop + .cst-stop .cst-phone {
+  border-color: transparent;
+  outline-color: transparent;
+  background: none;
+}
+.cst-ride[data-scene-live] .cst-light {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(48vmax 40vmax at calc(8% + var(--ride, 0) * 84%) 100%, rgba(59, 114, 233, 0.5), transparent 70%);
+}
+.cst-ride[data-scene-live] .cst-line {
+  display: block;
+  position: relative;
+  height: 2px;
+  /* Clear of the page's floating buttons, bottom right. */
+  margin: 44px max(0px, 92px - max(0px, (100vw - 1480px) / 2)) 34px 0;
+  background: rgba(240, 243, 249, 0.2);
+}
+.cst-line-fill {
+  position: absolute;
+  inset: 0;
+  background: #f0f3f9;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--ride, 0));
+}
+.cst-line-stop {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  margin-left: calc(var(--at) * -12px);
+  border: 2px solid rgba(240, 243, 249, 0.5);
+  background: #0b0e14;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.cst-line-stop.is-reached {
+  border-color: #f0f3f9;
+  background: #f0f3f9;
+}
+.cst-line-stop b {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(240, 243, 249, 0.62);
+  transition: color 0.3s;
+}
+.cst-line-stop.is-reached b {
+  color: #f0f3f9;
+}
+.cst-line-stop:last-of-type b {
+  left: auto;
+  right: 0;
+}
+/* The car: a square on its rail, its headlight ahead of it. */
+.cst-car {
+  position: absolute;
+  left: calc(var(--ride, 0) * 100%);
+  top: -9px;
+  width: 34px;
+  height: 20px;
+  margin-left: calc(var(--ride, 0) * -34px);
+  background: var(--blue);
+}
+.cst-car::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: -22px;
+  width: 190px;
+  height: 64px;
+  background: linear-gradient(90deg, rgba(214, 228, 255, 0.65), transparent);
+  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
+  opacity: calc(1 - var(--ride, 0) * var(--ride, 0));
+}
+@media (max-width: 900px) {
+  .cst-ride[data-scene-live] .cst-stage > .wrap-wide {
+    padding-top: 76px;
+    padding-bottom: 18px;
+  }
+  .cst-ride[data-scene-live] .cst-stop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 186px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+  .cst-ride[data-scene-live] .cst-stop h3 {
+    max-width: none;
+    font-size: clamp(25px, 7vw, 40px);
+  }
+  .cst-ride[data-scene-live] .cst-stop-text p {
+    margin-top: 12px;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .cst-ride[data-scene-live] .cst-phone {
+    aspect-ratio: auto;
+    width: min(76%, 320px);
+    height: 100%;
+  }
+  .cst-ride[data-scene-live] .cst-line {
+    margin: 26px 58px 30px 0;
+  }
+  .cst-car::after {
+    width: 90px;
+  }
+  .cst-line-stop b {
+    font-size: 13px;
+  }
+  .cst-line-stop:not(:first-of-type):not(:last-of-type) b {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Three phones ---------- */
+.cst-trio {
+  padding: clamp(96px, 11vw, 170px) 0;
+}
+.cst-trio-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+}
+.cst-trio-text p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+.cst-fan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  justify-content: space-between;
+  gap: 24px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cst-fan li {
+  display: grid;
+  gap: 18px;
+}
+.cst-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  background: var(--glass-strong);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cst-search::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+}
+.cst-fan .cst-phone {
+  border-color: #05070b;
+}
+.cst-fan-label {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+/* ---------- The closer looks ---------- */
+.cst-details {
+  padding-bottom: clamp(88px, 10vw, 150px);
+}
+.cst-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+  margin-bottom: clamp(64px, 8vw, 120px);
+}
+.cst-detail:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+}
+.cst-detail:nth-of-type(even) .cst-detail-text {
+  order: -1;
+}
+.cst-detail h3 {
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.02;
+}
+.cst-detail p {
+  max-width: 44ch;
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+.cst-inside {
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+.cst-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin: 36px 0 0;
+}
+.cst-counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.cst-counts dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(64px, 9vw, 144px);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+.cst-counts dt {
+  max-width: 18ch;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--mute-2);
+}
+
+/* ---------- Where it got to ---------- */
+.cst-after {
+  padding: clamp(88px, 10vw, 150px) 0;
+  background: var(--blue-fill);
+  color: #fff;
+  --kicker-strut: #fff;
+}
+.cst-shift {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 26px);
+  margin: 36px 0 0;
+  font-family: var(--display);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+.cst-shift s {
+  justify-self: start;
+  font-size: clamp(32px, 4.6vw, 72px);
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration-thickness: 0.08em;
+}
+.cst-shift strong {
+  font-weight: 400;
+  font-size: clamp(58px, 13vw, 210px);
+}
+.cst-after-text {
+  max-width: 34ch;
+  margin: 36px 0 0;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- For the reader ---------- */
+.cst-lesson {
+  padding: clamp(88px, 10vw, 150px) 0;
+}
+.cst-lesson h2 {
+  max-width: 18ch;
+  margin-top: 24px;
+}
+.cst-lesson p:not(.label) {
+  max-width: 56ch;
+  margin: 26px 0 32px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+
+@media (max-width: 900px) {
+  .cst-open {
+    padding: 24px 0 96px;
+  }
+  .cst-before .label,
+  .cst-before h2,
+  .cst-before > p:last-child {
+    grid-column: 1 / -1;
+  }
+  .cst-trio-text,
+  .cst-detail,
+  .cst-detail:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cst-detail:nth-of-type(even) .cst-detail-text {
+    order: 0;
+  }
+  .cst-fan {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(64vw, 270px);
+    justify-content: start;
+    gap: 22px;
+    margin: 44px calc(var(--gutter) * -1) 0;
+    padding: 8px var(--gutter) 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: var(--gutter);
+  }
+  .cst-fan li {
+    scroll-snap-align: start;
+    grid-template-rows: auto 1fr auto;
+  }
+  .cst-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 24px;
+  }
+}
