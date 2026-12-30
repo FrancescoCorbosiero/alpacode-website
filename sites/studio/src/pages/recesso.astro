@@ -1,0 +1,66 @@
+---
+/* The withdrawal function for consumers (art. 54-bis, Codice del
+   consumo): say who you are and what you bought, check it, confirm.
+   It posts to /api/recesso (lib/withdraw.ts), which emails the receipt.
+   The buyer's email links here with the order filled in (?ordine=). */
+import Studio from "../layouts/Studio.astro";
+import { business } from "../data/site";
+---
+
+<Studio title="Recedere dal contratto — Alpacode Studio" description="Il recesso da un acquisto fatto su studio.alpacode.it: compili, confermi, ricevi la ricevuta per email.">
+  <section class="fx-hero fx-hero--solo" data-hero>
+    <div class="fx-wrap">
+      <span class="fx-sticker" data-intro style="--i:0">Recesso</span>
+      <h1 class="fx-hook" data-intro style="--i:1">Recedere dal contratto qui.</h1>
+      <p class="fx-lede" data-intro style="--i:2">
+        Hai comprato qualcosa su questo sito e ci hai ripensato? Compila, controlla e conferma: la ricevuta ti arriva per email.
+        Quando il recesso si applica è scritto nelle <a class="fx-link" href="/condizioni-di-vendita/">condizioni di vendita</a>.
+      </p>
+    </div>
+  </section>
+  <section class="fx-section" style="padding-top:0">
+    <div class="fx-wrap">
+      <form class="fx-form" data-withdraw novalidate>
+        <div data-step="fill">
+          <div class="fx-form-row">
+            <label class="fx-field">
+              <span>Nome e cognome</span>
+              <input name="name" autocomplete="name" required maxlength="120" />
+            </label>
+            <label class="fx-field">
+              <span>Email <small>quella dell'acquisto: lì arriva la ricevuta</small></span>
+              <input name="email" type="email" autocomplete="email" required maxlength="200" />
+            </label>
+          </div>
+          <label class="fx-field">
+            <span>Cosa hai comprato <small>il prodotto e la data, o il numero d'ordine</small></span>
+            <input name="order" required maxlength="200" />
+          </label>
+          <div class="fx-form-act">
+            <button class="fx-btn" type="submit">Continua <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div data-step="confirm" tabindex="-1" hidden>
+          <p class="fx-withdraw-text" data-statement></p>
+          <div class="fx-form-act">
+            <button class="fx-btn" type="submit" data-confirm>Conferma recesso</button>
+            <button class="fx-btn fx-btn--ghost" type="button" data-back>Modifica</button>
+          </div>
+        </div>
+        <p class="fx-form-status" data-status role="status" aria-live="polite"></p>
+        <noscript>
+          <p class="fx-form-status">Il modulo ha bisogno di JavaScript: scrivici a <a href={`mailto:${business.email}`}>{business.email}</a>, vale lo stesso.</p>
+        </noscript>
+      </form>
+      <div class="fx-form-done" data-done hidden tabindex="-1">
+        <span class="fx-sticker">Ricevuto</span>
+        <h3>Il tuo recesso è arrivato.</h3>
+        <p>Registrato il <b data-when></b>. La ricevuta ti arriva per email: se non la vedi, guarda nello spam o scrivi a <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Studio>
+
+<script>
+  import "../lib/withdraw";
+</script>

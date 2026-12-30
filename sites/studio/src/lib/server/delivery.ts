@@ -101,6 +101,8 @@ interface DeliveryInput {
   origin: string;
   /** The buyer ticked the terms of sale at the payment. */
   terms: boolean;
+  /** For the link to the withdrawal page. */
+  order: string;
 }
 
 /** The buyer's email, in the studio's look (as shared/server/reply.ts). */
@@ -115,6 +117,7 @@ export function deliveryMail(d: DeliveryInput): Mail {
   const terms = d.terms
     ? "Al pagamento hai accettato le condizioni di vendita, compresa la consegna immediata: una volta iniziato il download il diritto di recesso non si applica più."
     : "Valgono le condizioni di vendita.";
+  const outUrl = `${d.origin}/recesso/?${new URLSearchParams({ ordine: d.order })}`;
   const legal = `Alpacode Studio è un marchio di ${business.name} · ${business.locations} · P.IVA ${business.vat}`;
 
   const buttons = d.links
@@ -149,7 +152,7 @@ ${buttons}</td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
 <tr><td style="padding:18px 32px 0;font:400 12px/1.6 ${TEXT};color:${MUTE}">
-${esc(terms)} <a href="${esc(termsUrl)}" style="color:${MUTE}">Condizioni di vendita</a><br>
+${esc(terms)} <a href="${esc(termsUrl)}" style="color:${MUTE}">Condizioni di vendita</a> · <a href="${esc(outUrl)}" style="color:${MUTE}">Recedere dal contratto qui</a><br>
 ${esc(legal)}</td></tr>
 </table>
 </td></tr>
@@ -170,6 +173,7 @@ ${esc(legal)}</td></tr>
     "",
     "—",
     `${terms} ${termsUrl}`,
+    `Recedere dal contratto qui: ${outUrl}`,
     legal,
   ].join("\n");
 

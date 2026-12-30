@@ -2,8 +2,7 @@
    The studio's legal pages, written to match what the site does
    today (a contact form, cookieless statistics, purchases through a
    payment provider, ad pixels only if consented): change the site,
-   change them. Before the first online checkout: the digital
-   withdrawal function (docs/status.md, «Decisioni aperte»). The
+   change them. Withdrawing from a purchase is /recesso/. The
    site terms are the house's (alpacode.it/termini), same company.
    Bodies are rendered with set:html.
    ============================================================ */
@@ -33,7 +32,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       { h: "Titolare del trattamento", body: controller },
       {
         h: "Quali dati raccogliamo",
-        body: "<p>Quelli che ci dai tu: nel modulo di contatto (nome, email, telefono se vuoi, cosa ti serve, il messaggio) e quando prenoti una call. Quando compri un prodotto, i dati dell'acquisto li raccoglie il fornitore del pagamento (vedi sotto): a noi arrivano nome, email, prodotto e importo, per consegnarti quello che hai comprato e per la fatturazione.</p><p>Nome ed email servono per risponderti, il resto è facoltativo. Non prendiamo decisioni automatizzate su di te e non vendiamo i tuoi dati.</p><p>Come ogni sito, i server e Cloudflare trattano anche dati tecnici, come l'indirizzo IP, per far arrivare le pagine e fermare gli abusi.</p>",
+        body: "<p>Quelli che ci dai tu: nel modulo di contatto (nome, email, telefono se vuoi, cosa ti serve, il messaggio), quando prenoti una call e quando recedi da un acquisto (nome, email, cosa hai comprato). Quando compri un prodotto, i dati dell'acquisto li raccoglie il fornitore del pagamento (vedi sotto): a noi arrivano nome, email, prodotto e importo, per consegnarti quello che hai comprato e per la fatturazione.</p><p>Nome ed email servono per risponderti, il resto è facoltativo. Non prendiamo decisioni automatizzate su di te e non vendiamo i tuoi dati.</p><p>Come ogni sito, i server e Cloudflare trattano anche dati tecnici, come l'indirizzo IP, per far arrivare le pagine e fermare gli abusi.</p>",
       },
       {
         h: "Perché, e su che base",
@@ -101,7 +100,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Recesso",
-        body: "<p>Se sei un consumatore hai 14 giorni dall'acquisto per ripensarci, senza dare spiegazioni: scrivici con il tuo nome e il prodotto, e ti rimborsiamo entro 14 giorni. Per i contenuti digitali, il diritto di recesso non si applica una volta iniziato il download o l'accesso, se al momento dell'acquisto hai dato il tuo consenso e accettato di perderlo (art. 59, lett. o, Codice del Consumo). È quello che fai accettando queste condizioni al pagamento: chiedi la consegna immediata, e sai che dal download il recesso non c'è più. Se il prodotto non funziona o non corrisponde alla descrizione, scrivici: lo sistemiamo o ti rimborsiamo.</p>",
+        body: "<p>Se sei un consumatore hai 14 giorni dall'acquisto per ripensarci, senza dare spiegazioni: usa la pagina <a href=\"/recesso/\">Recedere dal contratto qui</a>, sempre in fondo al sito, o scrivici, e ti rimborsiamo entro 14 giorni. Per i contenuti digitali, il diritto di recesso non si applica una volta iniziato il download o l'accesso, se al momento dell'acquisto hai dato il tuo consenso e accettato di perderlo (art. 59, lett. o, Codice del Consumo). È quello che fai accettando queste condizioni al pagamento: chiedi la consegna immediata, e sai che dal download il recesso non c'è più. Se il prodotto non funziona o non corrisponde alla descrizione, scrivici: lo sistemiamo o ti rimborsiamo.</p>",
       },
       {
         h: "Corsi con un servizio incluso",

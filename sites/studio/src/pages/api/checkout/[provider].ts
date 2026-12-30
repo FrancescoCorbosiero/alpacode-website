@@ -171,7 +171,7 @@ async function deliver(order: Order, origin: string): Promise<string[]> {
   const lost = await missing(d);
   if (lost.length) return [`Consegna: DA FARE A MANO, sul server manca ${lost.join(", ")}. Caricalo, poi manda i link qui sotto`, ...list];
   if (!isEmail(order.email)) return ["Consegna: DA FARE A MANO, manca l'email del cliente", ...list];
-  const sent = await sendOrQueue(deliveryMail({ to: order.email, name: order.name, product: d.files.map((f) => f.name).join(" + "), links, origin, terms }));
+  const sent = await sendOrQueue(deliveryMail({ to: order.email, name: order.name, product: d.files.map((f) => f.name).join(" + "), links, origin, terms, order: order.id }));
   const how = {
     sent: "Consegna: email con i link inviata al cliente",
     queued: "Consegna: email in coda, riparte da sola",

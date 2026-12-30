@@ -32,6 +32,7 @@ npm run studio:start    # node sites/studio/dist/server/entry.mjs
 | `/prodotti/` | the do-it-yourself products: `/prodotti/guida-sito-vetrina/` (22 € + the marketing module, 48 €), `/prodotti/ai-al-lavoro/` (the crash course) |
 | `/contatti/` | the form (a link can choose the offer: `?pacchetto=<id>`, `?prodotto=<id>`), the call, email, WhatsApp |
 | `/grazie/` | where a payment provider brings the buyer back (`noindex`) |
+| `/recesso/` | the withdrawal function for consumers (art. 54-bis, Codice del consumo): fill, confirm, a receipt by email; recorded in `ORDERS_LEDGER` |
 | `/privacy/`, `/cookie/`, `/condizioni-di-vendita/` | drafts; the site terms are the house's |
 
 Every page: the hook that turns the worry around (`components/Turn.astro`,

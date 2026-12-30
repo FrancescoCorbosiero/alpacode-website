@@ -45,7 +45,7 @@ validare», chiedi.
 | Studio ripulito e un solo canone (terza ondata) | `sites/studio/src/styles/studio.css`, `engine/effects/type.ts`; `sites/hosting/src/data/plan.ts` (`CARE`); `src/data/service-pages/manutenzione.ts` | Fatta (29 dicembre). **Glitch dello Studio**: le descrizioni dei pacchetti in home quasi invisibili sul bianco; la parola gigante sullo sfondo tagliata di netto; le schede «In chi ti identifichi?» vuote mentre si scrivevano, e una rimasta sola; la notifica che non copriva la barra del sito sul telefono disegnato; la barra d'acquisto trasparente sopra i testi; i titoli troppo grandi sui portatili bassi. **Un solo canone**: su Hosting la manutenzione è il gradino sopra il piano. |
 | La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
 | Condizioni di Hosting e informative | `sites/hosting/src/data/terms.ts` (`/condizioni/`), `data/legal.ts` dei tre siti, `src/data/voucher/privacy.ts` | Fatte (30 dicembre). **Una pagina sola** per Hosting: il servizio, il canone, la disdetta, cosa si porta via chi va, il recesso, l'uso accettabile, le responsabilità e l'accordo sui dati dei siti ospitati (`#dati`, art. 28 GDPR). Linkata dal piano, da `/attiva/`, dal footer e dai Termini della casa. **Informative**: via la dicitura «Bozza», aggiunti i trasferimenti fuori UE, i dati tecnici, WhatsApp, la revoca; la casa non dice più insieme «consenso» e «legittimo interesse» per le statistiche. |
-| Vendere la guida con Stripe | `sites/studio/src/lib/server/delivery.ts`, `src/pages/api/scarica.ts`, `api/checkout/[provider].ts` | Pronto (30 dicembre), provato con un acquisto simulato. Pagato su Stripe, chi compra riceve un'email con il link firmato per scaricare; l'avviso allo Studio dice se la consegna è partita. **Per andare in vendita**: il file sul server, il link di pagamento, il webhook, `checkout` in `products.ts` (`sites/studio/README.md`, «Buying on the site»), e la funzione di recesso qui sotto. |
+| Vendere la guida con Stripe | `sites/studio/src/lib/server/delivery.ts`, `src/pages/api/scarica.ts`, `api/checkout/[provider].ts` | Pronto (30 dicembre), provato con un acquisto simulato. Pagato su Stripe, chi compra riceve un'email con il link firmato per scaricare; l'avviso allo Studio dice se la consegna è partita. **Per andare in vendita**: il file sul server, il link di pagamento, il webhook, `checkout` in `products.ts` (`sites/studio/README.md`, «Buying on the site»). Il recesso online è su `/recesso/`: compili, confermi, ricevuta per email con data e ora. |
 
 ## Decisioni del proprietario
 
@@ -518,11 +518,10 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
   Finché non sono decise, nessun prezzo e nessuna promessa vanno
   in pagina.
-- **Prima del primo pagamento online** (Studio o Hosting): la funzione
-  digitale di recesso per i consumatori (art. 54-bis del Codice del
-  consumo, in vigore dal 2026: «recedere dal contratto qui», conferma,
-  ricevuta per email). Oggi non si compra nulla sul sito e il recesso è
-  per email.
+- **Prima del primo pagamento online su Hosting**: la funzione digitale
+  di recesso per i consumatori (art. 54-bis del Codice del consumo). Sullo
+  Studio c'è (`/recesso/`): si riusa quella. Su Hosting oggi non si
+  compra e il recesso è per email.
 - **L'albero dei domini** (`docs/domain-tree.md`, «Le domande»): deciso
   che i pacchetti e le campagne `/offerta/*` scendono allo Studio (29
   dicembre). Restano aperti: `/social-media-manager`; foglie come percorsi o subito
