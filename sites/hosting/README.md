@@ -27,9 +27,10 @@ hosting.alpacode.it; its DNS must point at the VPS).
 
 - `src/data/` — all the copy: `home.ts` (the home, top to bottom),
   `plan.ts` (the fee and its lines), `contact.ts` (the request page),
-  `legal.ts` (privacy and cookie drafts), `site.ts` (facts, nav, doors).
+  `terms.ts` (the terms of the service, with the data agreement),
+  `legal.ts` (privacy and cookies), `site.ts` (facts, nav, doors).
 - `src/pages/` — `/` (the home), `/attiva/` (the request form),
-  `/privacy/`, `/cookie/`, `404`, `robots.txt`; `api/contact.ts` (the
+  `/condizioni/`, `/privacy/`, `/cookie/`, `404`, `robots.txt`; `api/contact.ts` (the
   only on-demand route: the same guards and sender as the house's, the
   auto-reply in this site's look, `shared/server/reply.ts`).
 - `src/engine/` — `config.ts` and `registry.ts` on the shared core
@@ -45,7 +46,7 @@ stretches every `[data-scene-live]` to its scroll length.
 ## Not built yet
 
 No checkout and no prices beyond the fee: «Attiva» is a request, the
-answer comes by email. The service's terms (contract, acceptable use,
-the data-processing agreement for the hosted sites) aren't written.
+answer comes by email, with the summary the client accepts
+(`docs/hosting.md`, «Le condizioni»).
 The lines of the plan beyond site, domain and email are assumptions
 (`docs/status.md`).

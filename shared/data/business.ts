@@ -17,17 +17,16 @@ export const business = {
   },
   founded: "2025",
   /** The legal fine print the footers carry (the company data a site
-   *  owes its visitors). What isn't confirmed yet is null and left out:
-   *  docs/status.md lists it. */
+   *  owes its visitors), as the owner gave it. A null is left out. */
   legal: {
     form: { it: "ditta individuale", en: "sole proprietorship" },
     office: { it: "Sede operativa: Monza · Milano (IT)", en: "Office: Monza · Milan (IT)" },
     /** Sede legale, the full street address. */
-    registeredOffice: null as string | null,
+    registeredOffice: "Via Galvani, 18, 20835 Muggiò (MB)" as string | null,
     /** The REA number at the Chamber of Commerce (e.g. "MB-0000000"). */
-    rea: null as string | null,
+    rea: "MB-2785925" as string | null,
     /** The certified email (PEC). */
-    pec: null as string | null,
+    pec: "fcorbosiero@pec.it" as string | null,
   },
 } as const;
 

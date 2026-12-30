@@ -21,7 +21,7 @@ const { doc } = Astro.props;
       {
         doc.sections.map((s) => (
           <>
-            <h2>{s.h}</h2>
+            <h2 id={s.id}>{s.h}</h2>
             <Fragment set:html={s.body} />
           </>
         ))
