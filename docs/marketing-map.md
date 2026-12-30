@@ -72,7 +72,7 @@ work (`Proof.astro`) lead back to alpacode.it.
 | People who know someone | `/voucher` (+ `/nuova-attivita`) | the referral program | their link |
 | People who want to be seen, remembered, chosen | studio.alpacode.it | social, brand, UX, campaigns, SEO; the packages | the form, a package |
 | People who need their site, domain and email kept online (or moved) | hosting.alpacode.it | the plan (24 € a month, said there, never on the house), the move, the domain that stays theirs | the request (`/attiva/`), a call |
-| People who want to do it themselves | studio `/prodotti` | the site guide (22 €, + marketing module 48 €), the crash course *AI al lavoro* | the checkout |
+| People who want to do it themselves | studio `/prodotti` | the crash course *AI al lavoro* (the site guide, 22 €, is set aside) | the checkout |
 
 The house's audience registry (which page speaks to whom, the "other
 doors") is `src/data/audiences.ts`; the studio's doors are
@@ -81,8 +81,8 @@ doors") is `src/data/audiences.ts`; the studio's doors are
 ## The ladder
 
 0. **Free content** — the blog (the house), the studio's social posts.
-1. **The way in** — the studio's products: the site guide (22 €), the
-   marketing module (+48 €), the crash course (price to set).
+1. **The way in** — the studio's crash course (price to set). The site
+   guide (22 €) and its marketing module are set aside for now.
 2. **The ready-made offers** — on the studio: Sito Pronto, E-commerce
    Starter, Social Start, Social ogni mese, Brand Kit, Landing & ADV, and
    the site for a trade as a yearly service, `/per/` (prices to set).

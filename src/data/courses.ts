@@ -34,7 +34,7 @@ export const learning: Record<Lang, LearningPageData> = {
     target: "Per professionisti, team aziendali, studenti.",
     statement: "Quello che impariamo lo restituiamo in corsi, guide e risorse. La conoscenza serve poco se resta chiusa.",
     courses: [
-      { lvl: "Fai da te", t: "Guide e corsi brevi", h: "Su Alpacode Studio", items: ["Il tuo sito vetrina, da solo, con l'AI", "Il modulo Marketing", "AI al lavoro, per partite IVA", "Da comprare sul sito, in digitale"], href: studioProducts, cta: "Vai allo studio" },
+      { lvl: "Fai da te", t: "AI al lavoro", h: "Su Alpacode Studio", items: ["Crash course per partite IVA", "Cosa delegare all'AI, e cosa no", "I tuoi assistenti, sul tuo mestiere", "Il tuo sito, costruito nel corso"], href: studioProducts, cta: "Vai allo studio" },
       { lvl: "Fondamenta", t: "WordPress Gutenberg", h: "24 ore · 6 settimane", items: ["Blocchi nativi & custom", "theme.json a fondo", "Full-site editing", "Performance & accessibilità", "Progetto finale guidato"] },
       { lvl: "Intermedio", t: "Front-end moderno", h: "32 ore · 8 settimane", items: ["HTML semantico, CSS moderno", "JavaScript senza framework", "Accessibilità (WCAG)", "Design systems & token", "Build & deploy"] },
       { lvl: "Intermedio", t: "WordPress + AI", h: "12 ore · 4 settimane", items: ["Automatizza la creazione di siti WordPress", "Generazione di contenuti e blocchi con l'AI", "Workflow editoriali assistiti", "Strumenti pratici già pronti", "Esempi reali e snippet"] },
@@ -54,7 +54,7 @@ export const learning: Record<Lang, LearningPageData> = {
     target: "For professionals, internal teams, students.",
     statement: "What we learn we give back as courses, guides and resources. Knowledge serves little if it stays locked away.",
     courses: [
-      { lvl: "DIY", t: "Guides and short courses", h: "On Alpacode Studio, in Italian", items: ["Your showcase site, on your own, with AI", "The marketing module", "AI at work, for freelancers", "Bought online, delivered digitally"], href: studioProducts, cta: "Go to the studio" },
+      { lvl: "DIY", t: "AI at work", h: "On Alpacode Studio, in Italian", items: ["A crash course for freelancers", "What to delegate to AI, and what not", "Your assistants, for your own trade", "Your site, built during the course"], href: studioProducts, cta: "Go to the studio" },
       { lvl: "Foundation", t: "WordPress Gutenberg", h: "24 hours · 6 weeks", items: ["Native & custom blocks", "theme.json in depth", "Full-site editing", "Performance & accessibility", "Guided final project"] },
       { lvl: "Intermediate", t: "Modern front-end", h: "32 hours · 8 weeks", items: ["Semantic HTML, modern CSS", "JavaScript without frameworks", "Accessibility (WCAG)", "Design systems & tokens", "Build & deploy"] },
       { lvl: "Intermediate", t: "WordPress + AI", h: "12 hours · 4 weeks", items: ["Automate WordPress site creation", "AI-generated content and blocks", "AI-assisted editorial workflows", "Ready-to-use practical tools", "Real examples and snippets"] },

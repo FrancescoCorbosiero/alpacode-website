@@ -1096,6 +1096,10 @@ svg {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
+/* One product alone takes the row. */
+.fx-products > :only-child {
+  grid-column: 1 / -1;
+}
 .fx-product {
   --ac: var(--volt);
   position: relative;

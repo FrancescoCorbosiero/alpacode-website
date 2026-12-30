@@ -14,7 +14,7 @@
    "gratis" only where it's true; no digs at anyone the studio
    also works with.
    ============================================================ */
-import { ON_SALE } from "./products";
+import { GUIDE_LIVE, ON_SALE } from "./products";
 import { house } from "./site";
 
 export type Turn = (string | { from: string; to: string; quiet?: boolean })[];
@@ -77,11 +77,14 @@ export const PAGES: Record<PageId, PageHead> = {
     ghost: "DA TE",
     turn: ["Fallo ", { from: "fare a qualcuno?", to: "da te." }],
     said: "Fallo fare a qualcuno? O fallo da te.",
-    lede: `Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. ${ON_SALE ? "Li compri qui, li ricevi subito." : "Dicci quale vuoi: ti scriviamo come averlo."}`,
+    lede: GUIDE_LIVE
+      ? `Guide e crash course firmati Alpacode: il metodo che usiamo con i clienti, in mano tua. ${ON_SALE ? "Li compri qui, li ricevi subito." : "Dicci quale vuoi: ti scriviamo come averlo."}`
+      : "Il crash course firmato Alpacode: il metodo che usiamo con i clienti, in mano tua. Chiedi il programma: ti scriviamo come partecipare.",
     meta: {
-      title: "Prodotti · Guide e crash course — Alpacode Studio",
-      description:
-        "La Guida Sito Vetrina (22 €) con il modulo Marketing, il crash course «AI al lavoro» per partite IVA: il metodo di Alpacode, da fare da te.",
+      title: GUIDE_LIVE ? "Prodotti · Guide e crash course — Alpacode Studio" : "Prodotti · Il crash course «AI al lavoro» — Alpacode Studio",
+      description: GUIDE_LIVE
+        ? "La Guida Sito Vetrina (22 €) con il modulo Marketing, il crash course «AI al lavoro» per partite IVA: il metodo di Alpacode, da fare da te."
+        : "Il crash course «AI al lavoro» per partite IVA: metti l'AI al lavoro sul tuo mestiere e costruisci il tuo sito durante il corso.",
       og: "/og-studio-prodotti.png",
     },
   },
@@ -144,7 +147,9 @@ export const READERS: Reader[] = [
   { id: "brand", who: "Il mio brand non lo ricorda nessuno.", what: "Brand e identità", href: "/servizi/#ricordare", accent: "#ff6b1a" },
   { id: "clienti", who: "Mi vedono, ma non mi scrivono.", what: "UX, campagne e SEO", href: "/servizi/#scegliere", accent: "#2ee6c5" },
   { id: "sito-fatto", who: "Mi serve un sito. Fatto bene, da voi.", what: "Il sito per il tuo mestiere", href: "/per/", accent: "#3ec8ff" },
-  { id: "sito", who: "Voglio il mio sito, da solo.", what: "Guida Sito Vetrina · 22 €", href: "/prodotti/guida-sito-vetrina/", accent: "#d4ff3a" },
+  ...(GUIDE_LIVE
+    ? [{ id: "sito", who: "Voglio il mio sito, da solo.", what: "Guida Sito Vetrina · 22 €", href: "/prodotti/guida-sito-vetrina/", accent: "#d4ff3a" }]
+    : []),
   { id: "ai", who: "Ho la partita IVA. E l'AI mi preoccupa.", what: "Crash course · AI al lavoro", href: "/prodotti/ai-al-lavoro/", accent: "#9d8cff" },
   {
     id: "chi-fa-siti",

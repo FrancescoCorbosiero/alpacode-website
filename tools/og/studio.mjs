@@ -45,7 +45,7 @@ export const STUDIO_CARDS = [
     sticker: "Fai da te",
     hook: ["Fallo ", { from: "fare a qualcuno?", to: "da te." }],
     ghost: "DA TE",
-    line: "Guide e crash course firmati Alpacode",
+    line: "Il crash course firmato Alpacode",
     size: 96,
   },
   {
