@@ -2,6 +2,8 @@
    Audiences — who each marketing page speaks to.
 
    The campaign pages come in groups, one per kind of reader:
+     attivita        own a business or a practice, need it online:
+                     the /offerta/* campaigns
      professionisti  work with clients of their own and would bring
                      them digital work: /partner, /social-media-manager
                      (freelance SMMs), /collabora-con-noi
@@ -16,9 +18,7 @@
 
    Alpacode Studio (sites/studio, studio.alpacode.it), the house's
    marketing compartment, speaks to some of the same people in its own
-   register, and its doors lead back here: docs/marketing-map.md. Who
-   owns a business or a practice and needs a site is its reader: the
-   pages per trade are studio.alpacode.it/per/ (shared/data/trades.ts).
+   register, and its doors lead back here: docs/marketing-map.md.
 
    The landings' "other doors" (components/landing/Portals.astro)
    and the footer read this registry, so a new landing is one entry
@@ -27,11 +27,13 @@
    ============================================================ */
 import type { Lang, Localized } from "../i18n/types";
 import { localizePath } from "../i18n/utils";
+import { CAMPAIGNS } from "./campaigns";
 import { SERVICE_PAGES, servicePath } from "./service-pages";
 
-export type AudienceId = "professionisti" | "segnalatori" | "chi-fa-siti" | "servizi";
+export type AudienceId = "attivita" | "professionisti" | "segnalatori" | "chi-fa-siti" | "servizi";
 
 export const AUDIENCES: Record<AudienceId, { label: Localized }> = {
+  attivita: { label: { it: "Per chi ha un'attività", en: "For business owners" } },
   professionisti: { label: { it: "Per chi lavora con i clienti", en: "For people with clients" } },
   segnalatori: { label: { it: "Per chi conosce qualcuno", en: "For people who know someone" } },
   "chi-fa-siti": { label: { it: "Per chi fa siti", en: "For people who build sites" } },
@@ -81,6 +83,16 @@ export const LANDINGS: LandingEntry[] = [
     accent: BLUE,
     accentOn: "#ffffff",
   },
+  ...CAMPAIGNS.map(
+    (c): LandingEntry => ({
+      slug: `offerta/${c.slug}`,
+      audience: "attivita",
+      title: c.portal,
+      for: c.audience,
+      accent: BLUE,
+      accentOn: "#ffffff",
+    }),
+  ),
   {
     slug: "partner",
     audience: "professionisti",
@@ -170,4 +182,11 @@ export function portals(slugs: string[], lang: Lang): Portal[] {
     if (!e) return [];
     return [{ href: localizePath(slug, lang), for: e.for[lang], title: e.title[lang], accent: e.accent, accentOn: e.accentOn }];
   });
+}
+
+/** The other landings of an audience group, this page left out. A page
+ *  that isn't in the registry names its group. */
+export function siblings(slug: string, audience?: AudienceId): string[] {
+  const group = LANDINGS.find((l) => l.slug === slug)?.audience ?? audience;
+  return group ? LANDINGS.filter((l) => l.audience === group && l.slug !== slug).map((l) => l.slug) : [];
 }

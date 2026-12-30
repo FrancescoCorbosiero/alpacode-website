@@ -41,7 +41,7 @@ validare», chiedi.
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
 | Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre); se è online va verificato. Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
 
-| Le offerte pronte sullo Studio (seconda ondata) | `sites/studio/src/data/trades.ts`, `packages.ts`, `pages/per/`, `engine/effects/search.ts`; `shared/data/trades.ts`; `src/pages/offerta/[slug].ts` | Fatta (29 dicembre). `/pacchetti/` ha due scaffali, il sito (Sito Pronto, E-commerce Starter) e il marketing. `/per/` e quattro pagine per mestiere (coach, liberi professionisti, cinofili, yoga) nel tono dello Studio: la domanda ribaltata, la ricerca che si scrive da sola, due versioni, il modulo con la versione già scelta e il mestiere nell'oggetto dell'email. I vecchi `/offerta/<mestiere>` rimandano lì (301, con utm e gclid); gli inglesi a `/en/servizi/siti-web/`. Sulla casa `/prodotti/` tiene i tre prodotti nostri e una porta ai pacchetti; menu, footer e FAQ aggiornati. |
+| Le offerte pronte sullo Studio (seconda ondata) | `sites/studio/src/data/trades.ts`, `packages.ts`, `pages/per/`, `engine/effects/search.ts`; `shared/data/trades.ts` | Fatta (29 dicembre). `/pacchetti/` ha due scaffali, il sito (Sito Pronto, E-commerce Starter) e il marketing. `/per/` e quattro pagine per mestiere (coach, liberi professionisti, cinofili, yoga) nel tono dello Studio: la domanda ribaltata, la ricerca che si scrive da sola, due versioni, il modulo con la versione già scelta e il mestiere nell'oggetto dell'email. Le originali sono tornate su alpacode.it il 30 dicembre. Sulla casa `/prodotti/` tiene i tre prodotti nostri e una porta ai pacchetti; menu, footer e FAQ aggiornati. |
 | Studio ripulito e un solo canone (terza ondata) | `sites/studio/src/styles/studio.css`, `engine/effects/type.ts`; `sites/hosting/src/data/plan.ts` (`CARE`); `src/data/service-pages/manutenzione.ts` | Fatta (29 dicembre). **Glitch dello Studio**: le descrizioni dei pacchetti in home quasi invisibili sul bianco; la parola gigante sullo sfondo tagliata di netto; le schede «In chi ti identifichi?» vuote mentre si scrivevano, e una rimasta sola; la notifica che non copriva la barra del sito sul telefono disegnato; la barra d'acquisto trasparente sopra i testi; i titoli troppo grandi sui portatili bassi. **Un solo canone**: su Hosting la manutenzione è il gradino sopra il piano. |
 | La base stabile (prima ondata di fix) | `shared/server/outbox.ts`, `src/lib/track.ts`, `src/lib/booking.ts`, `src/data/legal.ts` | Fatta (29 dicembre), dagli audit del sito e dei domini. **Email**: se l'invio non riesce, la richiesta resta in `data/outbox.jsonl` sul volume del sito e riparte da sola (dopo 5 minuti, poi sempre più di rado, e al primo modulo inviato); quando parte, esce dal file. Hosting ha ora il suo volume (`hosting-data`). **Conversioni**: `lead_sent` (da ogni modulo), `referral_link`, `brief_start`, `contact_channel`, `booking_open`, `booking_success` arrivano a Umami, se chi visita ha accettato le statistiche. **Cal.com** si carica solo al clic (o su `/prenota/`). **Privacy e cookie** dicono Umami Cloud e Cloudflare. **Telefono**: `/faq/`, la home e i prodotti dello Studio non escono più dallo schermo. **Studio**: niente «li compri qui» finché nessun prodotto ha un checkout (`ON_SALE`), i link a Hosting, un ordine notificato due volte si registra una volta. |
 | Condizioni di Hosting e informative | `sites/hosting/src/data/terms.ts` (`/condizioni/`), `data/legal.ts` dei tre siti, `src/data/voucher/privacy.ts` | Fatte (30 dicembre). **Una pagina sola** per Hosting: il servizio, il canone, la disdetta, cosa si porta via chi va, il recesso, l'uso accettabile, le responsabilità e l'accordo sui dati dei siti ospitati (`#dati`, art. 28 GDPR). Linkata dal piano, da `/attiva/`, dal footer e dai Termini della casa. **Informative**: via la dicitura «Bozza», aggiunti i trasferimenti fuori UE, i dati tecnici, WhatsApp, la revoca; la casa non dice più insieme «consenso» e «legittimo interesse» per le statistiche. |
@@ -67,6 +67,10 @@ Dalla chat del 30 dicembre:
 
 Dalla chat del 29 dicembre:
 
+- **Le pagine per mestiere stanno su tutti e due i siti** (30 dicembre):
+  quelle originali tornano su alpacode.it (`/offerta/<mestiere>/`, anche
+  in inglese), quelle dello Studio (`/per/<mestiere>/`) restano; copy e
+  SEO diversi, secondo la voce del sito.
 - **Le condizioni di Alpacode Hosting**: 24 € al mese,
   nessuna durata minima, disdici quando vuoi. È anche quello che si paga
   dal secondo anno per il sito fatto nel corso «AI al lavoro»
@@ -79,7 +83,7 @@ Dalla chat del 29 dicembre:
 - **Niente «IVA inclusa» sui siti**: i prezzi sono quelli finali e basta.
   La formula fiscale esatta, dove serve, la dà il commercialista.
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
-  per mestiere passano allo Studio, con i redirect; la casa tiene i
+  per mestiere passano allo Studio (il 30 dicembre le originali tornano anche sulla casa); la casa tiene i
   lavori e i progetti su misura. Costruito lo stesso giorno (vedi «Cosa
   c'è»).
 - I repo restano pubblici (già deciso: non riproporlo).
@@ -488,11 +492,18 @@ Decise da Claude, non confermate.
 
 Dalla seconda ondata (29 dicembre), scelte mie da confermare:
 
-- Le campagne inglesi non hanno una pagina sullo Studio, che è solo in
-  italiano: portano alla pagina inglese dei siti web.
-- Dalle pagine per mestiere sono uscite le statistiche e le foto di
-  Unsplash; le due versioni, i passi e le domande dicono le stesse cose
-  di prima.
+- Le pagine per mestiere, come si dividono (30 dicembre): alpacode.it
+  propone il **sito su misura**, un progetto con la proposta scritta; lo
+  Studio il **sito pronto**, un servizio annuale. Sulla casa ho riscritto
+  la proposta, i passi, le domande e i titoli per Google; grafica,
+  titoli, scene e ragioni sono gli originali. Sullo Studio ho riscritto
+  introduzioni, ragioni e descrizioni, che ripetevano la casa.
+- Le quattro foto delle pagine su alpacode.it arrivano ancora da Unsplash
+  (l'informativa privacy lo dice). Con i file in
+  `src/assets/campaigns/<mestiere>.jpg` il collegamento sparisce da solo:
+  poi va tolta la riga dall'informativa.
+- Tolto il dato «1 professionista su 2» (nessuna fonte trovata) e
+  aggiornati gli altri due con i numeri Istat.
 - Sito Pronto, E-commerce Starter e il sito annuale sono «Su richiesta».
 - «Una tantum» per i due pacchetti del sito (la manutenzione dopo è
   facoltativa); il sito per mestiere è un servizio annuale.

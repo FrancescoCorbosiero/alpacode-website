@@ -11,7 +11,7 @@ This skill is the operational checklist.
 ## 1. Place it: audience, then track
 
 - **Audience** — which group in `src/data/audiences.ts` reads it
-  (`professionisti`, `segnalatori`, `chi-fa-siti`)? A new
+  (`attivita`, `professionisti`, `segnalatori`, `chi-fa-siti`)? A new
   kind of reader is a new group with an audience-first path and a hub
   (`/per-chi-fa-siti/` is the model). One reader with two profiles is
   the profile switch, not two pages.

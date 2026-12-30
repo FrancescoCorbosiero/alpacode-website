@@ -344,7 +344,9 @@ essendo tutti siti statici questo non dovrebbe avvenire» (10 novembre).
 > offerte pronte, cioè i pacchetti e le campagne per mestiere, con i
 > redirect; la casa tiene i lavori e i progetti su misura. **Costruito** lo
 > stesso giorno: `/pacchetti/` e `/per/<mestiere>/` sullo Studio; i vecchi
-> `/offerta/<mestiere>` rimandano lì.
+> `/offerta/<mestiere>` rimandavano lì. **Dal 30 dicembre** le originali
+> sono di nuovo sulla casa, per il sito su misura: una pagina per sito,
+> con copy e SEO diversi.
 
 1. **«Lo Studio, l'hub per tutti i servizi»**: tutti i servizi che compra
    un professionista o una piccola attività — siti compresi, con il

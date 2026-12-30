@@ -53,6 +53,19 @@ nel codice.
 | `trust/proof-ads.<ext>`     | Screenshot risultati campagne |
 | `trust/proof-work.<ext>`    | Screenshot risultati progetti |
 
+## `campaigns/` — hero delle landing `/offerta/*`
+
+Un file per campagna, col nome dello slug: sostituisce l'immagine
+Unsplash hotlinkata.
+
+| File | Landing |
+|------|---------|
+| `campaigns/coach-consulenti.<ext>`     | /offerta/coach-consulenti |
+| `campaigns/liberi-professionisti.<ext>`| /offerta/liberi-professionisti |
+| `campaigns/educatori-cinofili.<ext>`   | /offerta/educatori-cinofili |
+| `campaigns/olistica-yoga.<ext>`        | /offerta/olistica-yoga |
+| `campaigns/ai.<ext>`                   | Sezione AI (condivisa da tutte) |
+
 ## `blog/` — copertine articoli
 
 Le copertine sono **generate** dalla pipeline (`npm run og`, specifiche in

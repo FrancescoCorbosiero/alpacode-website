@@ -28,7 +28,7 @@ npm run studio:start    # node sites/studio/dist/server/entry.mjs
 | `/` | the hook, the readers («In chi ti identifichi?», `READERS`: one card per reader; the last two open on alpacode.it), the three verbs, the packages, the products, the work (on alpacode.it) |
 | `/servizi/` | strategy first, then the three verbs — farsi vedere (social, formats), farsi ricordare (brand, positioning), farsi scegliere (UX, campaigns, SEO) — the method, the questions |
 | `/pacchetti/` | the site (Sito Pronto, E-commerce Starter) and the marketing (Social Start, Social ogni mese, Brand Kit, Landing & ADV) |
-| `/per/`, `/per/<slug>/` | the site made for a trade, a yearly service: a page per trade, with the form in it. The house's old `/offerta/<slug>` redirect here |
+| `/per/`, `/per/<slug>/` | the site made for a trade, a yearly service: a page per trade, with the form in it. The house has its own page per trade, for the bespoke site (`/offerta/<slug>`) |
 | `/prodotti/` | the do-it-yourself products: `/prodotti/guida-sito-vetrina/` (22 € + the marketing module, 48 €), `/prodotti/ai-al-lavoro/` (the crash course) |
 | `/contatti/` | the form (a link can choose the offer: `?pacchetto=<id>`, `?prodotto=<id>`), the call, email, WhatsApp |
 | `/grazie/` | where a payment provider brings the buyer back (`noindex`) |

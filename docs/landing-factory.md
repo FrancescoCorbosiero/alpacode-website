@@ -34,6 +34,7 @@ registry is `src/data/audiences.ts`:
 
 | Group | Who | Pages |
 | --- | --- | --- |
+| `attivita` | have a trade and want a site designed around them | `/offerta/*` |
 | `professionisti` | work with clients and would bring them digital work | `/partner`, `/social-media-manager`, `/collabora-con-noi` |
 | `segnalatori` | know someone who needs it | `/voucher`, `/voucher/nuova-attivita` |
 | `chi-fa-siti` | build sites for clients (developers, web designers) | `/per-chi-fa-siti`, `/hosting`, `/ai` |
@@ -156,7 +157,7 @@ reasons, the two versions, the steps, the questions, the form with the
 version already chosen. In the studio's register, Italian only.
 
 1. `shared/data/trades.ts`: the slug and the trade's name (IT, EN). The
-   house's footer reads it.
+   house's footer reads it, so the house needs its entry in `CAMPAIGNS` too.
 2. `sites/studio/src/data/trades.ts`: its entry in `COPY` — copy one and
    rewrite:
    - `who` — the sentence they'd say, for the card on `/per/`.
@@ -171,9 +172,14 @@ version already chosen. In the studio's register, Italian only.
 4. Verify: `npm run studio:check && npm run studio:build`, and send the
    form once: the log says the offer and the trade.
 
-The old addresses, `/offerta/<slug>`, are redirects on the house
-(`src/pages/offerta/[slug].ts`): 301 with the query kept, so ads that
-still point there keep their attribution.
+**The same trade on the house** (`/offerta/<slug>/`, IT + EN; back on
+30 December 2026): the bespoke site, on the landing kit
+(`OfferLanding.astro`), one entry in `CAMPAIGNS`
+(`src/data/campaigns.ts`), with a door to the studio's page. A new trade
+can have one page or both. When both: another offer (a project, the
+proposal in writing / a yearly service), other sentences, another search
+in the title (`sito web su misura per …` / `… con dominio e hosting`).
+Never copy a sentence across.
 
 ## Track B — Bespoke landing
 
