@@ -4,13 +4,11 @@ import { readFile } from "node:fs/promises";
 import { readEnv } from "@shared/server/env";
 import { appendLine, jsonlPath } from "@shared/server/jsonl";
 import { sendOrQueue } from "@shared/server/outbox";
-import { json } from "@shared/server/guard";
+import { isEmail, json } from "@shared/server/guard";
+import { deliverable, deliveryMail, linksFor, missing } from "../../../lib/server/delivery";
 
 /* ============================================================
    The payment providers' notifications (webhooks), one route each:
-     POST /api/checkout/lemonsqueezy  X-Signature: HMAC-SHA256 (hex)
-                                      of the body, with
-                                      LEMONSQUEEZY_WEBHOOK_SECRET
      POST /api/checkout/stripe        Stripe-Signature (t=…,v1=…),
                                       with STRIPE_WEBHOOK_SECRET
      POST /api/checkout/gumroad?key=… Gumroad's Ping has no signature:
@@ -19,8 +17,10 @@ import { json } from "@shared/server/guard";
                                       seller GUMROAD_SELLER_ID, if set)
    A verified sale is appended to ORDERS_LEDGER (one JSON per line,
    default ./data/orders.jsonl; in Docker the studio-data volume) and
-   emailed to the studio. The providers deliver the files and the
-   receipt themselves: this is the studio's own record. A provider
+   emailed to the studio. Stripe sends the receipt but no file: the
+   buyer's email with the links leaves from here
+   (lib/server/delivery.ts), and the studio's notice says whether it
+   did. Gumroad delivers the files itself. A provider
    without its secret answers 503, so the provider retries once it's
    configured instead of losing the event. The providers may deliver
    the same event twice: the second time it is answered ok and not
@@ -40,6 +40,8 @@ interface Order {
   product: string;
   amount: string;
   test: boolean;
+  /** Stripe only: what the site must deliver. */
+  sale?: { offer: string; cents: number; currency: string; terms: boolean };
 }
 
 const hmacHex = (secret: string, payload: string): string => createHmac("sha256", secret).update(payload, "utf8").digest("hex");
@@ -54,34 +56,6 @@ function same(a: string, b: string): boolean {
 const s = (v: unknown): string => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
 
 type Parsed = { order: Order | null } | Response;
-
-function lemonsqueezy(request: Request, raw: string): Parsed {
-  const secret = readEnv("LEMONSQUEEZY_WEBHOOK_SECRET");
-  if (!secret) return json({ ok: false, error: "not_configured" }, 503);
-  const sig = request.headers.get("x-signature") ?? "";
-  if (!sig || !same(hmacHex(secret, raw), sig)) return json({ ok: false, error: "bad_signature" }, 401);
-  const body = JSON.parse(raw) as {
-    meta?: { event_name?: string; test_mode?: boolean };
-    data?: { id?: string; attributes?: Record<string, unknown> };
-  };
-  const event = s(body.meta?.event_name);
-  if (event !== "order_created") return { order: null };
-  const a = body.data?.attributes ?? {};
-  const item = (a.first_order_item ?? {}) as Record<string, unknown>;
-  return {
-    order: {
-      t: new Date().toISOString(),
-      provider: "lemonsqueezy",
-      event,
-      id: s(a.identifier) || s(body.data?.id),
-      email: s(a.user_email),
-      name: s(a.user_name),
-      product: [s(item.product_name), s(item.variant_name)].filter(Boolean).join(" · "),
-      amount: s(a.total_formatted),
-      test: Boolean(body.meta?.test_mode),
-    },
-  };
-}
 
 function stripe(request: Request, raw: string): Parsed {
   const secret = readEnv("STRIPE_WEBHOOK_SECRET");
@@ -103,9 +77,14 @@ function stripe(request: Request, raw: string): Parsed {
   const expected = hmacHex(secret, `${t}.${raw}`);
   if (!v1.some((sig) => same(expected, sig))) return json({ ok: false, error: "bad_signature" }, 401);
   const evt = JSON.parse(raw) as { id?: string; type?: string; livemode?: boolean; data?: { object?: Record<string, unknown> } };
-  if (evt.type !== "checkout.session.completed") return { order: null };
+  if (evt.type !== "checkout.session.completed" && evt.type !== "checkout.session.async_payment_succeeded") return { order: null };
   const o = evt.data?.object ?? {};
+  // A bank debit completes the checkout days before the money: the sale
+  // is the second event.
+  if (o.payment_status === "unpaid") return { order: null };
   const customer = (o.customer_details ?? {}) as Record<string, unknown>;
+  const consent = (o.consent ?? {}) as Record<string, unknown>;
+  const offer = s(o.client_reference_id) || s((o.metadata as Record<string, unknown> | undefined)?.product);
   const total = typeof o.amount_total === "number" ? (o.amount_total / 100).toFixed(2) : "";
   return {
     order: {
@@ -115,9 +94,15 @@ function stripe(request: Request, raw: string): Parsed {
       id: s(o.id) || s(evt.id),
       email: s(customer.email),
       name: s(customer.name),
-      product: s((o.metadata as Record<string, unknown> | undefined)?.product) || s(o.payment_link),
+      product: offer || s(o.payment_link),
       amount: total ? `${total} ${s(o.currency).toUpperCase()}` : "",
       test: evt.livemode === false,
+      sale: {
+        offer,
+        cents: typeof o.amount_subtotal === "number" ? o.amount_subtotal : 0, // before any promotion code
+        currency: s(o.currency),
+        terms: consent.terms_of_service === "accepted",
+      },
     },
   };
 }
@@ -172,9 +157,31 @@ async function known(ledger: string | null, order: Order): Promise<boolean> {
   }
 }
 
-const PROVIDERS: Record<string, (request: Request, raw: string) => Parsed> = { lemonsqueezy, stripe, gumroad };
+const PROVIDERS: Record<string, (request: Request, raw: string) => Parsed> = { stripe, gumroad };
 
-export const POST: APIRoute = async ({ params, request }) => {
+/** Emails the buyer their files; answers with the lines for the studio's
+ *  notice: what happened, and the links to forward if it's needed. */
+async function deliver(order: Order, origin: string): Promise<string[]> {
+  if (!order.sale) return [];
+  const { offer, cents, currency, terms } = order.sale;
+  const d = deliverable(offer, cents, currency);
+  if (!d) return ["Consegna: DA FARE A MANO, nessun file corrisponde a questa vendita (prodotto o importo)"];
+  const links = linksFor(origin, order.id, d);
+  const list = links.map((l) => `Link per il cliente, ${l.label}: ${l.url}`);
+  const lost = await missing(d);
+  if (lost.length) return [`Consegna: DA FARE A MANO, sul server manca ${lost.join(", ")}. Caricalo, poi manda i link qui sotto`, ...list];
+  if (!isEmail(order.email)) return ["Consegna: DA FARE A MANO, manca l'email del cliente", ...list];
+  const sent = await sendOrQueue(deliveryMail({ to: order.email, name: order.name, product: d.files.map((f) => f.name).join(" + "), links, origin, terms }));
+  const how = {
+    sent: "Consegna: email con i link inviata al cliente",
+    queued: "Consegna: email in coda, riparte da sola",
+    logged: "Consegna: email NON inviata, la posta non è configurata",
+    failed: "Consegna: DA FARE A MANO, l'email al cliente non è partita",
+  }[sent];
+  return [how, ...list];
+}
+
+export const POST: APIRoute = async ({ params, request, site }) => {
   const handle = PROVIDERS[params.provider ?? ""];
   if (!handle) return json({ ok: false, error: "unknown_provider" }, 404);
   const raw = await request.text();
@@ -192,9 +199,11 @@ export const POST: APIRoute = async ({ params, request }) => {
   const ledger = jsonlPath("ORDERS_LEDGER", "./data/orders.jsonl");
   if (await known(ledger, order)) return json({ ok: true, duplicate: true });
   const saved = await appendLine(ledger, order, "order");
+  const delivery = await deliver(order, site?.origin ?? "https://studio.alpacode.it");
+  const todo = delivery[0]?.includes("A MANO") ? "DA CONSEGNARE · " : "";
   const sent = await sendOrQueue({
     tag: "order",
-    subject: `${order.test ? "[TEST] " : ""}Ordine · ${order.product || "prodotto"} · ${order.email || order.id}`,
+    subject: `${order.test ? "[TEST] " : ""}${todo}Ordine · ${order.product || "prodotto"} · ${order.email || order.id}`,
     text: [
       `Fornitore: ${order.provider}`,
       `Evento: ${order.event}`,
@@ -203,6 +212,7 @@ export const POST: APIRoute = async ({ params, request }) => {
       `Importo: ${order.amount}`,
       `Cliente: ${order.name} <${order.email}>`,
       `Registrato: ${saved ? "sì" : "no (vedi i log)"}`,
+      ...delivery,
     ].join("\n"),
   });
   // The order is the provider's to keep: never make it retry for a mail problem.

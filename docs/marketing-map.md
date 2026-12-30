@@ -15,7 +15,7 @@ compartment signs as Alpacode and leads back home.
 | Languages | IT + EN, always both | IT |
 | Look | the glass facade (a fixed field of blue light, mullions, glass panes: `--field*`, `--glass*`), Archivo Black + Manrope, the blue `#3B72E9`, square corners; the landings keep the light field | ink and volt `#D4FF3A`, Archivo Black + Manrope + Caveat (the notes in the hand), rounded, a colour per reader |
 | Channel | Google (SEO), word of mouth, the landings' ads | SEO, ads, social content that points to the site |
-| Converts with | a form, a call | a purchase on the site (Lemon Squeezy, Gumroad or Stripe), the contact form, a call |
+| Converts with | a form, a call | a purchase on the site (Stripe), the contact form, a call |
 | Code | `src/` (the landing kit: `docs/landing-factory.md`) | `sites/studio/` (`sites/studio/README.md`) |
 
 The registry is `shared/data/compartments.ts` (name, origin, line, accent,

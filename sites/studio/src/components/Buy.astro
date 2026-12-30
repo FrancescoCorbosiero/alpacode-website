@@ -1,8 +1,8 @@
 ---
 /* The way to buy one offer: its checkout when it's set (data/products.ts,
-   Checkout) — an overlay on the page for Lemon Squeezy, the provider's
-   page otherwise (lib/checkout.ts) — or, until then, the contact form
-   with the offer already chosen. */
+   Checkout), on the provider's page, or, until then, the contact form
+   with the offer already chosen. Stripe's link carries the offer's id
+   (client_reference_id): its webhook knows what to deliver. */
 import type { Checkout } from "../data/products";
 import { euro } from "../data/site";
 
@@ -21,6 +21,11 @@ interface Props {
 }
 const { id, price, checkout, label, askLabel = "Chiedi", ask = "prodotto", ghost = false, block = false } = Astro.props;
 const buy = label ?? `Compra${price !== null ? ` · ${euro(price)}` : ""}`;
+const href = (c: Checkout): string => {
+  const url = new URL(c.url);
+  if (c.provider === "stripe") url.searchParams.set("client_reference_id", id);
+  return url.href;
+};
 const cls = ["fx-btn", { "fx-btn--ghost": ghost, "fx-btn--block": block }];
 ---
 
@@ -28,7 +33,7 @@ const cls = ["fx-btn", { "fx-btn--ghost": ghost, "fx-btn--block": block }];
   checkout ? (
     <a
       class:list={cls}
-      href={checkout.url}
+      href={href(checkout)}
       data-checkout={checkout.provider}
       data-offer={id}
     >

@@ -79,7 +79,7 @@
 >   programs, and its marketing pages in its own formal voice. Alpacode
 >   Studio (studio.alpacode.it, `sites/studio/`, Italian) is the first
 >   compartment: the marketing, in a young register, with products bought
->   on the site (Lemon Squeezy, Gumroad or Stripe, verified webhooks, a
+>   on the site (Stripe, verified webhooks, the files by email, a
 >   JSONL ledger). The house opens the studio's doors where it talks about
 >   that work (the mega menu, `/servizi`, `/prodotti`, the footer); the
 >   registry is `shared/data/compartments.ts`. Alpacode FAST, the first

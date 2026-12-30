@@ -103,8 +103,7 @@ Le porte, tutte con `doorTo("hosting", …)`:
 - **Dopo l'acquisto**: niente pannello, una persona (più coerente con la
   promessa) oppure un'area clienti; una pagina di stato in ogni caso
   (vera, mai simulata).
-- **Il checkout**: Stripe con abbonamenti ricorrenti (Lemon Squeezy e
-  Gumroad, che lo Studio può usare, servono meno a rinnovi e domini).
+- **Il checkout**: Stripe con abbonamenti ricorrenti, lo stesso account dello Studio.
   I webhook firmati e il registro degli ordini come nello Studio.
 - **Il badge** (`public/badge.js`) nel footer dei siti ospitati: porta
   verso Alpacode e il voucher.
