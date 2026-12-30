@@ -1,3 +1,5 @@
+@import "../engine/effects/mark-highlight.css";
+
 /* ============================================================
    The case studies (/lavori/<id>/, CaseStory.astro). Laid out complete
    here; the journey switches to its stage on [data-scene-live], set by
@@ -13,6 +15,9 @@
   --st-mark: var(--blue);
   --end: var(--blue-fill);
   --end-ink: #fff;
+  /* The highlighter on what each thing is for. */
+  --hl: var(--blue);
+  --hl-a: 32%;
 }
 .cst--pallet {
   --st: #04192c;
@@ -21,6 +26,8 @@
   --st-mark: #e6ef93;
   --end: #e6ef93;
   --end-ink: #04192c;
+  --hl: #c9dc3c;
+  --hl-a: 75%;
 }
 .cst--float {
   --st: #0c1f16;
@@ -30,6 +37,8 @@
   --st-mark: #e2503a;
   --end: #1f4730;
   --end-ink: #f6efe0;
+  --hl: #4fa56f;
+  --hl-a: 45%;
 }
 .cst--sheet {
   --st: #0f0f16;
@@ -39,6 +48,8 @@
   --st-mark: #b8963e;
   --end: #c4a24a;
   --end-ink: #0f0f16;
+  --hl: #d9b24a;
+  --hl-a: 60%;
 }
 .cst--brush {
   --st: #f3f0e8;
@@ -48,6 +59,8 @@
   --st-mark: #ffc21a;
   --end: #ffc21a;
   --end-ink: #17130f;
+  --hl: #ffc21a;
+  --hl-a: 85%;
 }
 
 .cst h2 {
@@ -69,7 +82,7 @@
 
 /* ---------- The statement, and where it started ---------- */
 .cst-open {
-  padding: 56px 0 140px;
+  padding: 56px 0 clamp(88px, 10vw, 150px);
 }
 .cst-statement {
   max-width: 21ch;
@@ -83,7 +96,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 20px 24px;
-  margin-top: clamp(80px, 11vw, 160px);
+  margin-top: clamp(56px, 6vw, 92px);
   padding-top: 28px;
   border-top: 1px solid var(--ink);
 }
@@ -93,6 +106,7 @@
 }
 .cst-before h2 {
   grid-column: 4 / -1;
+  font-size: clamp(28px, 3vw, 46px);
 }
 .cst-before > p:last-child {
   grid-column: 4 / span 6;
@@ -100,6 +114,102 @@
   font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1.6;
   color: var(--mute-2);
+}
+
+/* ---------- The strong point ---------- */
+.cst-strength {
+  padding-bottom: clamp(88px, 10vw, 150px);
+}
+.cst-strength-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+}
+.cst-strength-head .label {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.cst-strength-head h2 {
+  max-width: 12ch;
+  font-size: clamp(40px, 7vw, 112px);
+  line-height: 0.95;
+}
+.cst-strength-head > p:last-child {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+.cst-strength-clip {
+  margin: 56px 0 0;
+}
+.cst-clip-view {
+  position: relative;
+}
+.cst-clip-view video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 750;
+  object-fit: cover;
+}
+.cst-clip-again {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: #0b0e14;
+  color: #f0f3f9;
+  font: 700 15px/1 var(--sans);
+  cursor: pointer;
+}
+.cst-clip-again:hover {
+  background: var(--blue-fill);
+}
+.cst-clip-again[hidden] {
+  display: none;
+}
+.cst-points {
+  margin: clamp(56px, 6vw, 96px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cst-point {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px 48px;
+  align-items: start;
+  padding: 34px 0 38px;
+  border-top: 1px solid var(--ink);
+}
+.cst-point:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+.cst-point h3 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.05;
+}
+.cst-point p {
+  margin: 0;
+}
+.cst-point-what {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+.cst-point-gain {
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.cst-point-gain mark {
+  --mark-soft: color-mix(in srgb, var(--hl) var(--hl-a, 55%), transparent);
+  background-color: transparent;
+  color: inherit;
 }
 
 /* ---------- The phone ---------- */
@@ -571,6 +681,28 @@
   color: var(--mute-2);
 }
 
+.cst-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin: 64px 0 0;
+}
+.cst-specs div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.cst-specs dt {
+  font-weight: 700;
+}
+.cst-specs dd {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--mute-2);
+}
+
 /* ---------- Where it got to ---------- */
 .cst-after {
   padding: clamp(88px, 10vw, 150px) 0;
@@ -612,8 +744,15 @@
 .cst-lesson {
   padding: clamp(88px, 10vw, 150px) 0;
 }
+.cst-lesson-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 .cst-lesson h2 {
-  max-width: 18ch;
+  max-width: 16ch;
+  font-size: clamp(38px, 6.4vw, 100px);
+  line-height: 0.97;
   margin-top: 24px;
 }
 .cst-lesson p:not(.label) {
@@ -626,7 +765,7 @@
 
 @media (max-width: 900px) {
   .cst-open {
-    padding: 24px 0 96px;
+    padding: 24px 0 80px;
   }
   .cst-before .label,
   .cst-before h2,
@@ -634,6 +773,9 @@
     grid-column: 1 / -1;
   }
   .cst-trio-text,
+  .cst-strength-head,
+  .cst-point,
+  .cst-specs,
   .cst-detail,
   .cst-detail:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);

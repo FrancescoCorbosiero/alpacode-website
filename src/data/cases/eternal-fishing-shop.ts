@@ -11,14 +11,50 @@ import prod from "../../assets/cases/eternal-fishing-shop/prod.webp";
 import sil from "../../assets/cases/eternal-fishing-shop/sil.webp";
 import carp from "../../assets/cases/eternal-fishing-shop/carp.webp";
 import tecDesktop from "../../assets/cases/eternal-fishing-shop/tec-desktop.webp";
-import homeDesktop from "../../assets/cases/eternal-fishing-shop/home-desktop.webp";
 
 export const eternalFishingShop: CaseStoryData = {
   theme: "float",
-  opening: { it: "Chi pesca lo storione non cerca «una canna da pesca». Cerca la sua.", en: "Someone who fishes for sturgeon isn't looking for “a fishing rod”. They're looking for theirs." },
+  opening: { it: "587 prodotti. Chi pesca trova il suo in tre tocchi.", en: "587 products. Anglers find theirs in three taps." },
   before: {
-    title: { it: "Un catalogo che solo chi pesca sa leggere.", en: "A catalogue only an angler can read." },
-    text: { it: "Un negozio di pesca a Cesano Maderno, con centinaia di articoli tecnici. Al banco c'è chi ti consiglia. Online, quel consiglio deve darlo il modo in cui è ordinato lo scaffale.", en: "A fishing shop in Cesano Maderno, with hundreds of technical items. At the counter, someone advises you. Online, that advice has to come from the way the shelf is arranged." },
+    title: { it: "Un negozio vero, senza orario di chiusura.", en: "A real shop, with no closing time." },
+    text: { it: "Eternal Fishing Shop ha il banco a Cesano Maderno e vende in tutta Italia. Serviva un e-commerce solido, che parlasse la lingua di chi pesca. Lo abbiamo costruito su Shopify, con un tema customizzato.", en: "Eternal Fishing Shop has its counter in Cesano Maderno and sells all over Italy. It needed a solid online shop that spoke the anglers' language. We built it on Shopify, with a customised theme." },
+  },
+  strength: {
+    title: { it: "Shopify sotto, pesca sopra.", en: "Shopify underneath, fishing on top." },
+    text: { it: "Cassa, pagamenti e ordini stanno su una piattaforma collaudata. Tutto quello che il cliente vede, invece, è stato adattato a questo negozio.", en: "Checkout, payments and orders sit on a proven platform. Everything the customer sees has been adapted to this shop." },
+    clip: { name: "eternal-fishing-shop", alt: { it: "Il prodotto va nel carrello: soglia della spedizione gratuita, prodotti consigliati e cassa", en: "The product goes into the basket: free shipping threshold, suggested products and checkout" } },
+    points: [
+      {
+        name: { it: "Tema customizzato", en: "Customised theme" },
+        what: { it: "Colori, home, menu e schede disegnati attorno alla pesca. Si entra per tecnica o per specialità, non per codice articolo.", en: "Colours, home page, menu and product pages designed around fishing. You enter by technique or speciality, not by item code." },
+        gain: { it: "Chi pesca si sente nel posto giusto.", en: "Anglers know they're in the right place." },
+      },
+      {
+        name: { it: "Carrello che spinge avanti", en: "A basket that moves you forward" },
+        what: { it: "Si apre di lato senza cambiare pagina, dice quanto manca alla spedizione gratuita e propone quello che serve insieme.", en: "It opens at the side without leaving the page, says how far you are from free shipping and suggests what goes with it." },
+        gain: { it: "Più motivi per aggiungere, nessuno per uscire.", en: "More reasons to add, none to leave." },
+      },
+      {
+        name: { it: "Pagamento rapido", en: "Fast payment" },
+        what: { it: "Shop Pay sta accanto al carrello, già nella scheda. Sul telefono il pulsante d'acquisto segue chi scorre.", en: "Shop Pay sits by the basket button, right on the product page. On a phone the buy button follows as you scroll." },
+        gain: { it: "Dalla voglia all'ordine, senza perdersi.", en: "From wanting to ordering, without getting lost." },
+      },
+      {
+        name: { it: "Dubbi risolti sul pulsante", en: "Doubts settled at the button" },
+        what: { it: "Tempi di spedizione e reso sono scritti sotto «Aggiungi al carrello», non in fondo al sito.", en: "Delivery times and returns are written under “Add to basket”, not at the bottom of the site." },
+        gain: { it: "La risposta arriva nel momento in cui si decide.", en: "The answer arrives at the moment of decision." },
+      },
+      {
+        name: { it: "Filtri che contano", en: "Filters that matter" },
+        what: { it: "Disponibilità, tecnica, marca. E una lista dei desideri per chi torna a pensarci.", en: "Availability, technique, brand. And a wishlist for those who come back to it." },
+        gain: { it: "Meno scaffale, più scelta giusta.", en: "Less shelf, more of the right choice." },
+      },
+      {
+        name: { it: "Piano di digital marketing", en: "Digital marketing plan" },
+        what: { it: "Uno shop non basta aprirlo. Insieme al negozio c'è il piano completo per farlo trovare.", en: "Opening a shop isn't enough. Along with it comes the complete plan to get it found." },
+        gain: { it: "Il traffico non è lasciato al caso.", en: "Traffic isn't left to chance." },
+      },
+    ],
   },
   journey: {
     title: { it: "Prima il pesce, poi l'attrezzatura.", en: "First the fish, then the tackle." },
@@ -66,24 +102,25 @@ export const eternalFishingShop: CaseStoryData = {
       text: { it: "Ogni tecnica si presenta con una cattura, non con un'icona. Chi pesca riconosce il suo pesce prima di leggere il nome.", en: "Every technique introduces itself with a catch, not an icon. Anglers recognise their fish before they read its name." },
       shot: { src: tecDesktop, alt: { it: "I tipi di pesca nella home, sul computer", en: "The kinds of fishing on the home page, on a computer" } },
     },
-    {
-      title: { it: "Un negozio, e il piano per farlo trovare.", en: "A shop, and the plan to get it found." },
-      text: { it: "Insieme allo shop abbiamo scritto un piano di digital marketing completo: un catalogo online serve quando qualcuno ci arriva.", en: "Along with the shop we wrote a complete digital marketing plan: an online catalogue is useful once someone gets to it." },
-      shot: { src: homeDesktop, alt: { it: "La home di Eternal Fishing Shop", en: "The Eternal Fishing Shop home page" } },
-    },
   ],
   counts: [
     { n: 587, label: { it: "prodotti in catalogo, il 30 dicembre 2026", en: "products in the catalogue, on 30 December 2026" } },
     { n: 10, label: { it: "tipi di pesca da cui cominciare", en: "kinds of fishing to start from" } },
-    { n: 4, label: { it: "specialità con il loro reparto", en: "specialities with their own department" } },
+    { n: 2, label: { it: "lingue, italiano e inglese", en: "languages, Italian and English" } },
+  ],
+  specs: [
+    { k: { it: "Piattaforma", en: "Platform" }, v: { it: "Shopify, con cassa e pagamenti integrati", en: "Shopify, with checkout and payments built in" } },
+    { k: { it: "Tema", en: "Theme" }, v: { it: "Customizzato per il negozio", en: "Customised for the shop" } },
+    { k: { it: "Google", en: "Google" }, v: { it: "Dati strutturati su prodotti, varianti e offerte", en: "Structured data on products, variants and offers" } },
+    { k: { it: "Acquisto", en: "Buying" }, v: { it: "Carrello laterale, vista rapida, lista dei desideri", en: "Side basket, quick view, wishlist" } },
   ],
   after: {
     to: { it: "In tutta Italia", en: "All over Italy" },
-    text: { it: "Il negozio è a Cesano Maderno. Il suo scaffale si apre da qualsiasi riva, e la spedizione arriva in tutta Italia.", en: "The shop is in Cesano Maderno. Its shelf opens from any bank, and it ships all over Italy." },
+    text: { it: "Il banco resta a Cesano Maderno. Il negozio online è aperto ovunque ci sia una riva.", en: "The counter stays in Cesano Maderno. The online shop is open wherever there's a bank." },
   },
   lesson: {
-    title: { it: "Anche i tuoi clienti hanno bisogno di un consiglio?", en: "Do your customers need advice too?" },
-    text: { it: "Un catalogo tecnico si vende quando è ordinato come ragiona chi compra. Partiamo da lì: dalle domande che ti fanno al banco.", en: "A technical catalogue sells when it's arranged the way buyers think. That's where we start: from the questions they ask you at the counter." },
+    title: { it: "Hai un negozio che merita più clienti di quelli che passano davanti?", en: "Does your shop deserve more customers than the ones walking past?" },
+    text: { it: "Portaci il tuo catalogo, anche se è complicato. Lo ordiniamo come ragiona chi compra e lo mettiamo in vendita su una base solida.", en: "Bring us your catalogue, even a complicated one. We'll arrange it the way buyers think and put it on sale on solid ground." },
     link: { it: "Come facciamo gli e-commerce", en: "How we build online shops" },
     href: "servizi/e-commerce",
   },

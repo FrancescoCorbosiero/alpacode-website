@@ -528,14 +528,19 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 - **I casi studio** (30 dicembre): i clienti sono d'accordo a comparire e
   il lavoro è tutto del proprietario, con l'aiuto dell'AI generativa: se e
-  come dirlo in pagina è da decidere. Risultati: solo quelli dati da lui
-  (Transfer Luxury Driver: decine di migliaia di visite, periodo non
-  detto); per gli altri nessuno. Assunti: Eternal Fishing Shop e
-  Tiziana Guerra non dicono com'era prima; Tiziana Guerra senza anno né
-  luogo; Cesana ha 9 settori (la scheda diceva 8) e sta a Milano nella
-  scheda, a Lissone sul suo sito. Le schermate dei quattro siti sono
-  rifatte dal vivo. Mancano ResellPiacenza (lo shop è in pausa, chiesta
-  dal cliente) e Shoes Clothing Store.
+  come dirlo in pagina è da decidere. Seconda versione, dal suo parere
+  («molta enfasi sulla backstory e poco sulle specifiche», «tono blando»):
+  storia corta, al centro il punto forte che ha indicato lui per ognuno
+  (`strength`), con una clip del sito al lavoro e, per ogni specifica, a
+  cosa serve; in fondo la scheda tecnica e l'invito. Le ragioni sono
+  ragioni, non misure. Risultati: solo quelli dati da lui (Transfer Luxury
+  Driver: decine di migliaia di visite, periodo non detto). Logistica
+  Sanchez: ordini online all'hub di Seregno e gestionale dedicato, dalle
+  sue parole; cosa gli abbia tolto non è detto. Assunti: Cesana a Lissone
+  (il suo sito), ospitato da noi («hosting incluso»); Tiziana Guerra senza
+  anno né luogo; Transfer Luxury Driver primo tra i casi in home finché
+  ResellPiacenza è in pausa. Mancano ResellPiacenza e Shoes Clothing
+  Store.
 
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.

@@ -104,6 +104,7 @@ export const lazy: LazyEffect[] = [
   { hook: '[data-scene="map"]', load: () => import("./effects/map") },
   { hook: '[data-scene="team"]', load: () => import("./effects/team") },
   { hook: '[data-scene="journey"]', load: () => import("./effects/journey") },
+  { hook: "[data-clip-play]", load: () => import("./effects/clip-play") },
   { hook: '[data-scene="online"]', load: () => import("./effects/online") },
   { hook: "[data-alpaca], [data-alpaca-walker], [data-steps-runner]", load: () => import("./effects/alpaca") },
   { hook: ".lnd [data-scene]", load: () => import("../lib/landing/scenes") },

@@ -1,0 +1,29 @@
+---
+/* The client's site at work, in its browser frame: a short recording
+   without sound (public/media/cases/). It plays once when it comes on
+   screen and can be played again (the clip-play effect). Without a
+   script, and under reduced motion, it stands on its poster with the
+   browser's own controls. */
+import type { Lang } from "../../i18n/types";
+import type { CaseClip } from "../../data/cases/types";
+
+interface Props {
+  clip: CaseClip;
+  bar: string;
+  lang: Lang;
+  class?: string;
+}
+const { clip, bar, lang, class: cls } = Astro.props;
+const src = `/media/cases/${clip.name}`;
+---
+
+<figure class:list={["bframe", "cst-clip", cls]}>
+  <div class="bframe-bar" aria-hidden="true">
+    <span class="bframe-dots"><i></i><i></i><i></i></span>
+    <span class="bframe-addr">{bar}</span>
+  </div>
+  <div class="cst-clip-view" data-clip-play>
+    <video src={`${src}.mp4`} poster={`${src}.webp`} width="1200" height="750" aria-label={clip.alt[lang]} muted playsinline controls preload="none"></video>
+    <button class="cst-clip-again" type="button" hidden>{lang === "it" ? "Rivedi" : "Play again"}</button>
+  </div>
+</figure>

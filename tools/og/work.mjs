@@ -18,6 +18,7 @@ const PLACES = {
   brianza: { it: "Brianza", en: "Brianza" },
   seregno: { it: "Seregno", en: "Seregno" },
   "cesano-maderno": { it: "Cesano Maderno", en: "Cesano Maderno" },
+  lissone: { it: "Lissone", en: "Lissone" },
   piacenza: { it: "Piacenza", en: "Piacenza" },
   barletta: { it: "Barletta", en: "Barletta" },
 };

@@ -8,16 +8,45 @@ import home from "../../assets/cases/tiziana-guerra/home.webp";
 import quadri from "../../assets/cases/tiziana-guerra/quadri.webp";
 import op from "../../assets/cases/tiziana-guerra/op.webp";
 import cont from "../../assets/cases/tiziana-guerra/cont.webp";
-import qDesktop from "../../assets/cases/tiziana-guerra/q-desktop.webp";
-import abitiDesktop from "../../assets/cases/tiziana-guerra/abiti-desktop.webp";
-import fotoDesktop from "../../assets/cases/tiziana-guerra/foto-desktop.webp";
 
 export const tizianaGuerra: CaseStoryData = {
   theme: "brush",
-  opening: { it: "Un quadro non si spiega. Si lascia guardare, e poi si dice dove trovarlo.", en: "You don't explain a painting. You let people look, then tell them where to find it." },
+  opening: { it: "Un'artista non può avere un sito qualunque. Questo si muove come una pennellata.", en: "An artist can't have just any website. This one moves like a brushstroke." },
   before: {
-    title: { it: "Una mostra dura qualche giorno. Il sito resta aperto.", en: "An exhibition lasts a few days. The site stays open." },
-    text: { it: "Tiziana Guerra, in arte Angelart, dipinge in acrilico, a spatola e perfino con il caffè, e porta le sue tele sugli abiti. Serviva un posto dove tutto questo stesse insieme, senza che la cornice coprisse i quadri.", en: "Tiziana Guerra, known as Angelart, paints in acrylic, with a palette knife and even with coffee, and takes her canvases onto clothes. It all needed a place to live together, without the frame covering the paintings." },
+    title: { it: "Il design è metà dell'opera.", en: "Design is half the work." },
+    text: { it: "Tiziana Guerra, in arte Angelart, dipinge tele e le porta sugli abiti. Il suo sito doveva farsi ricordare quanto i quadri, senza mai coprirli.", en: "Tiziana Guerra, known as Angelart, paints canvases and takes them onto clothes. Her site had to be as memorable as the paintings, without ever covering them." },
+  },
+  strength: {
+    title: { it: "Si apre come un sipario.", en: "It opens like a curtain." },
+    text: { it: "Il nome si compone lettera per lettera, una pennellata gialla lo sottolinea, il fondo si alza e il primo quadro è lì. Pochi secondi, solo alla prima visita: poi il sito lascia lavorare le opere.", en: "The name builds letter by letter, a yellow brushstroke underlines it, the backdrop lifts and the first painting is there. A few seconds, on the first visit only: then the site lets the works speak." },
+    clip: { name: "tiziana-guerra-ingresso", alt: { it: "L'ingresso del sito: il nome, la pennellata, il sipario", en: "The site's entrance: the name, the brushstroke, the curtain" } },
+    points: [
+      {
+        name: { it: "Un segno solo, ovunque", en: "One mark, everywhere" },
+        what: { it: "La pennellata gialla indica dove sei e dove puoi andare: nel menu, nei titoli, nei pulsanti.", en: "The yellow brushstroke shows where you are and where you can go: in the menu, the titles, the buttons." },
+        gain: { it: "Un sito che si riconosce da un dettaglio.", en: "A site you recognise from a detail." },
+      },
+      {
+        name: { it: "Il cursore invita", en: "The cursor invites" },
+        what: { it: "Sopra un quadro il puntatore diventa un disco giallo con scritto «Guarda».", en: "Over a painting the pointer becomes a yellow disc that says “Look”." },
+        gain: { it: "Il clic viene naturale.", en: "The click comes naturally." },
+      },
+      {
+        name: { it: "Testi in movimento", en: "Moving words" },
+        what: { it: "Le parole dell'artista scorrono grandi quanto le tele, al ritmo di chi scorre la pagina.", en: "The artist's words run as large as the canvases, at the pace of whoever scrolls." },
+        gain: { it: "La pagina si guarda fino in fondo.", en: "You watch the page to the end." },
+      },
+      {
+        name: { it: "Ogni opera porta a lei", en: "Every work leads to her" },
+        what: { it: "Titolo, misure, anno e il pulsante «Richiedi informazioni» accanto al quadro.", en: "Title, size, year and the “Request information” button beside the painting." },
+        gain: { it: "L'emozione diventa un messaggio.", en: "The emotion becomes a message." },
+      },
+      {
+        name: { it: "Movimento con educazione", en: "Motion with manners" },
+        what: { it: "Chi ha chiesto meno animazioni al suo dispositivo vede il sito fermo e completo.", en: "Anyone who has asked their device for less motion sees the site still and complete." },
+        gain: { it: "Spettacolo per chi lo vuole, chiarezza per tutti.", en: "A show for those who want it, clarity for all." },
+      },
+    ],
   },
   journey: {
     title: { it: "Una visita in galleria, dal telefono.", en: "A visit to the gallery, on a phone." },
@@ -51,33 +80,34 @@ export const tizianaGuerra: CaseStoryData = {
   },
   details: [
     {
-      title: { it: "Il sito fa da parete.", en: "The site is the wall." },
-      text: { it: "Fondo chiaro, titoli neri, una griglia semplice. Il colore lo mettono i quadri.", en: "A light background, black titles, a simple grid. The paintings bring the colour." },
-      shot: { src: qDesktop, alt: { it: "La galleria degli acrilici sul computer", en: "The acrylic gallery on a computer" } },
+      title: { it: "Dal quadro alla sua stanza.", en: "From the painting to its room." },
+      text: { it: "Un clic e la galleria lascia il posto alla scheda dell'opera, con un passaggio continuo. Il visitatore non perde mai il filo.", en: "One click and the gallery gives way to the work's own page, in one continuous move. The visitor never loses the thread." },
+      clip: { name: "tiziana-guerra-quadro", alt: { it: "Dalla galleria alla pagina dell'opera L'Ascensione", en: "From the gallery to the page of the work L'Ascensione" } },
     },
     {
-      title: { it: "La tela diventa abito.", en: "The canvas becomes a dress." },
-      text: { it: "«L'arte da indossare» ha una pagina sua: abiti, completi e kimono che nascono dai quadri, raccontati come un progetto e non come un catalogo.", en: "“Art to wear” has its own page: dresses, sets and kimonos born from the paintings, told as a project and not as a catalogue." },
-      shot: { src: abitiDesktop, alt: { it: "La pagina L'arte da indossare", en: "The Art to wear page" } },
-    },
-    {
-      title: { it: "Lo shooting, tutto in fila.", en: "The whole shoot, in a row." },
-      text: { it: "Quarantasei foto ordinate per capo, da scorrere come provini sul tavolo.", en: "Forty-six photos sorted by garment, to browse like contact sheets on a table." },
-      shot: { src: fotoDesktop, alt: { it: "Le foto dello shooting", en: "The photos of the shoot" } },
+      title: { it: "Gli abiti sfilano davvero.", en: "The dresses really walk." },
+      text: { it: "Scorri in basso e la passerella avanza di lato: abiti, completi, kimono. Il gesto è quello di sempre, l'effetto è una sfilata.", en: "Scroll down and the catwalk moves sideways: dresses, sets, kimonos. The gesture is the usual one, the effect is a show." },
+      clip: { name: "tiziana-guerra-passerella", alt: { it: "I testi in movimento e la passerella degli abiti", en: "The moving words and the catwalk of dresses" } },
     },
   ],
   counts: [
     { n: 22, label: { it: "opere, ognuna con la sua pagina", en: "works, each with its own page" } },
-    { n: 14, label: { it: "capi nati dai quadri", en: "garments born from the paintings" } },
+    { n: 14, label: { it: "capi in passerella", en: "garments on the catwalk" } },
     { n: 46, label: { it: "foto dello shooting", en: "photos of the shoot" } },
   ],
+  specs: [
+    { k: { it: "Piattaforma", en: "Platform" }, v: { it: "Astro, con le pagine già pronte prima della visita", en: "Astro, with pages ready before the visit" } },
+    { k: { it: "Animazioni", en: "Animation" }, v: { it: "GSAP e transizioni native del browser", en: "GSAP and the browser's native transitions" } },
+    { k: { it: "Ricerca", en: "Search" }, v: { it: "Istantanea, su tutte le opere", en: "Instant, across all the works" } },
+    { k: { it: "Design", en: "Design" }, v: { it: "Disegnato per l'artista, non per un catalogo", en: "Designed for the artist, not for a catalogue" } },
+  ],
   after: {
-    to: { it: "Sempre aperta", en: "Always open" },
-    text: { it: "La galleria di Angelart sta in un indirizzo solo: si apre dal telefono, dopo una mostra o da un profilo social, e l'artista è a un messaggio di distanza.", en: "Angelart's gallery lives at a single address: it opens on a phone, after an exhibition or from a social profile, and the artist is one message away." },
+    to: { it: "Come un'opera", en: "Like a work of art" },
+    text: { it: "Una galleria sempre aperta, con il carattere di chi l'ha dipinta. E l'artista a un messaggio di distanza.", en: "A gallery that's always open, with the character of the one who painted it. And the artist one message away." },
   },
   lesson: {
-    title: { it: "Il tuo lavoro si capisce guardandolo?", en: "Does your work speak when people see it?" },
-    text: { it: "Allora il sito deve farsi da parte: immagini grandi, poche parole e un modo semplice per scriverti. È più difficile di quanto sembra, ed è quello che facciamo.", en: "Then the site has to step aside: large images, few words and a simple way to write to you. It's harder than it looks, and it's what we do." },
+    title: { it: "Il tuo sito somiglia a quello di tutti gli altri?", en: "Does your site look like everyone else's?" },
+    text: { it: "Se il tuo lavoro ha un carattere, il sito deve averlo uguale. Mostraci cosa fai: ti proponiamo un'idea che può essere solo tua.", en: "If your work has character, your site needs the same. Show us what you do: we'll come up with an idea that can only be yours." },
     link: { it: "Come facciamo i siti", en: "How we build sites" },
     href: "servizi/siti-web",
   },
