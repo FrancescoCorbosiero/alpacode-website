@@ -541,9 +541,9 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
   anno né luogo; Transfer Luxury Driver primo tra i casi in home finché
   ResellPiacenza è in pausa. Shoes
   Clothing Store, dalle sue parole: online non vendeva, ha iniziato con
-  il B2C e ora ha anche un gestionale B2B personalizzato; ciò che il
-  gestionale fa dietro l'accesso è dedotto dalle pagine pubbliche del
-  B2B. Manca ResellPiacenza.
+  il B2C e ora ha anche un gestionale B2B personalizzato; il gestionale
+  segue accessi dei rivenditori, IVA per paese e pro-forma (confermato da
+  lui il 30 dicembre). Manca ResellPiacenza.
 
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
