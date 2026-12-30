@@ -17,6 +17,8 @@ export type L10n = Record<Lang, string>;
 export interface CaseShot {
   src: ImageMetadata;
   alt: L10n;
+  /** The address in the frame, when it isn't the project's main site. */
+  host?: string;
 }
 
 /** The client's site recorded live, a few seconds without sound:
@@ -24,11 +26,12 @@ export interface CaseShot {
 export interface CaseClip {
   name: string;
   alt: L10n;
+  host?: string;
 }
 
 /** The client's own colours on the stage and the arrival, and what runs
  *  the journey's line (styles/cases.css, `.cst--<theme>`). */
-export type CaseTheme = "car" | "pallet" | "float" | "sheet" | "brush";
+export type CaseTheme = "car" | "pallet" | "float" | "sheet" | "brush" | "box";
 
 export interface CaseStoryData {
   theme: CaseTheme;
