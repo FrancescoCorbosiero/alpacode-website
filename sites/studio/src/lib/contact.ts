@@ -20,6 +20,9 @@ if (form) {
     const radio = form.querySelector<HTMLInputElement>(`input[name="topic"][value="${offer.topic}"]`);
     if (radio) radio.checked = true;
     (form.elements.namedItem("offer") as HTMLInputElement).value = offer.name;
+    // On a trade's page the version is a choice in the form too.
+    const version = form.querySelector<HTMLInputElement>(`[data-version][value="${key}"]`);
+    if (version) version.checked = true;
     const line = form.querySelector<HTMLElement>("[data-offer-line]");
     const name = form.querySelector<HTMLElement>("[data-offer-name]");
     if (line && name) {
@@ -29,6 +32,8 @@ if (form) {
   };
   choose(id ?? form.dataset.offer);
   document.querySelectorAll<HTMLElement>("[data-pick]").forEach((el) => el.addEventListener("click", () => choose(el.dataset.pick)));
+
+  form.querySelectorAll<HTMLInputElement>("[data-version]").forEach((el) => el.addEventListener("change", () => choose(el.value)));
 
   const say = (text: string, bad = false) => {
     if (!status) return;

@@ -1,0 +1,29 @@
+---
+/* The steps, travelled with the scroll (engine/effects/throw.ts) to rest
+   on the last: the dog's ball bounces, the goat climbs a stair, the owl
+   goes along a ruled line, the cat along a breath, up and down. */
+import type { Animal } from "../../data/trades";
+import Peek from "./Peek.astro";
+
+interface Props {
+  animal: Animal;
+  steps: { t: string; d: string }[];
+}
+const { animal, steps } = Astro.props;
+---
+
+<ol class={`fx-throw fx-throw--${animal}`} data-throw={{ dog: "bounce", goat: "climb", owl: "line", cat: "wave" }[animal]}>
+  {steps.map((s, i) => (
+    <li>
+      <span class="fx-throw-mark" data-throw-mark aria-hidden="true">
+        {i === steps.length - 1 && (
+          <span class={animal === "dog" ? "fx-throw-ball" : "fx-throw-ball fx-throw-head"} data-throw-ball>
+            {animal !== "dog" && <Peek animal={animal} bust />}
+          </span>
+        )}
+      </span>
+      <h3>{s.t}</h3>
+      <p>{s.d}</p>
+    </li>
+  ))}
+</ol>

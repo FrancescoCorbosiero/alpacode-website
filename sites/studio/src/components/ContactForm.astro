@@ -6,14 +6,18 @@
    you to write by email. */
 import { OFFERS, TOPICS } from "../data/contact";
 import { business } from "../data/site";
+import { VERSIONS } from "../data/trades";
 
 interface Props {
   /** The offer already chosen when the page opens (data/contact.ts). */
   offer?: string;
   /** Who the page speaks to: it goes with the request. */
   audience?: string;
+  /** On a trade's page the topic is known (a site): the choice is which
+   *  version, kept in step with the page's buttons (lib/contact.ts). */
+  versions?: boolean;
 }
-const { offer, audience } = Astro.props;
+const { offer, audience, versions = false } = Astro.props;
 ---
 
 <form class="fx-form" data-contact novalidate data-offers={JSON.stringify(OFFERS)} data-offer={offer} data-audience={audience}>
@@ -37,18 +41,31 @@ const { offer, audience } = Astro.props;
       <input name="company" autocomplete="organization" maxlength="160" />
     </label>
   </div>
-  <fieldset class="fx-chips">
+  {
+    versions && (
+      <fieldset class="fx-chips">
+        <legend>Quale versione?</legend>
+        {VERSIONS.map((v) => (
+          <label class="fx-chip">
+            <input type="radio" name="version" value={v.id} data-version checked={v.id === offer} />
+            <span>{v.name}</span>
+          </label>
+        ))}
+      </fieldset>
+    )
+  }
+  <fieldset class="fx-chips" hidden={versions}>
     <legend>Di cosa vuoi parlare?</legend>
     {
       TOPICS.map((t, i) => (
         <label class="fx-chip">
-          <input type="radio" name="topic" value={t.id} checked={i === 0} />
+          <input type="radio" name="topic" value={t.id} checked={versions ? t.id === "sito" : i === 0} />
           <span>{t.label}</span>
         </label>
       ))
     }
   </fieldset>
-  <p class="fx-form-offer" data-offer-line hidden>Hai scelto: <b data-offer-name></b></p>
+  <p class="fx-form-offer" data-offer-line={versions ? undefined : ""} hidden>Hai scelto: <b data-offer-name={versions ? undefined : ""}></b></p>
   <input type="hidden" name="offer" value="" />
   <label class="fx-field">
     <span>Raccontaci <small>la tua attività, cosa vuoi far crescere, entro quando</small></span>

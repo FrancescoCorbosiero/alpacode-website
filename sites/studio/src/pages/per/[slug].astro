@@ -1,15 +1,9 @@
 ---
-/* The site made for a trade (data/trades.ts): the hook, the search their
-   clients make, why, the two versions, how it goes, the questions, and
-   the form with the version already chosen. */
+/* The site made for a trade (data/trades.ts), told by
+   components/trade/TradeView.astro. */
 import Studio from "../../layouts/Studio.astro";
-import Hero from "../../components/Hero.astro";
-import Search from "../../components/Search.astro";
-import Chapters from "../../components/Chapters.astro";
-import Qa from "../../components/Qa.astro";
-import Proof from "../../components/Proof.astro";
-import ContactForm from "../../components/ContactForm.astro";
-import { TRADE_PAGES, TRADE_QA, TRADE_STEPS, VERSIONS, type Trade } from "../../data/trades";
+import TradeView from "../../components/trade/TradeView.astro";
+import { TRADE_PAGES, TRADE_QA, type Trade } from "../../data/trades";
 import { breadcrumbs, faqPage, organization } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -33,84 +27,5 @@ const head = trade.head;
     faqPage(TRADE_QA),
   ]}
 >
-  <Hero head={head}>
-    <a class="fx-btn" href="#scrivi">Voglio il mio sito <span aria-hidden="true">↓</span></a>
-    <a class="fx-link fx-hero-more" href="#versioni">Cosa comprende</a>
-  </Hero>
-
-  <section class="fx-section fx-paper">
-    <div class="fx-wrap fx-split">
-      <div class="fx-split-side" data-reveal>
-        <span class="fx-hand">quello che scrivono loro</span>
-        <h2 class="fx-title">{trade.why.title}</h2>
-        <p class="fx-lede">Chi ha bisogno di te fa una ricerca. Tra i risultati deve esserci anche un posto tuo.</p>
-      </div>
-      <Search query={trade.search} />
-    </div>
-  </section>
-
-  <section class="fx-section" style={`--volt:${trade.accent}`}>
-    <div class="fx-wrap">
-      <Chapters items={trade.why.items} />
-    </div>
-  </section>
-
-  <section class="fx-section" id="versioni">
-    <div class="fx-wrap">
-      <div class="fx-choose-head" data-reveal>
-        <span class="fx-hand">un servizio annuale</span>
-        <h2 class="fx-title">Due versioni. Un sito solo tuo.</h2>
-      </div>
-      <ul class="fx-offers">
-        {
-          VERSIONS.map((v) => (
-            <li class="fx-offer" data-reveal>
-              <h3>{v.name}</h3>
-              <p>{v.blurb}</p>
-              <ul class="fx-ticks">
-                {v.includes.map((i) => (
-                  <li>{i}</li>
-                ))}
-              </ul>
-              <a class="fx-btn fx-btn--block" href="#scrivi" data-pick={v.id} data-umami-event="ask" data-umami-event-offer={v.id}>
-                Voglio questo <span aria-hidden="true">↓</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="fx-section">
-    <div class="fx-wrap">
-      <h2 class="fx-title" data-reveal>Dal primo messaggio al sito online.</h2>
-      <ol class="fx-steps fx-steps--after">
-        {
-          TRADE_STEPS.map((s) => (
-            <li class="fx-step" data-reveal>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <Qa title="Prima che tu lo chieda." items={TRADE_QA} />
-  <Proof where={`per-${trade.slug}`} />
-
-  <section class="fx-section" id="scrivi">
-    <div class="fx-wrap fx-split">
-      <div class="fx-split-side" data-reveal>
-        <span class="fx-hand">due minuti</span>
-        <h2 class="fx-title">Parliamone.</h2>
-        <p class="fx-lede">Raccontaci cosa fai: ti rispondiamo con una proposta scritta.</p>
-      </div>
-      <div data-reveal>
-        <ContactForm offer={VERSIONS[0].id} audience={trade.name} />
-      </div>
-    </div>
-  </section>
+  <TradeView trade={trade} />
 </Studio>

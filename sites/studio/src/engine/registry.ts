@@ -10,7 +10,8 @@
    The studio's own moves, made for its pages: feed (the three verbs on
    a phone), scribble (the notes in the hand), type (the readers'
    phrases), grow (the last call's «crescere»), stamp (the prices),
-   search (the query their clients make, /per/<trade>);
+   search (the query their clients make, /per/<trade>), fetch, agenda, list and bloom (a scene per trade)
+   and throw (their steps, travelled);
    tilt is the house's, leaning further.
    ============================================================ */
 import type { Effect, LazyEffect } from "@shared/engine/core/kit";
@@ -29,4 +30,9 @@ export const effects: Effect[] = [reveal, deal, skew, scribble, type, grow, stam
 export const lazy: LazyEffect[] = [
   { hook: '[data-scene="meter"]', load: () => import("./effects/meter") },
   { hook: '[data-scene="feed"]', load: () => import("./effects/feed") },
+  { hook: '[data-scene="fetch"]', load: () => import("./effects/fetch") },
+  { hook: '[data-scene="agenda"]', load: () => import("./effects/agenda") },
+  { hook: '[data-scene="list"]', load: () => import("./effects/list") },
+  { hook: '[data-scene="bloom"]', load: () => import("./effects/bloom") },
+  { hook: "[data-throw]", load: () => import("./effects/throw") },
 ];

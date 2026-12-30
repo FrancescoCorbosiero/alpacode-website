@@ -39,6 +39,7 @@ validare», chiedi.
 | Le mosse dello Studio | `sites/studio/src/engine/effects/` | Fatte su misura per le sue pagine: **feed** (i tre verbi su un telefono, su un palco fermo: il feed corre e si inchioda sul tuo post, il tuo marchio su avatar, biglietto, storia e busta, la tua pagina, il tap su «Prenota», la richiesta che arriva), **type** (le frasi «che diresti tu» si scrivono da sole), **scribble** (le note a mano si scrivono), **grow** («crescere» cresce), **stamp** (il prezzo atterra come un timbro), **tilt** (carte e telefoni si inclinano verso il mouse). La casa resta sobria: le sue mosse su misura sono il tabellone del Metodo, le macchine dei servizi, le lastre di «Chi siamo». |
 | Le mosse nuove della casa | `src/engine/effects/pane.ts` (+ `pane.css`), `effects/team.ts`, `src/lib/landing/machines.ts` | **pane**: una banda di luce attraversa il vetro quando entra in vista, il chiarore segue il puntatore, i contorni SVG si disegnano a filo (`data-pane`, `data-pane-glint`); **team**: le tre lastre di «Chi siamo», legate allo scroll; **machines**: le sette macchine delle pagine servizio (in loop solo mentre sono in vista) e le correzioni a penna di «Quando serve» (`data-machine`, `data-fixes`). Tutte con lo stato finale a movimento ridotto. |
 | La direzione del movimento | `docs/motion-direction.md` | **Un brainstorm, non costruito** (tua domanda: spigoli vivi e animazioni «lit»). La proposta: «corpi rigidi, luce fluida», il vocabolario della casa (binari, cerniere, luce, costruzione, la mano poca, un'idea per sezione), le curve da mettere nei token, sei mosse da costruire in ordine di impatto, cosa rivedere. È il lavoro della prossima sessione sulla casa. |
+| Le pagine per mestiere dello Studio, nuova grafica | `sites/studio/src/components/trade/`, `styles/trade.css`, `engine/effects/` (`fetch`, `agenda`, `list`, `bloom`, `throw`); i contenuti in `data/trades.ts` (`show`) | **Rifatte tutte e quattro** (30 dicembre), da guardare prima del merge. Ogni mestiere ha il suo colore come fondo, un animale che si affaccia dal sito finito in testata e una scena sua: il cane riporta nel sito quello che è sparso; i messaggi per trovare un'ora diventano appuntamenti (capra, coach); una scheda esce dalla lista della directory e diventa un sito (gufo, professionisti); le storie si spengono e un fiore si apre (gatto, yoga). Poi le due versioni con il prezzo, i passi, tre siti veri, il modulo che chiede solo quale versione. |
 | L'albero dei domini | `docs/domain-tree.md` | **Un'analisi e un brainstorm, non costruiti** (10 novembre; tua domanda: «esamina se l'organizzazione attuale è solida e coerente»). Le fondamenta reggono, ma sono fatte per due nodi: registro piatto, motore copiato in ogni sito, ogni nodo un sito intero; e le foglie (le campagne per mestiere) stanno sulla radice. La proposta: l'albero si divide per lettore, la profondità sta nel registro, un sottodominio si guadagna; sette domande da decidere. Disegnato in una pagina (privata, del proprietario: https://claude.ai/artifact/YS85BmSCoPM2JCSEnxNnQd), con «Oggi» e «La proposta» a confronto e il disegno di come i siti restano indipendenti. **Sistemato** (fatto): i residui di FAST nella skill di passaggio, i riferimenti a `House.astro`, a «Le porte» e ai `DOORS` dello Studio nei documenti, la casa «editorial» nella mappa, il README; il ⌘K legge le porte dal registro. |
 | Alpacode Hosting | `sites/hosting/` → hosting.alpacode.it: `/`, `/attiva/`, privacy, cookie — `docs/hosting.md`, `sites/hosting/README.md` | **Costruito** (18 dicembre); se è online va verificato. Il secondo compartimento, fratello dello Studio: la voce della casa con il prezzo detto (24 €/mese), la carta della casa a righe come un rack, la luce verde dell'«online». La home: il nome che scrivi finisce nella barra del browser della scena (che lo mette online: lucchetto, pagina, luce, prima mail, backup), il piano come un rack che si accende riga per riga, «Non un pannello. Una persona.», il trasloco (il sito viaggia dal vecchio hosting al nuovo con lo scroll), il dominio che resta tuo, le domande. `/attiva/` è una **richiesta**, non un acquisto: niente checkout. Risposta automatica nel suo aspetto (`shared/server/reply.ts`), card di condivisione (`npm run og -- hosting-site`), servizio in `docker-compose.yml`, CI. Sulla casa: la colonna «Tenere online» nel mega menu (il menu si allarga a quattro colonne), il gruppo «Tenere online» in `/servizi` (riga 07; le righe dopo scalano di uno: crescita 08–11, formazione 12–14; il titolo diventa «Costruire. Tenere online. / Far crescere. Insegnare.»), l'argomento «Hosting, dominio ed email» nelle FAQ, il footer («Marketing e hosting»), ⌘K e Chi siamo dal registro. In home, dopo «Cosa facciamo», **la fascia dell'hosting** (18 dicembre): «Il sito online. Lo teniamo noi.», il pannello del server con le sette righe che si accendono una alla volta (`effects/online`), le porte all'hosting e al trasloco. Nessun prezzo sulla casa. |
 
@@ -65,6 +66,11 @@ Dalla chat del 30 dicembre:
   cambia il canone e di 60 se smettiamo noi, dati tenuti 30 giorni dopo
   la fine, responsabilità fino a 12 mesi di canone.
 - **I dati legali**: sede, PEC e REA sono in `shared/data/business.ts`.
+
+Dalla chat del 30 dicembre:
+
+- **Il sito annuale dello Studio costa 300 € l'anno**, uguale per ogni
+  mestiere (`YEARLY` in `sites/studio/src/data/trades.ts`).
 
 Dalla chat del 29 dicembre:
 
@@ -505,12 +511,21 @@ Dalla seconda ondata (29 dicembre), scelte mie da confermare:
   poi va tolta la riga dall'informativa.
 - Tolto il dato «1 professionista su 2» (nessuna fonte trovata) e
   aggiornati gli altri due con i numeri Istat.
-- Sito Pronto, E-commerce Starter e il sito annuale sono «Su richiesta».
+- Sito Pronto ed E-commerce Starter sono «Su richiesta».
 - «Una tantum» per i due pacchetti del sito (la manutenzione dopo è
   facoltativa); il sito per mestiere è un servizio annuale.
 - Il messaggio del modulo dello Studio («Grazie, è arrivato») si vedeva
   prima dell'invio: corretto (Hosting non era toccato, ha la stessa regola
   per prudenza).
+
+Dalla nuova grafica delle pagine per mestiere (30 dicembre), scelte mie
+da confermare:
+
+- Il sito nel telefono è un esempio («Il tuo nome», dichiarato): nessuna
+  attività, recensione o cifra inventata.
+- I lavori mostrati sono Transfer Luxury Driver, Tiziana Guerra e Cesana.
+- «Il sito + gli extra» è «Su richiesta»: il suo prezzo non è deciso.
+- Un animale per mestiere: cane, capra, gufo, gatto.
 
 Dalla terza ondata (29 dicembre), scelte mie da confermare:
 

@@ -8,9 +8,7 @@
    A new trade: its slug there, its entry here, its card in
    tools/og/studio.mjs (npm run og -- studio).
    What's shared (the two versions, the steps, the questions) is said
-   once, so every page offers the same thing. The guide's page says a
-   site can cost nothing if you make it yourself: here it's the other
-   step, made for you.
+   once, so every page offers the same thing.
    ============================================================ */
 import { TRADES, type TradeSlug } from "@shared/data/trades";
 import type { PageHead } from "./pages";
@@ -28,6 +26,28 @@ export interface Trade {
   search: string;
   /** Three reasons, from their working day. */
   why: { title: string; items: Chapter[] };
+  /** The page told with the trade's own things (components/trade/). */
+  show: TradeShow;
+}
+
+/** The trade's animal: it looks over the hero's phone and the form, and
+ *  picks the scene (components/trade/Scene.astro). */
+export type Animal = "dog" | "goat" | "owl" | "cat";
+
+export interface TradeShow {
+  animal: Animal;
+  /** The colours beside `accent`: the dark one, the pale one, the middle. */
+  tone: { deep: string; soft: string; mid: string };
+  /** The example site on the hero's phone: no invented name or review. */
+  site: { role: string; hook: string; action: string; list: { t: string; d: string }[] };
+  /** The scene's title. */
+  scene: { hand: string; title: string };
+  /** Four pieces: what each is today (`was`), what it is on the site (`home`). */
+  loose: { t: string; was: string; home: string }[];
+  /** The note over the four steps. */
+  steps: string;
+  /** The form's title. */
+  close: string;
 }
 
 const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
@@ -55,6 +75,29 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
         { t: "I risultati, raccontati", d: "Le storie dei tuoi clienti in una pagina, non in fondo a un feed." },
       ],
     },
+    show: {
+      animal: "goat",
+      tone: { deep: "#4a1a02", soft: "#ffe6d3", mid: "#c94a05" },
+      site: {
+        role: "Coaching e formazione",
+        hook: "Da dove vuoi ripartire?",
+        action: "Prenota una prima call",
+        list: [
+          { t: "Percorsi individuali", d: "Un obiettivo alla volta" },
+          { t: "Per i team", d: "In azienda, con chi c'è già" },
+          { t: "Workshop", d: "In gruppo, dal vivo" },
+        ],
+      },
+      scene: { hand: "e alla fine, quando?", title: "Dieci messaggi per un'ora. Oppure un tocco." },
+      loose: [
+        { t: "Prima call", was: "Martedì riesci?", home: "Prenotata" },
+        { t: "Percorso", was: "No, meglio giovedì", home: "Prenotato" },
+        { t: "Workshop", was: "Giovedì sono in aula", home: "Prenotato" },
+        { t: "Prima call", was: "Allora ti faccio sapere", home: "Prenotata" },
+      ],
+      steps: "quattro salti",
+      close: "Il primo passo è tuo.",
+    },
   },
   "liberi-professionisti": {
     who: "Sono iscritto a un albo.",
@@ -79,6 +122,29 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
         { t: "Privacy e cookie, a posto", d: "Informative, consensi e dati dei moduli: ce ne occupiamo insieme al sito." },
         { t: "Il primo appuntamento", d: "Ti scrivono dal sito, e il primo incontro si fissa da lì." },
       ],
+    },
+    show: {
+      animal: "owl",
+      tone: { deep: "#08294a", soft: "#e3f3ff", mid: "#1b7fc4" },
+      site: {
+        role: "Studio professionale",
+        hook: "Partiamo dal tuo caso.",
+        action: "Fissa il primo incontro",
+        list: [
+          { t: "Di cosa mi occupo", d: "Le materie, una per una" },
+          { t: "Lo studio", d: "Dove siamo e quando" },
+          { t: "Prima di venire", d: "Che cosa portare" },
+        ],
+      },
+      scene: { hand: "trova le differenze", title: "Nella lista siete tutti uguali. Esci dalla lista." },
+      loose: [
+        { t: "Le materie", was: "", home: "Spiegate una per una" },
+        { t: "Lo studio", was: "", home: "Indirizzo, orari, come arrivare" },
+        { t: "Chi sei", was: "", home: "Il tuo percorso, il tuo albo" },
+        { t: "Primo incontro", was: "", home: "Nuova richiesta dal sito" },
+      ],
+      steps: "quattro passaggi",
+      close: "Apriamo la pratica.",
     },
   },
   "educatori-cinofili": {
@@ -105,6 +171,29 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
         { t: "Percorsi chiari", d: "Puppy class, base, agility: chi ti scrive sa già cosa chiederti." },
       ],
     },
+    show: {
+      animal: "dog",
+      tone: { deep: "#0b3b33", soft: "#ffe9c9", mid: "#1f9d7c" },
+      site: {
+        role: "Educazione cinofila",
+        hook: "Il cane giusto ce l'hai già.",
+        action: "Prenota la prima lezione",
+        list: [
+          { t: "Puppy class", d: "Per chi ha un cucciolo" },
+          { t: "Educazione base", d: "In campo e in città" },
+          { t: "Agility", d: "Per chi vuole correre" },
+        ],
+      },
+      scene: { hand: "riporta!", title: "Oggi è sparso. Sul tuo sito torna tutto." },
+      loose: [
+        { t: "Orari", was: "in una storia", home: "Sempre lì, anche domani" },
+        { t: "Iscrizioni", was: "in un modulo a parte", home: "Si compilano sul sito" },
+        { t: "Percorsi", was: "spiegati in chat", home: "Una pagina ciascuno" },
+        { t: "Contatti", was: "in fondo alla bio", home: "A un tocco, ovunque" },
+      ],
+      steps: "quattro rimbalzi",
+      close: "Ora lancia tu.",
+    },
   },
   "olistica-yoga": {
     who: "Mi occupo di corpo e mente.",
@@ -130,6 +219,29 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
         { t: "Anche chi non ti segue", d: "C'è chi scrive «yoga» e il nome del tuo quartiere, e non sa ancora che esisti." },
       ],
     },
+    show: {
+      animal: "cat",
+      tone: { deep: "#2a1b63", soft: "#efe9ff", mid: "#6a55d8" },
+      site: {
+        role: "Yoga e benessere",
+        hook: "Un'ora solo per te.",
+        action: "Prenota una lezione",
+        list: [
+          { t: "Le pratiche", d: "Che cosa facciamo, e per chi" },
+          { t: "Gli orari", d: "Tutta la settimana" },
+          { t: "I trattamenti", d: "Su appuntamento" },
+        ],
+      },
+      scene: { hand: "dopo un giorno, puf", title: "Le storie spariscono. La tua pratica resta." },
+      loose: [
+        { t: "Yoga", was: "storia di ieri", home: "Mattina e sera" },
+        { t: "Respiro", was: "storia di lunedì", home: "In piccoli gruppi" },
+        { t: "Meditazione", was: "reel di maggio", home: "Anche per chi inizia" },
+        { t: "Trattamenti", was: "nelle storie in evidenza", home: "Su appuntamento" },
+      ],
+      steps: "quattro respiri",
+      close: "Inspira. Scrivici.",
+    },
   },
 };
 
@@ -141,12 +253,21 @@ export const TRADES_HEAD: PageHead = {
   ghost: "PER TE",
   turn: ["Il sito ", { from: "lo devi fare tu?", to: "lo facciamo noi." }],
   said: "Il sito lo devi fare tu? No: lo facciamo noi.",
-  lede: "Progettato e scritto per il tuo mestiere, con dominio, hosting, email e manutenzione. Un servizio annuale: lo vedi finito prima che vada online.",
+  lede: "Progettato e scritto per il tuo mestiere, con dominio, hosting, email e manutenzione. 300 € l'anno: lo vedi finito prima che vada online.",
   meta: {
     title: "Siti per professionisti, con dominio e hosting — Alpacode Studio",
     description: "Il sito per il tuo mestiere, fatto per te: coach e consulenti, liberi professionisti, educatori cinofili, yoga e olistica. Con dominio, hosting ed email.",
     og: "/og-studio-per.png",
   },
+};
+
+/** What the yearly service costs, in euro, the final price: the same for
+ *  every trade (the owner, 30 December). The version with the extras has
+ *  no price yet: null shows "Su richiesta". */
+export const YEARLY = 300;
+export const VERSION_PRICE: Record<string, number | null> = {
+  "sito-completo": YEARLY,
+  "sito-extra": null,
 };
 
 /** The two versions, the same for every trade. `id` is the offer the
@@ -193,8 +314,8 @@ export const TRADE_QA: Qa[] = [
     a: "Sì. Te lo mostriamo finito, lo rivediamo insieme e va online solo quando lo approvi.",
   },
   {
-    q: "Cosa comprende il servizio?",
-    a: "Il sito completo, il dominio, l'hosting, le caselle email professionali e la manutenzione per il primo anno, piccole modifiche comprese.",
+    q: "Quanto costa, e cosa comprende?",
+    a: "300 € l'anno. Comprende il sito completo, il dominio, l'hosting, le caselle email professionali e la manutenzione per il primo anno, piccole modifiche comprese.",
   },
   {
     q: "Il sito ce l'ho già. Mi serve lo stesso?",
@@ -211,9 +332,5 @@ export const TRADE_QA: Qa[] = [
   {
     q: "E se mi serve qualcosa di più particolare?",
     a: "Un'area riservata, i tuoi programmi collegati, funzioni solo tue: è un progetto su misura, e lo fa Alpacode su alpacode.it.",
-  },
-  {
-    q: "E se voglio farlo da me?",
-    a: "Si può: la Guida Sito Vetrina ti porta dalla prima pagina al sito online, con l'AI. Il sito fatto da te non costa niente; la guida, 22 €.",
   },
 ];

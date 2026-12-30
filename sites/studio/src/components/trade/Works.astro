@@ -1,0 +1,42 @@
+---
+/* The proof, seen: three real sites, each leading to its page on
+   alpacode.it. The screenshots are the house's (src/assets/work). */
+import { Image } from "astro:assets";
+import cesana from "../../../../../src/assets/work/cesana-assicuratori.webp";
+import transfer from "../../../../../src/assets/work/transfer-luxury-driver.webp";
+import tiziana from "../../../../../src/assets/work/tiziana-guerra.webp";
+import { house } from "../../data/site";
+
+interface Props {
+  where: string;
+}
+const { where } = Astro.props;
+const works = [
+  { id: "transfer-luxury-driver", name: "Transfer Luxury Driver", kind: "Autista privato", img: transfer },
+  { id: "tiziana-guerra", name: "Tiziana Guerra", kind: "Pittrice", img: tiziana },
+  { id: "cesana-assicuratori", name: "Cesana Assicuratori", kind: "Assicurazioni", img: cesana },
+];
+---
+
+<section class="fx-section">
+  <div class="fx-wrap">
+    <div class="fx-works-head" data-reveal>
+      <div class="fx-choose-head">
+        <span class="fx-hand">prima di fidarti, guarda</span>
+        <h2 class="fx-title">Siti veri, online adesso.</h2>
+      </div>
+      <a class="fx-btn fx-btn--ghost" href={house("/lavori/", where)}>Tutti i lavori <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="fx-works" data-deal>
+      {works.map((w) => (
+        <li>
+          <a class="fx-work" href={house(`/lavori/${w.id}/`, where)}>
+            <span class="fx-work-shot"><Image src={w.img} alt="" widths={[420, 840]} sizes="(max-width: 900px) 90vw, 400px" /></span>
+            <span class="fx-work-name">{w.name}</span>
+            <span class="fx-work-kind">{w.kind} <i aria-hidden="true">↗</i></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
