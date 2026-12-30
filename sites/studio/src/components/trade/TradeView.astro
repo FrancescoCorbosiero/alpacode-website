@@ -8,24 +8,26 @@ import Search from "../Search.astro";
 import Qa from "../Qa.astro";
 import ContactForm from "../ContactForm.astro";
 import SitePhone from "./SitePhone.astro";
-import Fetch from "./Fetch.astro";
+import Scene from "./Scene.astro";
 import Throw from "./Throw.astro";
 import Works from "./Works.astro";
-import DogPeek from "./DogPeek.astro";
-import { TRADE_QA, TRADE_STEPS, VERSIONS, type Trade } from "../../data/trades";
+import Peek from "./Peek.astro";
+import { TRADE_QA, TRADE_STEPS, VERSIONS, VERSION_PRICE, YEARLY, type Trade } from "../../data/trades";
+import { euro } from "../../data/site";
 
 interface Props {
   trade: Trade;
 }
 const { trade } = Astro.props;
-const show = trade.show!;
+const show = trade.show;
 ---
 
-<div class="fx-trade" style={`--ac:${trade.accent}`}>
+<div class="fx-trade" style={`--ac:${trade.accent};--earth:${show.tone.deep};--soft:${show.tone.soft};--mid:${show.tone.mid};--letters:${trade.head.ghost.length}`}>
   <Hero head={trade.head}>
     <a class="fx-btn" href="#scrivi">Voglio il mio sito <span aria-hidden="true">↓</span></a>
     <a class="fx-link fx-hero-more" href="#versioni">Cosa comprende</a>
-    <SitePhone slot="visual" site={show.site} />
+    <p class="fx-hero-price"><b>{euro(YEARLY)}</b> l'anno</p>
+    <SitePhone slot="visual" show={show} />
   </Hero>
 
   <section class="fx-section fx-paper">
@@ -39,7 +41,7 @@ const show = trade.show!;
     </div>
   </section>
 
-  <Fetch trade={trade} />
+  <Scene trade={trade} />
 
   <section class="fx-section" id="versioni">
     <div class="fx-wrap">
@@ -51,6 +53,7 @@ const show = trade.show!;
         {VERSIONS.map((v, i) => (
           <li class:list={["fx-ver", { "fx-ver--plus": i > 0 }]}>
             <h3>{v.name}</h3>
+            <p class="fx-ver-price">{VERSION_PRICE[v.id] ? <>{euro(VERSION_PRICE[v.id]!)} <small>l'anno</small></> : <small>Su richiesta</small>}</p>
             <p>{v.blurb}</p>
             <ul>
               {v.includes.map((it) => (
@@ -69,10 +72,10 @@ const show = trade.show!;
   <section class="fx-section fx-paper">
     <div class="fx-wrap">
       <div class="fx-choose-head" data-reveal>
-        <span class="fx-hand">quattro rimbalzi</span>
+        <span class="fx-hand">{show.steps}</span>
         <h2 class="fx-title">Dal primo messaggio al sito online.</h2>
       </div>
-      <Throw steps={TRADE_STEPS} />
+      <Throw animal={show.animal} steps={TRADE_STEPS} />
     </div>
   </section>
 
@@ -87,7 +90,7 @@ const show = trade.show!;
         <p class="fx-lede">Raccontaci cosa fai: ti rispondiamo con una proposta scritta.</p>
       </div>
       <div class="fx-write-card">
-        <DogPeek class="fx-write-dog" />
+        <Peek animal={show.animal} class="fx-write-dog" />
         <ContactForm offer={VERSIONS[0].id} audience={trade.name} versions />
       </div>
     </div>

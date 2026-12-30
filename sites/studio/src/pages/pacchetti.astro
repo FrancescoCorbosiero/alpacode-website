@@ -1,5 +1,7 @@
 ---
 /* The packages, with what's in them and how to start. */
+import { euro } from "../data/site";
+import { YEARLY } from "../data/trades";
 import Studio from "../layouts/Studio.astro";
 import Hero from "../components/Hero.astro";
 import Packages from "../components/Packages.astro";
@@ -32,7 +34,7 @@ const head = PAGES.pacchetti;
         </div>
         <Packages packages={PACKAGES.filter((p) => p.shelf === "siti")} />
         <p class="fx-aside" data-reveal>
-          Preferisci un servizio annuale, con dominio, hosting ed email? <a class="fx-link" href="/per/">Il sito per il tuo mestiere →</a>
+          Preferisci un servizio annuale, con dominio, hosting ed email, a {euro(YEARLY)} l'anno? <a class="fx-link" href="/per/">Il sito per il tuo mestiere →</a>
         </p>
       </div>
     </section>

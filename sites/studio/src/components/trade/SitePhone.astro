@@ -1,19 +1,20 @@
 ---
 /* The hero's visual: the thing itself. The trade's site, finished, on a
-   phone (data/trades.ts, `show.site`), with the dog looking over it.
+   phone (data/trades.ts, `show.site`), with the trade's animal looking over it.
    An example, and it says so: no invented business, name or review.
    CSS only (it's above the fold). */
 import type { TradeShow } from "../../data/trades";
-import DogPeek from "./DogPeek.astro";
+import Peek from "./Peek.astro";
 
 interface Props {
-  site: TradeShow["site"];
+  show: TradeShow;
 }
-const { site } = Astro.props;
+const { show } = Astro.props;
+const { site, animal } = show;
 ---
 
 <div class="fx-sp" role="img" aria-label={`Un esempio di sito finito, sul telefono: ${site.hook}`}>
-  <DogPeek class="fx-sp-dog" />
+  <Peek animal={animal} class="fx-sp-dog" />
   <div class="fx-sp-phone" aria-hidden="true">
     <div class="fx-sp-screen">
       <div class="fx-sp-url">tuonome.it</div>
@@ -22,8 +23,21 @@ const { site } = Astro.props;
         <small>{site.role}</small>
         <strong>{site.hook}</strong>
         <span class="fx-sp-btn">{site.action}</span>
-        <svg class="fx-sp-hills" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 40C60 0 120 10 170 36s90 20 130-6v40H0Z" fill="#1f9d7c"></path><path d="M0 58c50-24 110-22 170-6s90 8 130-4v22H0Z" fill="#157a60"></path></svg>
-        <svg class="fx-sp-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d4ff3a"></circle><path d="M6 8c10 6 10 18 0 25M34 8c-10 6-10 18 0 25" fill="none" stroke="#fff" stroke-width="3"></path></svg>
+        {animal === "dog" && (
+          <Fragment>
+            <svg class="fx-sp-hills" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 40C60 0 120 10 170 36s90 20 130-6v40H0Z" fill="var(--mid)" /><path d="M0 58c50-24 110-22 170-6s90 8 130-4v22H0Z" fill="var(--earth)" opacity="0.55" /></svg>
+            <svg class="fx-sp-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d4ff3a" /><path d="M6 8c10 6 10 18 0 25M34 8c-10 6-10 18 0 25" fill="none" stroke="#fff" stroke-width="3" /></svg>
+          </Fragment>
+        )}
+        {animal === "goat" && (
+          <svg class="fx-sp-hills" viewBox="0 0 300 84"><path d="M0 84 70 34l40 28 72-58 118 80Z" fill="var(--mid)" /><path d="M182 4l-24 19 14-2 10 9 9-10 16 1Z" fill="#fff" /><path d="M182 6v-26" stroke="var(--ink)" stroke-width="3" /><path d="M182-20h26l-7 8 7 8h-26Z" fill="#d4ff3a" stroke="var(--ink)" stroke-width="2" /><path d="M0 84c70-24 200-20 300-6v6Z" fill="var(--earth)" /></svg>
+        )}
+        {animal === "owl" && (
+          <svg class="fx-sp-hills" viewBox="0 0 300 84"><g fill="var(--mid)"><path d="M18 12h22v66H18zM66 24h16v54H66zM160 8h24v70h-24zM222 18h18v60h-18z" /></g><g fill="var(--earth)"><path d="M42 22h22v56H42zM84 6h26v72H84zM186 26h16v52h-16zM204 14h16v64h-16z" /></g><path d="M118 78l22-64 16 5-20 59Z" fill="var(--ac)" /><path d="M250 78V44c0-6 24-6 24 0v34Z" fill="#d4ff3a" /><path d="M0 76h300v8H0z" fill="var(--ink)" /></svg>
+        )}
+        {animal === "cat" && (
+          <svg class="fx-sp-hills" viewBox="0 0 300 84"><circle cx="214" cy="46" r="38" fill="var(--ac)" /><circle cx="214" cy="46" r="24" fill="#d4ff3a" /><path d="M0 60c40-16 74-16 110 0s80 16 112 0 56-10 78 0v24H0Z" fill="var(--mid)" /><path d="M0 74c40-12 74-12 110 0s80 10 190 0v10H0Z" fill="var(--earth)" /></svg>
+        )}
       </div>
       <ul class="fx-sp-list">
         {site.list.map((l) => (

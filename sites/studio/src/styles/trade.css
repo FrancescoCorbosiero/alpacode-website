@@ -1,12 +1,9 @@
 /* ============================================================
    A trade's page (components/trade/). The trade's colour (--ac) stops
    being a detail: it's the ground the hero's phone, the scene and the
-   form stand on. Volt stays the button's.
+   form stand on; --earth, --soft and --mid are its dark, its pale and
+   its middle (data/trades.ts, show.tone). Volt stays the button's.
    ============================================================ */
-.fx-trade {
-  --earth: #0b3b33;
-}
-
 /* ---------- Hero ---------- */
 .fx-trade .fx-hero {
   padding-bottom: clamp(20px, 5vh, 72px);
@@ -27,9 +24,18 @@
   /* Inside the plate, its drift included. */
   right: 0;
   bottom: -1vw;
-  font-size: 15.5vw;
+  font-size: calc(47vw / var(--letters));
   color: rgba(255, 255, 255, 0.3);
   -webkit-text-stroke: 0;
+}
+/* The price, said where the button is. */
+.fx-hero-price {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+.fx-hero-price b {
+  font: 400 34px/1 var(--display);
 }
 .fx-sp {
   position: relative;
@@ -46,7 +52,7 @@
   padding: 10px;
   border-radius: 40px;
   background: var(--ink);
-  box-shadow: 0 50px 80px -40px rgba(4, 40, 34, 0.8);
+  box-shadow: 0 50px 80px -40px rgba(11, 14, 20, 0.8);
 }
 .fx-sp-screen {
   container-type: inline-size;
@@ -84,7 +90,7 @@
   justify-items: start;
   gap: 3.4cqw;
   padding: 7cqw 5.5cqw 31cqw;
-  background: #ffe9c9;
+  background: var(--soft);
 }
 .fx-sp-hero small {
   font-size: 4cqw;
@@ -110,6 +116,7 @@
   inset: auto 0 0;
   width: 100%;
   height: 28cqw;
+  overflow: visible;
 }
 .fx-sp-ball {
   position: absolute;
@@ -235,6 +242,7 @@
 
 /* ---------- The field: the scene and the form ---------- */
 .fx-field-section {
+  overflow-x: clip;
   background: var(--ac);
   color: var(--ink);
 }
@@ -286,10 +294,11 @@
   font-weight: 600;
 }
 .fx-ft-site {
+  position: relative;
   padding: 0 clamp(12px, 1.6vw, 20px) clamp(12px, 1.6vw, 20px);
   border-radius: 26px;
   background: #fff;
-  box-shadow: 0 40px 70px -40px rgba(4, 40, 34, 0.7);
+  box-shadow: 0 40px 70px -40px rgba(11, 14, 20, 0.7);
 }
 .fx-ft-bar {
   display: flex;
@@ -338,7 +347,7 @@
 }
 .fx-ft-slot:nth-child(2) .fx-ft-item,
 .fx-ft-slot:nth-child(3) .fx-ft-item {
-  background: #ffe9c9;
+  background: var(--soft);
   color: var(--ink);
 }
 .fx-ft-item b {
@@ -362,7 +371,7 @@
   color: var(--ink);
   text-align: center;
   opacity: 0;
-  box-shadow: 0 12px 24px -12px rgba(4, 40, 34, 0.7);
+  box-shadow: 0 12px 24px -12px rgba(11, 14, 20, 0.7);
 }
 .fx-ft-was em {
   font: 600 clamp(20px, 2vw, 27px) / 1 var(--hand);
@@ -390,6 +399,252 @@
   padding: 24px 0 calc(var(--ground) + 96px);
 }
 
+.fx-ft-right {
+  position: relative;
+}
+/* Without the field's ground the stage is centred. */
+.fx-ft:not(.fx-ft--fetch) {
+  --scene-progress-color: var(--ink);
+}
+.fx-ft:not(.fx-ft--fetch) .fx-ft-stage {
+  padding-bottom: clamp(56px, 8vw, 110px);
+}
+.fx-ft:not(.fx-ft--fetch)[data-scene-live] .fx-ft-stage {
+  padding: 24px 0 56px;
+}
+
+/* The agenda. */
+.fx-ag-days,
+.fx-ag {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.fx-ag-days {
+  padding-bottom: 8px;
+  font-weight: 800;
+  text-align: center;
+}
+.fx-ag-free {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rule-ink);
+  border-radius: 18px;
+  font-weight: 700;
+  color: var(--mute-ink);
+}
+.fx-ft--agenda .fx-ft-item {
+  min-height: clamp(72px, 16svh, 140px);
+}
+.fx-ft--agenda li:nth-child(4) .fx-ft-item,
+.fx-ft--agenda li:nth-child(3) .fx-ft-item {
+  background: var(--soft);
+  color: var(--ink);
+}
+.fx-ft--agenda .fx-ft-was {
+  inset: 50% auto auto 50%;
+  width: max-content;
+  max-width: 64vw;
+  padding: 18px 24px;
+  border-radius: 26px 26px 26px 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 700;
+  translate: -50% -50%;
+}
+.fx-ft--agenda li:nth-child(3) .fx-ft-was,
+.fx-ft--agenda li:nth-child(5) .fx-ft-was {
+  border-radius: 26px 26px 6px;
+  background: var(--volt);
+  color: var(--ink);
+}
+/* While it's a message there's no hour under it. */
+[data-scene-live] .fx-ft-item:has(> [data-ft-was][style*="visibility: inherit"]) {
+  background: transparent;
+  color: transparent;
+}
+.fx-ag-story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 12px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--ac);
+  font-weight: 700;
+}
+.fx-ag-story b {
+  width: 100%;
+  font: 400 clamp(17px, 1.6vw, 22px) / 1.1 var(--display);
+}
+.fx-ag-story i {
+  font-style: normal;
+}
+
+/* The list: the site has its proportions, a little smaller. */
+.fx-ft--list .fx-ft-right {
+  padding: 5%;
+}
+.fx-list {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fx-list-card,
+.fx-list-was {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 8% 7%;
+  padding: 7%;
+  border-radius: 14px;
+  background: #dfe5ef;
+}
+.fx-list-card i,
+.fx-list-was i {
+  grid-row: 1 / 3;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #aab4c6;
+}
+.fx-list-card u,
+.fx-list-was u {
+  height: 10px;
+  border-radius: 10px;
+  background: #aab4c6;
+}
+.fx-list-was u {
+  height: 30px;
+  border-radius: 30px;
+}
+.fx-list-card u:last-child,
+.fx-list-was u:last-child {
+  width: 60%;
+}
+.fx-list-was {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  opacity: 0;
+}
+.fx-ft--list .fx-ft-site {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(300px, 56svh, 520px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.fx-list-name {
+  margin: 0;
+  padding: clamp(6px, 1.4vw, 18px) 8px;
+  align-self: center;
+  font: 400 clamp(26px, 3.6vw, 52px) / 0.98 var(--display);
+  letter-spacing: -0.02em;
+}
+.fx-list-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fx-list-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.fx-list-rows b {
+  font: 400 clamp(16px, 1.5vw, 20px) / 1.15 var(--display);
+}
+.fx-list-rows small {
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 600;
+}
+.fx-list-rows .is-new {
+  background: var(--earth);
+  color: #fff;
+}
+.fx-list-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 15%;
+  right: 5%;
+  display: grid;
+  padding: 12px 18px;
+  border: 4px solid var(--mid);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--mid);
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 800;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+.fx-list-stamp b {
+  font: 400 clamp(19px, 2.2vw, 32px) / 1 var(--display);
+}
+
+/* The flower, and the stories. */
+.fx-bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  max-width: none;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.fx-bloom path {
+  fill: var(--mid);
+  fill-opacity: 0.2;
+  stroke: var(--earth);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+.fx-ft--bloom .fx-ft-item {
+  --face: 1;
+  background: color-mix(in srgb, var(--earth) calc(var(--face) * 100%), transparent);
+  color: rgba(255, 255, 255, var(--face));
+}
+.fx-ft--bloom li:nth-child(2) .fx-ft-item,
+.fx-ft--bloom li:nth-child(3) .fx-ft-item {
+  background: color-mix(in srgb, var(--soft) calc(var(--face) * 100%), transparent);
+  color: rgba(11, 14, 20, var(--face));
+}
+.fx-ft--bloom .fx-ft-was {
+  --left: 1;
+  inset: 50% auto auto 50%;
+  width: clamp(116px, 11vw, 168px);
+  height: clamp(116px, 11vw, 168px);
+  margin: calc(clamp(116px, 11vw, 168px) / -2) 0 0 calc(clamp(116px, 11vw, 168px) / -2);
+  padding: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 61%, transparent 62%),
+    conic-gradient(var(--volt) calc(var(--left) * 360deg), var(--earth) 0);
+}
+.fx-ft--bloom .fx-ft-was b {
+  font-size: clamp(14px, 1.3vw, 19px);
+}
+.fx-ft--bloom .fx-ft-was em {
+  max-width: 6em;
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+
 /* ---------- The two versions ---------- */
 .fx-section:has(> .fx-wrap > .fx-vers),
 .fx-section:has(> .fx-wrap > .fx-works) {
@@ -404,8 +659,8 @@
 }
 .fx-ver {
   position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   gap: 18px;
   padding: clamp(26px, 3.6vw, 52px);
   border-radius: 36px;
@@ -444,6 +699,14 @@
   font-weight: 600;
   font-size: 18px;
 }
+.fx-ver .fx-ver-price {
+  font: 400 clamp(44px, 5vw, 72px) / 0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.fx-ver-price small {
+  font: 800 20px/1 var(--sans);
+  letter-spacing: 0;
+}
 .fx-ver ul {
   list-style: none;
   margin: 0;
@@ -458,6 +721,7 @@
   font-weight: 800;
 }
 .fx-ver .fx-btn {
+  margin-top: auto;
   background: var(--ink);
   color: #fff;
 }
@@ -520,6 +784,85 @@
   margin: 0;
   max-width: 17em;
   font-weight: 600;
+}
+
+/* The animal's badge travels in the ball's place. */
+.fx-throw .fx-throw-head {
+  inset: -19px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ac);
+}
+.fx-bust {
+  width: 100%;
+}
+@media (min-width: 901px) {
+  /* A stair: each step stands higher than the one before. */
+  .fx-throw--goat {
+    --rise: 46px;
+    padding-top: 60px;
+    gap: 0;
+  }
+  .fx-throw--goat li {
+    padding: 0 20px 0 0;
+    margin-top: calc(var(--rise) * var(--down, 0));
+  }
+  .fx-throw--goat li:nth-child(1) {
+    --down: 3;
+  }
+  .fx-throw--goat li:nth-child(2) {
+    --down: 2;
+  }
+  .fx-throw--goat li:nth-child(3) {
+    --down: 1;
+  }
+  .fx-throw--goat li::before,
+  .fx-throw--goat li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset: 40px 0 auto -4px;
+    width: auto;
+    height: var(--rise);
+    border: solid var(--ink);
+    border-width: 4px 0 0 4px;
+    border-radius: 0;
+  }
+  .fx-throw--goat li:first-child::before {
+    border-left: 0;
+  }
+  .fx-throw--goat .fx-throw-mark {
+    margin: 0 0 46px 16px;
+  }
+  .fx-throw--goat li > :not(.fx-throw-mark) {
+    padding-left: 16px;
+  }
+  /* A ruled line. */
+  .fx-throw--owl {
+    padding-top: 30px;
+  }
+  .fx-throw--owl li:not(:last-child)::before {
+    top: calc(var(--mark) / 2 - 2px);
+    height: 0;
+    border: 0;
+    border-top: 4px solid var(--ink);
+    border-radius: 0;
+  }
+  /* A breath: over one, under the next. */
+  .fx-throw--cat {
+    padding-top: calc(var(--high) + 30px);
+  }
+  .fx-throw--cat li:not(:last-child)::before {
+    border: 4px solid var(--ac);
+    border-bottom: 0;
+  }
+  .fx-throw--cat li:nth-child(2)::before {
+    top: calc(var(--mark) / 2);
+    transform: scaleY(-1);
+  }
+  .fx-throw--cat .fx-throw-mark {
+    margin-bottom: calc(var(--high) + 14px);
+  }
 }
 
 /* ---------- The work ---------- */
@@ -657,6 +1000,60 @@
   .fx-ft-item {
     min-height: clamp(76px, 13svh, 120px);
     padding: 12px;
+  }
+  .fx-ft:not(.fx-ft--fetch)[data-scene-live] .fx-ft-stage {
+    padding: 12px 0 44px;
+  }
+  .fx-ag {
+    gap: 7px;
+  }
+  .fx-ft--agenda .fx-ft-item {
+    padding: 10px 8px;
+  }
+  .fx-ft--agenda .fx-ft-item > b {
+    font-size: 14px;
+  }
+  .fx-ft--agenda .fx-ft-item small {
+    font-size: 12px;
+  }
+  .fx-list-card u {
+    height: 6px;
+  }
+  .fx-list-rows {
+    gap: 6px;
+  }
+  .fx-list-rows li {
+    padding: 8px 12px;
+  }
+  .fx-ft--list .fx-ft-site {
+    min-height: 0;
+  }
+  .fx-list-name {
+    font-size: 23px;
+  }
+  .fx-list-rows li {
+    display: grid;
+    gap: 0;
+  }
+  .fx-list-stamp {
+    top: 13%;
+    right: 3%;
+    padding: 7px 11px;
+    border-width: 3px;
+    font-size: 11px;
+  }
+  .fx-list-stamp b {
+    font-size: 17px;
+  }
+  .fx-bloom {
+    width: 122%;
+  }
+  .fx-ft-beats {
+    position: relative;
+    z-index: 1;
+  }
+  .fx-throw .fx-throw-head {
+    inset: -11px;
   }
   .fx-vers,
   .fx-works {

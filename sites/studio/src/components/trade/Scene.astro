@@ -1,0 +1,115 @@
+---
+/* The trade's scene, on a pinned stage: the shell every one shares (the
+   title, the trade's three reasons as the beats, the stage), then the
+   trade's own story inside it. Each is its own effect
+   (engine/effects/fetch, agenda, list, bloom); laid out (no script,
+   reduced motion) each shows its end: the site, complete. */
+import type { Trade } from "../../data/trades";
+import DogRun from "./DogRun.astro";
+
+interface Props {
+  trade: Trade;
+}
+const { trade } = Astro.props;
+const show = trade.show;
+const name = { dog: "fetch", goat: "agenda", owl: "list", cat: "bloom" }[show.animal];
+const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+const DAYS = ["Lun", "Mar", "Mer"];
+/** The agenda's six hours: a piece's index, or one still free. */
+const HOURS = [0, null, 1, 2, 3, null];
+---
+
+<section class="fx-section fx-field-section">
+  <div class="fx-wrap">
+    <div class="fx-choose-head" data-reveal>
+      <span class="fx-hand">{show.scene.hand}</span>
+      <h2 class="fx-title">{show.scene.title}</h2>
+    </div>
+  </div>
+  <div class={`fx-ft fx-ft--${name}`} data-scene={name} style="--len:4">
+    <div class="fx-ft-stage" data-scene-stage>
+      <div class="fx-wrap fx-ft-grid">
+        <ol class="fx-ft-beats" data-scene-beats>
+          {trade.why.items.map((w) => (
+            <li class="fx-ft-beat" data-scene-beat>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="fx-ft-right">
+          {name === "bloom" && (
+            <svg class="fx-bloom" viewBox="-200 -200 400 400" aria-hidden="true">
+              {petals.map((a) => (
+                <path data-petal data-a={a} transform={`rotate(${a})`} d="M0 0C-52-60-46-140 0-194 46-140 52-60 0 0Z" />
+              ))}
+            </svg>
+          )}
+          {name === "list" && (
+            <div class="fx-list" data-list aria-hidden="true">
+              {Array.from({ length: 9 }, () => (
+                <span class="fx-list-card" data-list-card><i /><u /><u /></span>
+              ))}
+            </div>
+          )}
+          <div class="fx-ft-site" data-ft-site>
+            <div class="fx-ft-bar" aria-hidden="true"><i></i><i></i><i></i><span>tuonome.it</span></div>
+            {name === "agenda" && (
+              <Fragment>
+                <ol class="fx-ag-days" aria-hidden="true">{DAYS.map((d) => <li>{d}</li>)}</ol>
+                <ul class="fx-ag">
+                  {HOURS.map((k) =>
+                    k === null ? (
+                      <li class="fx-ag-free">libero</li>
+                    ) : (
+                      <li class="fx-ft-slot">
+                        <div class="fx-ft-item" data-ft-item>
+                          <b>{show.loose[k].t}</b>
+                          <small>{show.loose[k].home}</small>
+                          <span class="fx-ft-was" data-ft-was aria-hidden="true">{show.loose[k].was}</span>
+                        </div>
+                      </li>
+                    ),
+                  )}
+                </ul>
+                <div class="fx-ag-story" data-ag-story><b>Le storie dei clienti</b><span>Da dove partivano</span><i aria-hidden="true">→</i><span>Dove sono arrivati</span></div>
+              </Fragment>
+            )}
+            {name === "list" && (
+              <Fragment>
+                <p class="fx-list-name">Studio <br />Il tuo nome</p>
+                <ul class="fx-list-rows">
+                  {show.loose.map((l, i) => (
+                    <li class:list={{ "is-new": i === show.loose.length - 1 }} data-list-row><b>{l.t}</b><small>{l.home}</small></li>
+                  ))}
+                </ul>
+                <span class="fx-list-stamp" data-list-stamp>Privacy e cookie<b>a posto</b></span>
+                <span class="fx-list-was" data-ft-was aria-hidden="true"><i /><u /><u /></span>
+              </Fragment>
+            )}
+            {(name === "fetch" || name === "bloom") && (
+              <ul class="fx-ft-slots">
+                {show.loose.map((l) => (
+                  <li class="fx-ft-slot">
+                    <div class="fx-ft-item" data-ft-item>
+                      <b>{l.t}</b>
+                      <small>{l.home}</small>
+                      <span class="fx-ft-was" data-ft-was aria-hidden="true"><b>{l.t}</b><em>{l.was}</em></span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+      {name === "fetch" && (
+        <Fragment>
+          <div class="fx-ft-ground" aria-hidden="true" />
+          <div class="fx-ft-dog" data-ft-dog><DogRun /></div>
+        </Fragment>
+      )}
+      <div data-scene-progress aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
