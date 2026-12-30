@@ -53,6 +53,11 @@ Dalla chat del 29 dicembre:
   nessuna durata minima, disdici quando vuoi. È anche quello che si paga
   dal secondo anno per il sito fatto nel corso «AI al lavoro»
   (`shared/data/hosting-plan.ts`, un prezzo solo per i due siti).
+- **Hosting o sito annuale** (30 dicembre): il piano di Hosting è per chi
+  un sito ce l'ha già; chi parte da zero va ai siti per mestiere dello
+  Studio (`/per/`), un servizio annuale con le piccole modifiche
+  comprese. Hosting lo dice sotto il piano, nelle domande, in fondo e su
+  `/attiva/` (`NEW_SITE` in `sites/hosting/src/data/plan.ts`).
 - **Niente «IVA inclusa» sui siti**: i prezzi sono quelli finali e basta.
   La formula fiscale esatta, dove serve, la dà il commercialista.
 - **Lo Studio ospita tutte le offerte pronte**: i pacchetti e le campagne
@@ -490,12 +495,6 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 ## Decisioni aperte
 
-- **Il piano Hosting e il sito per mestiere** (`/per/*` sullo Studio): da
-  spiegare meglio. Il piano dice «quello che hai già, o uno nuovo», ma il
-  sito nuovo è un lavoro a parte; il servizio annuale comprende le piccole
-  modifiche, che su Hosting sono il gradino sopra, «Su proposta».
-  E la domanda «Il sito lo fate voi?» manda solo su alpacode.it, mentre i
-  siti per mestiere sono sullo Studio.
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le condizioni del servizio per esteso (contratto, uso accettabile, dati), le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
   Finché non sono decise, nessun prezzo e nessuna promessa vanno

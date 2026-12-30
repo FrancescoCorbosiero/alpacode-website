@@ -902,6 +902,31 @@ a {
   }
 }
 
+/* No site yet: the studio's door, under the two rungs. */
+.hs-new {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+  gap: 14px clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--ink);
+}
+.hs-new h3 {
+  margin: 0;
+  font: 400 clamp(20px, 2vw, 26px)/1.15 var(--display);
+}
+.hs-new p {
+  margin: 0;
+  color: var(--mute);
+}
+@media (max-width: 820px) {
+  .hs-new {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
 /* The person. */
 .hs-person {
   display: grid;
