@@ -6,20 +6,17 @@
    Buying on the site. Each offer has a `checkout`: null until the
    product exists on a payment provider; then its link and the
    provider:
-     lemonsqueezy  the checkout link of the product (Lemon Squeezy,
-                   now part of Stripe): it opens as an overlay on the
-                   page (lib/checkout.ts loads lemon.js on demand);
-     gumroad       the product's gumroad.com link: overlay too
-                   (gumroad.js, on demand);
-     stripe        a Stripe Payment Link: the visitor goes to Stripe's
-                   page and comes back to /grazie/.
+     stripe        a Stripe Payment Link (the owner's choice): the
+                   visitor pays on Stripe's page and comes back to
+                   /grazie/; the site emails the files;
+     gumroad       the product's gumroad.com link, on Gumroad's page:
+                   Gumroad delivers the files.
    Without a checkout the button becomes "Chiedi", which opens the
    contact form with the product already chosen.
-   A merchant of record (Lemon Squeezy, Gumroad) handles EU VAT on
-   digital products and delivers the files; with Stripe alone the VAT
-   is yours. Set the provider's success URL to
-   https://studio.alpacode.it/grazie/ and its webhook to
-   /api/checkout/<provider> (README, "Buying on the site").
+   `files` is what a Stripe sale delivers: names, never the files
+   themselves (they are paid for, the repo is public). They sit on the
+   server (lib/server/delivery.ts). How to set it all up: README,
+   "Buying on the site".
 
    Prices are final prices to the consumer (no page says anything about VAT). The
    contents are a draft of each product: line them up with the real
@@ -27,11 +24,20 @@
    ============================================================ */
 
 import { HOSTING_FEE } from "@shared/data/hosting-plan";
-export type Provider = "lemonsqueezy" | "gumroad" | "stripe";
+export type Provider = "stripe" | "gumroad";
 
 export interface Checkout {
   provider: Provider;
   url: string;
+}
+
+export interface ProductFile {
+  /** The file's name on the server, and the buyer's. */
+  file: string;
+  /** What it is, in the email's subject. */
+  name: string;
+  /** In the email's button: "Scarica la guida". */
+  label: string;
 }
 
 export interface Offer {
@@ -40,6 +46,7 @@ export interface Offer {
   /** Euro, the final price; null until it's set. */
   price: number | null;
   checkout: Checkout | null;
+  files: ProductFile[];
   blurb: string;
   includes: string[];
   featured?: boolean;
@@ -91,12 +98,16 @@ export const MARKETING = {
   ] as Chapter[],
 };
 
+const GUIDE_FILE: ProductFile = { file: "guida-sito-vetrina.pdf", name: GUIDE.name, label: "la guida" };
+const MARKETING_FILE: ProductFile = { file: "modulo-marketing.pdf", name: MARKETING.name, label: "il modulo Marketing" };
+
 export const GUIDE_OFFERS: Offer[] = [
   {
     id: "guida",
     name: "La guida",
     price: GUIDE.price,
     checkout: null,
+    files: [GUIDE_FILE],
     blurb: "Crea e gestisci il tuo sito vetrina, da solo.",
     includes: ["La guida Sito Vetrina", "Da leggere su telefono o computer", "Tua, per sempre"],
   },
@@ -105,6 +116,7 @@ export const GUIDE_OFFERS: Offer[] = [
     name: "Guida + Marketing",
     price: GUIDE.price + MARKETING.price,
     checkout: null,
+    files: [GUIDE_FILE, MARKETING_FILE],
     blurb: "Il sito, e i clienti che lo trovano.",
     includes: ["La guida Sito Vetrina", `Il modulo Marketing (+${MARKETING.price} €)`, "Google, social, misure"],
     featured: true,
@@ -137,6 +149,7 @@ export const COURSE = {
   /** Euro, the final price; null until it's set (the page then asks). */
   price: null as number | null,
   checkout: null as Checkout | null,
+  files: [] as ProductFile[],
   modules: [
     { t: "Cosa delegare", d: "Cosa dare all'AI, cosa no, e come controllare quello che fa." },
     { t: "I tuoi assistenti", d: "Istruzioni e flussi per il tuo mestiere: email, preventivi, contenuti, ricerche." },

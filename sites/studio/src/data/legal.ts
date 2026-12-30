@@ -2,8 +2,7 @@
    The studio's legal pages, written to match what the site does
    today (a contact form, cookieless statistics, purchases through a
    payment provider, ad pixels only if consented): change the site,
-   change them. Before the first online checkout: the digital
-   withdrawal function (docs/status.md, «Decisioni aperte»). The
+   change them. Withdrawing from a purchase is /recesso/. The
    site terms are the house's (alpacode.it/termini), same company.
    Bodies are rendered with set:html.
    ============================================================ */
@@ -33,7 +32,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       { h: "Titolare del trattamento", body: controller },
       {
         h: "Quali dati raccogliamo",
-        body: "<p>Quelli che ci dai tu: nel modulo di contatto (nome, email, telefono se vuoi, cosa ti serve, il messaggio) e quando prenoti una call. Quando compri un prodotto, i dati dell'acquisto li raccoglie il fornitore del pagamento (vedi sotto): a noi arrivano nome, email, prodotto e importo, per consegnarti quello che hai comprato e per la fatturazione.</p><p>Nome ed email servono per risponderti, il resto è facoltativo. Non prendiamo decisioni automatizzate su di te e non vendiamo i tuoi dati.</p><p>Come ogni sito, i server e Cloudflare trattano anche dati tecnici, come l'indirizzo IP, per far arrivare le pagine e fermare gli abusi.</p>",
+        body: "<p>Quelli che ci dai tu: nel modulo di contatto (nome, email, telefono se vuoi, cosa ti serve, il messaggio), quando prenoti una call e quando recedi da un acquisto (nome, email, cosa hai comprato). Quando compri un prodotto, i dati dell'acquisto li raccoglie il fornitore del pagamento (vedi sotto): a noi arrivano nome, email, prodotto e importo, per consegnarti quello che hai comprato e per la fatturazione.</p><p>Nome ed email servono per risponderti, il resto è facoltativo. Non prendiamo decisioni automatizzate su di te e non vendiamo i tuoi dati.</p><p>Come ogni sito, i server e Cloudflare trattano anche dati tecnici, come l'indirizzo IP, per far arrivare le pagine e fermare gli abusi.</p>",
       },
       {
         h: "Perché, e su che base",
@@ -45,7 +44,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Chi ci aiuta",
-        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito. Per i pagamenti usiamo un fornitore che agisce come venditore o come processore dei pagamenti (<strong>Lemon Squeezy</strong>, <strong>Gumroad</strong> o <strong>Stripe</strong>): i dati della carta li tratta solo lui, secondo la sua informativa. Se accetti i cookie di marketing, <strong>Meta</strong> e <strong>Google</strong> misurano l'efficacia degli annunci.</p><p>Se ci scrivi su <strong>WhatsApp</strong>, il messaggio passa anche da Meta, secondo la sua informativa.</p><p>Alcuni di questi fornitori hanno sede negli Stati Uniti o possono trattare dati lì: in quel caso il trasferimento si appoggia alle garanzie del GDPR, cioè una decisione di adeguatezza o le clausole contrattuali tipo della Commissione europea.</p>",
+        body: "<p><strong>Amazon Web Services (SES)</strong> consegna le email del modulo. <strong>Cal.com</strong> gestisce le prenotazioni delle call. <strong>Umami Cloud</strong> (cloud.umami.is) conta le visite, in forma aggregata e senza cookie. <strong>Cloudflare</strong> distribuisce e protegge il sito. I pagamenti li gestisce <strong>Stripe</strong>: i dati della carta li tratta solo lui, secondo la sua informativa. Se accetti i cookie di marketing, <strong>Meta</strong> e <strong>Google</strong> misurano l'efficacia degli annunci.</p><p>Se ci scrivi su <strong>WhatsApp</strong>, il messaggio passa anche da Meta, secondo la sua informativa.</p><p>Alcuni di questi fornitori hanno sede negli Stati Uniti o possono trattare dati lì: in quel caso il trasferimento si appoggia alle garanzie del GDPR, cioè una decisione di adeguatezza o le clausole contrattuali tipo della Commissione europea.</p>",
       },
       { h: "Cookie", body: '<p>I dettagli, e come cambiare idea, nella <a href="/cookie/">Cookie policy</a>.</p>' },
       {
@@ -73,7 +72,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Pagamenti e prenotazioni",
-        body: "<p>Quando apri il pagamento di un prodotto o prenoti una call, il fornitore (Lemon Squeezy, Gumroad, Stripe, Cal.com) imposta i cookie tecnici che gli servono, sul suo dominio, secondo la sua policy.</p>",
+        body: "<p>Quando apri il pagamento di un prodotto o prenoti una call, il fornitore (Stripe, Cal.com) imposta i cookie tecnici che gli servono, sul suo dominio, secondo la sua policy.</p>",
       },
       {
         h: "Cambiare idea",
@@ -93,7 +92,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Il pagamento",
-        body: "<p>Avviene sulla pagina del fornitore del pagamento (Lemon Squeezy, Gumroad o Stripe), che può agire come venditore registrato e occuparsi dell'IVA e della ricevuta. Non vediamo e non conserviamo i dati della tua carta.</p>",
+        body: "<p>Avviene sulla pagina di Stripe, che ti manda la ricevuta. Chi vende è Alpacode: se ti serve la fattura, scrivici appena hai comprato. Non vediamo e non conserviamo i dati della tua carta.</p>",
       },
       {
         h: "La consegna",
@@ -101,7 +100,7 @@ export const LEGAL: Record<"privacy" | "cookie" | "vendita", LegalDoc> = {
       },
       {
         h: "Recesso",
-        body: "<p>Se sei un consumatore hai 14 giorni dall'acquisto per ripensarci, senza dare spiegazioni: scrivici con il tuo nome e il prodotto, e ti rimborsiamo entro 14 giorni. Per i contenuti digitali, il diritto di recesso non si applica una volta iniziato il download o l'accesso, se al momento dell'acquisto hai dato il tuo consenso e accettato di perderlo (art. 59, lett. o, Codice del Consumo). Se il prodotto non funziona o non corrisponde alla descrizione, scrivici: lo sistemiamo o ti rimborsiamo.</p>",
+        body: "<p>Se sei un consumatore hai 14 giorni dall'acquisto per ripensarci, senza dare spiegazioni: usa la pagina <a href=\"/recesso/\">Recedere dal contratto qui</a>, sempre in fondo al sito, o scrivici, e ti rimborsiamo entro 14 giorni. Per i contenuti digitali, il diritto di recesso non si applica una volta iniziato il download o l'accesso, se al momento dell'acquisto hai dato il tuo consenso e accettato di perderlo (art. 59, lett. o, Codice del Consumo). È quello che fai accettando queste condizioni al pagamento: chiedi la consegna immediata, e sai che dal download il recesso non c'è più. Se il prodotto non funziona o non corrisponde alla descrizione, scrivici: lo sistemiamo o ti rimborsiamo.</p>",
       },
       {
         h: "Corsi con un servizio incluso",

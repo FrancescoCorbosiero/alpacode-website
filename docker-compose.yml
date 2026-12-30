@@ -141,7 +141,6 @@ services:
       CONTACT_FROM_EMAIL: "${CONTACT_FROM_EMAIL:-info@alpacode.it}"
       # Buying on the site — sites/studio/README.md, "Buying on the site".
       ORDERS_LEDGER: "${ORDERS_LEDGER:-/app/data/orders.jsonl}"
-      LEMONSQUEEZY_WEBHOOK_SECRET: "${LEMONSQUEEZY_WEBHOOK_SECRET:-}"
       STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-}"
       GUMROAD_WEBHOOK_KEY: "${GUMROAD_WEBHOOK_KEY:-}"
       GUMROAD_SELLER_ID: "${GUMROAD_SELLER_ID:-}"

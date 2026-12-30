@@ -2240,6 +2240,17 @@ a.fx-verb:hover {
   outline: 3px solid var(--volt);
   outline-offset: 3px;
 }
+[data-withdraw] [data-step]:not([hidden]) {
+  display: grid;
+  gap: 18px;
+}
+.fx-withdraw-text {
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
+[data-step="confirm"]:focus {
+  outline: none;
+}
 .fx-form-offer {
   margin: 0;
   padding: 12px 16px;

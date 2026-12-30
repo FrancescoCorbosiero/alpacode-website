@@ -32,6 +32,7 @@ npm run studio:start    # node sites/studio/dist/server/entry.mjs
 | `/prodotti/` | the do-it-yourself products: `/prodotti/guida-sito-vetrina/` (22 € + the marketing module, 48 €), `/prodotti/ai-al-lavoro/` (the crash course) |
 | `/contatti/` | the form (a link can choose the offer: `?pacchetto=<id>`, `?prodotto=<id>`), the call, email, WhatsApp |
 | `/grazie/` | where a payment provider brings the buyer back (`noindex`) |
+| `/recesso/` | the withdrawal function for consumers (art. 54-bis, Codice del consumo): fill, confirm, a receipt by email; recorded in `ORDERS_LEDGER` |
 | `/privacy/`, `/cookie/`, `/condizioni-di-vendita/` | drafts; the site terms are the house's |
 
 Every page: the hook that turns the worry around (`components/Turn.astro`,
@@ -67,19 +68,39 @@ Every offer has a `checkout` in `src/data/products.ts` (packages in
 provider — the button then says "Chiedi" and opens the contact form with
 the offer chosen — or `{ provider, url }`:
 
-| Provider | `url` | On the page | Webhook (set it at the provider) | Secret (.env) |
-| --- | --- | --- | --- | --- |
-| `lemonsqueezy` | the product's checkout link | an overlay (lemon.js, fetched on intent) | `/api/checkout/lemonsqueezy`, event `order_created` | `LEMONSQUEEZY_WEBHOOK_SECRET` |
-| `gumroad` | the product's gumroad.com link | Gumroad's page | Ping URL `/api/checkout/gumroad?key=…` | `GUMROAD_WEBHOOK_KEY` (+ `GUMROAD_SELLER_ID`) |
-| `stripe` | a Payment Link | Stripe's page | `/api/checkout/stripe`, event `checkout.session.completed` | `STRIPE_WEBHOOK_SECRET` |
+| Provider | `url` | Webhook (set it at the provider) | Secret (.env) |
+| --- | --- | --- | --- |
+| `stripe` (in use) | a Payment Link | `/api/checkout/stripe`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded` | `STRIPE_WEBHOOK_SECRET` |
+| `gumroad` | the product's gumroad.com link | Ping URL `/api/checkout/gumroad?key=…` | `GUMROAD_WEBHOOK_KEY` (+ `GUMROAD_SELLER_ID`) |
 
-Set the provider's success URL to `https://studio.alpacode.it/grazie/`.
-A merchant of record (Lemon Squeezy — now part of Stripe — or Gumroad)
-handles EU VAT on digital products and delivers the files; with Stripe
-alone the VAT is yours. A verified sale is appended to `ORDERS_LEDGER`
-(one JSON per line, the `studio-data` volume) and emailed to the studio;
-an unsigned or stale notification is refused (401), a provider without its
-secret gets 503 so it retries once configured.
+A verified sale is appended to `ORDERS_LEDGER` (one JSON per line, the
+`studio-data` volume) and emailed to the studio; an unsigned or stale
+notification is refused (401), a provider without its secret gets 503 so
+it retries once configured.
+
+**Stripe sends no file**: the site does (`src/lib/server/delivery.ts`).
+The button adds the offer's id to the link; when the paid amount covers
+that offer, the buyer gets an email with a signed link per file
+(`Offer.files`), served by `/api/scarica`. The studio's notice says
+whether it left, and has the links to forward by hand if not.
+
+Putting a product on sale:
+
+1. **The file** goes on the server, never in this public repo, named as in
+   `Offer.files`: `docker compose cp guida-sito-vetrina.pdf
+   alpacode-studio:/app/data/` (another folder: `PRODUCT_FILES`).
+2. **Stripe, Public details**: the terms of service URL
+   (`https://studio.alpacode.it/condizioni-di-vendita/`) and the privacy
+   one (`/privacy/`).
+3. **The Payment Link**: the same price as in `products.ts`, in euro;
+   terms of service required; after the payment, redirect to
+   `https://studio.alpacode.it/grazie/`.
+4. **The webhook**, as above; its signing secret in `.env`.
+5. **`checkout`** in `products.ts`: `{ provider: "stripe", url: "https://buy.stripe.com/…" }`.
+6. `docker compose up -d --build`, then buy it once.
+
+With Stripe alone the seller is Alpacode: invoices and VAT are ours.
+Lemon Squeezy was removed: it closes on 31 March 2027.
 
 ## Ads, consent, analytics
 
