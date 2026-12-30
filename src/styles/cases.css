@@ -40,6 +40,17 @@
   --hl: #4fa56f;
   --hl-a: 45%;
 }
+.cst--box {
+  --st: #0d0c0a;
+  --st-ink: #f6f4ef;
+  --st-accent: #f7b500;
+  --st-glow: rgba(190, 132, 0, 0.42);
+  --st-mark: #f7b500;
+  --end: #f7b500;
+  --end-ink: #0d0c0a;
+  --hl: #f7b500;
+  --hl-a: 60%;
+}
 .cst--sheet {
   --st: #0f0f16;
   --st-ink: #f5f1e6;
@@ -485,6 +496,25 @@
   height: 5px;
   background: #f6efe0;
 }
+/* The shoebox: the lid, wider than the box, and the size label on its end. */
+.cst--box .cst-marker {
+  --w: 50px;
+  top: -30px;
+  height: 30px;
+  background: linear-gradient(var(--st-mark), var(--st-mark)) 50% 100% / 44px 20px no-repeat;
+}
+.cst--box .cst-marker::before {
+  inset: 0 0 auto;
+  height: 9px;
+  background: var(--st-ink);
+}
+.cst--box .cst-marker::after {
+  right: 8px;
+  bottom: 5px;
+  width: 13px;
+  height: 9px;
+  background: linear-gradient(var(--st), var(--st)) 50% 50% / 7px 2px no-repeat, var(--st-ink);
+}
 /* The policy: a sheet, its lines, its seal. */
 .cst--sheet .cst-marker {
   --w: 28px;
@@ -553,6 +583,7 @@
   }
   /* Clear of the phone above it. */
   .cst--pallet .cst-marker,
+  .cst--box .cst-marker,
   .cst--sheet .cst-marker {
     scale: 0.66;
     transform-origin: 50% 100%;

@@ -48,7 +48,7 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
         <h2 id="cst-strength-title" data-split="lines">{s.strength.title[lang]}</h2>
         <p data-reveal>{s.strength.text[lang]}</p>
       </div>
-      <CaseClip clip={s.strength.clip} bar={bar} lang={lang} class="cst-strength-clip" />
+      <CaseClip clip={s.strength.clip} bar={s.strength.clip.host ?? bar} lang={lang} class="cst-strength-clip" />
       <ul class="cst-points">
         {
           s.strength.points.map((pt) => (
@@ -141,9 +141,9 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
           <article class="cst-detail">
             <div class="cst-detail-shot" data-clip>
               {d.clip ? (
-                <CaseClip clip={d.clip} bar={bar} lang={lang} />
+                <CaseClip clip={d.clip} bar={d.clip.host ?? bar} lang={lang} />
               ) : (
-                <BrowserFrame shot={d.shot.src} alt={d.shot.alt[lang]} bar={bar} sizes="(max-width: 900px) 100vw, 860px" />
+                <BrowserFrame shot={d.shot.src} alt={d.shot.alt[lang]} bar={d.shot.host ?? bar} sizes="(max-width: 900px) 100vw, 860px" />
               )}
             </div>
             <div class="cst-detail-text" data-reveal>
