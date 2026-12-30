@@ -5,7 +5,7 @@ import { localizePath } from "../i18n/utils";
 import { footer } from "../i18n/ui";
 import { business, companyLine, tagline } from "@shared/data/business";
 import { COMPARTMENTS, DOORS, doorTo } from "@shared/data/compartments";
-import { TRADES, tradePath } from "@shared/data/trades";
+import { TRADES } from "@shared/data/trades";
 import { SERVICE_PAGES, serviceHref } from "../data/service-pages";
 import BookCall from "./BookCall.astro";
 import Alpaca from "./Alpaca.astro";
@@ -69,19 +69,11 @@ const columns: FootGroup[][] = [
     },
   ],
   [
-    // The sites made for a trade: the studio's pages, in Italian only.
-    ...(lang === "it"
-      ? [
-          {
-            title: footer.offers[lang],
-            links: TRADES.map((t) => ({
-              href: doorTo("studio", tradePath(t.slug), { site: "house", where: "footer" }),
-              label: t.label[lang],
-              external: true,
-            })),
-          },
-        ]
-      : []),
+    {
+      // The bespoke site for a trade; the studio's own footer has its ready-made ones.
+      title: footer.offers[lang],
+      links: TRADES.map((t) => ({ href: localizePath(`offerta/${t.slug}`, lang), label: t.label[lang] })),
+    },
     {
       // The marketing, on its own site (shared/data/compartments.ts).
       title: footer.marketing[lang],

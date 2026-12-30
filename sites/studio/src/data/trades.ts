@@ -1,8 +1,9 @@
 /* ============================================================
    /per/<slug>/ — the site made for a trade: one page per kind of
    professional, on one template (pages/per/[slug].astro). The trades
-   and their addresses: shared/data/trades.ts (the house links them and
-   redirects its old /offerta/<slug> here).
+   and their addresses: shared/data/trades.ts (the house has
+   its own page for each, /offerta/<slug>, for the bespoke site: another
+   offer, other words, another search. Never copy a sentence across).
 
    A new trade: its slug there, its entry here, its card in
    tools/og/studio.mjs (npm run og -- studio).
@@ -38,10 +39,10 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
       ghost: "COACH",
       turn: ["La tua competenza ", { from: "online non si vede?", to: "adesso si vede." }],
       said: "La tua competenza online non si vede? Adesso si vede.",
-      lede: "Coach, consulente, formatore: il primo colloquio oggi avviene online. Un sito curato fa la differenza tra «ci penso» e «prenoto». Lo costruiamo noi, con dominio, hosting ed email.",
+      lede: "Chi sta per sceglierti ti cerca. Se trova un profilo e due righe di bio, passa al prossimo. Il sito te lo facciamo noi, pronto da usare: dominio, hosting, email e piccole modifiche in un servizio annuale.",
       meta: {
         title: "Sito per coach e consulenti, con dominio e hosting — Alpacode Studio",
-        description: "Il sito per coach, consulenti e formatori, fatto per te: dominio, hosting, prenotazioni. Lo vedi finito prima che vada online.",
+        description: "Il sito pronto per coach, consulenti e formatori: lo facciamo noi, in un servizio annuale con dominio, hosting, email e piccole modifiche. Lo vedi finito prima che vada online.",
         og: "/og-studio-per-coach-consulenti.png",
       },
     },
@@ -49,9 +50,9 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
     why: {
       title: "Prima di parlarti, ti cercano.",
       items: [
-        { t: "Autorevole, subito", d: "Un sito serio dice quanto vali prima ancora di parlare." },
-        { t: "L'agenda, collegata", d: "Calendario e modulo contatti: chi è convinto prenota, senza dieci messaggi." },
-        { t: "I risultati, raccontati", d: "Casi e testimonianze dei tuoi clienti, dove chi ti valuta li trova." },
+        { t: "Autorevole, subito", d: "Chi arriva capisce in un minuto cosa fai, per chi e come." },
+        { t: "L'agenda, collegata", d: "Chi è convinto prenota da solo, senza dieci messaggi per trovare un'ora." },
+        { t: "I risultati, raccontati", d: "Le storie dei tuoi clienti in una pagina, non in fondo a un feed." },
       ],
     },
   },
@@ -63,10 +64,10 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
       ghost: "STUDIO",
       turn: ["Chi ti cerca ", { from: "trova una directory?", to: "trova te." }],
       said: "Chi ti cerca trova una directory? Ora trova te.",
-      lede: "Avvocato, commercialista, architetto, psicologo: chi ha bisogno di te parte da una ricerca. Senza un sito tuo, a presentarti è una directory. Ne costruiamo uno serio, con dominio, hosting ed email.",
+      lede: "Nella lista di una directory sei un nome tra tanti, con lo stesso riquadro degli altri. Ti diamo un posto tuo, fatto da noi: dominio, hosting, email e piccole modifiche in un servizio annuale.",
       meta: {
         title: "Sito per liberi professionisti, con dominio e hosting — Alpacode Studio",
-        description: "Il sito per avvocati, commercialisti, architetti e psicologi, fatto per te: dominio, hosting, privacy. Lo vedi finito prima che vada online.",
+        description: "Il sito pronto per avvocati, commercialisti, architetti e psicologi: un servizio annuale con dominio, hosting, email e piccole modifiche. Lo vedi finito prima che vada online.",
         og: "/og-studio-per-liberi-professionisti.png",
       },
     },
@@ -74,9 +75,9 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
     why: {
       title: "Il tuo studio, anche online.",
       items: [
-        { t: "Una presenza credibile", d: "Uno studio online all'altezza del lavoro che fai." },
+        { t: "Una presenza credibile", d: "Il tuo nome, le tue materie, il tuo indirizzo: non un riquadro uguale agli altri." },
         { t: "Privacy e cookie, a posto", d: "Informative, consensi e dati dei moduli: ce ne occupiamo insieme al sito." },
-        { t: "Il primo appuntamento", d: "Un modulo riservato per le richieste, e per fissare il primo incontro." },
+        { t: "Il primo appuntamento", d: "Ti scrivono dal sito, e il primo incontro si fissa da lì." },
       ],
     },
   },
@@ -88,10 +89,10 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
       ghost: "BAU",
       turn: ["Il tuo metodo ", { from: "lo conosce solo il campo?", to: "ha un posto suo." }],
       said: "Il tuo metodo lo conosce solo il campo? Ora ha un posto suo.",
-      lede: "Il passaparola riempie i corsi, i social tengono vivo il gruppo. Ma chi cerca «educatore cinofilo» nella tua zona trova altri. Un sito tuo mette ordine: chi sei, il metodo, i percorsi, le prenotazioni. Lo costruiamo noi, con dominio, hosting ed email.",
+      lede: "Il divano è già mangiato e il cucciolo ha tre mesi: qualcuno, stasera, cerca uno come te. Fatti trovare con un sito che facciamo noi: dominio, hosting, email e piccole modifiche in un servizio annuale.",
       meta: {
         title: "Sito per educatori cinofili, con dominio e hosting — Alpacode Studio",
-        description: "Il sito per educatori e addestratori cinofili, fatto per te: metodo, percorsi e prenotazioni in un posto solo. Lo vedi finito prima che vada online.",
+        description: "Il sito pronto per educatori e addestratori cinofili: lo facciamo noi, in un servizio annuale con dominio, hosting, email e piccole modifiche. Lo vedi finito prima che vada online.",
         og: "/og-studio-per-educatori-cinofili.png",
       },
     },
@@ -99,9 +100,9 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
     why: {
       title: "Un cucciolo a casa. E ora?",
       items: [
-        { t: "Trovato, non solo seguito", d: "Chi ha appena preso un cucciolo parte da Google, non da Instagram." },
-        { t: "Basta link sparsi", d: "Form di Google, Calendly, pagine social: tutto in un posto solo, ed è tuo." },
-        { t: "Percorsi chiari", d: "Metodo, percorsi e prezzi spiegati bene: chi ti scrive ha già capito cosa fai." },
+        { t: "Trovato, non solo seguito", d: "Il gruppo ti segue già. Chi ha un cucciolo da ieri, ancora no." },
+        { t: "Un link solo", d: "Iscrizioni, orari, contatti: in bio ne metti uno, e porta a casa tua." },
+        { t: "Percorsi chiari", d: "Puppy class, base, agility: chi ti scrive sa già cosa chiederti." },
       ],
     },
   },
@@ -113,10 +114,10 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
       ghost: "RESPIRA",
       turn: ["La tua pratica ", { from: "si perde tra le storie?", to: "ha una casa." }],
       said: "La tua pratica si perde tra le storie? Ora ha una casa.",
-      lede: "Discipline, percorsi, sensibilità: nessuno lavora come te. Ma sui social tutto scorre e tutto si somiglia. Un sito tuo dà ordine a quello che fai: chi sei, le pratiche, gli orari, le prenotazioni. Lo costruiamo noi, con dominio, hosting ed email.",
+      lede: "Una storia dura un giorno. L'orario delle lezioni serve tutto l'anno. Ti facciamo noi un posto che resta: dominio, hosting, email e piccole modifiche in un servizio annuale.",
       meta: {
         title: "Sito per yoga e discipline olistiche, con dominio e hosting — Alpacode Studio",
-        description: "Il sito per insegnanti di yoga e operatori olistici, fatto per te: pratiche, orari e prenotazioni in un posto solo. Lo vedi finito prima che vada online.",
+        description: "Il sito pronto per insegnanti di yoga e operatori olistici: un servizio annuale con dominio, hosting, email e piccole modifiche. Lo vedi finito prima che vada online.",
         og: "/og-studio-per-olistica-yoga.png",
       },
     },
@@ -124,9 +125,9 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
     why: {
       title: "Uno spazio che ti somiglia.",
       items: [
-        { t: "La tua energia, non un template", d: "Un sito che rispecchia il tuo modo di lavorare, dalle parole ai colori." },
-        { t: "Le pratiche, in chiaro", d: "Discipline, orari e prezzi in ordine, non sparsi tra post e storie." },
-        { t: "Anche chi non ti segue", d: "Su Google ti cerca chi non ti conosce ancora: con la tua disciplina e la tua zona." },
+        { t: "La tua energia, non un template", d: "Le parole e i colori partono da te, non da una schermata già vista." },
+        { t: "Le pratiche, in chiaro", d: "Che cosa fai, quando e quanto costa: si legge senza scorrere tre mesi di post." },
+        { t: "Anche chi non ti segue", d: "C'è chi scrive «yoga» e il nome del tuo quartiere, e non sa ancora che esisti." },
       ],
     },
   },
@@ -156,7 +157,7 @@ export const VERSIONS = [
     name: "Il sito completo",
     blurb: "Tutto quello che serve per stare online: lo costruiamo, lo pubblichiamo e lo seguiamo per un anno.",
     includes: [
-      "Il sito, scritto e progettato su misura",
+      "Il sito, scritto e progettato per te",
       "Il dominio (per esempio nometuo.it)",
       "L'hosting, gestito da noi",
       "Le caselle email sul tuo dominio",
@@ -206,6 +207,10 @@ export const TRADE_QA: Qa[] = [
   {
     q: "Posso aggiornare i contenuti da solo?",
     a: "Sì. Le piccole modifiche le facciamo noi, comprese nel servizio. Se preferisci gestirlo tu, ti lasciamo gli accessi e una breve guida.",
+  },
+  {
+    q: "E se mi serve qualcosa di più particolare?",
+    a: "Un'area riservata, i tuoi programmi collegati, funzioni solo tue: è un progetto su misura, e lo fa Alpacode su alpacode.it.",
   },
   {
     q: "E se voglio farlo da me?",

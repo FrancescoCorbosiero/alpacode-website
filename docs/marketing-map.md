@@ -42,8 +42,9 @@ work:
 - `/servizi`: the growth group's door; `/prodotti`: under the
   house's own products, the door to the packages; the mega menu's
   «Pacchetti pronti» column;
-- the footer's «Per professione» column (Italian only): the sites made
-  for a trade, `/per/<slug>/`;
+- the pages per trade, `/offerta/<slug>/` (the footer's «Per professione»
+  column): under the questions, the door to the same trade's ready-made
+  site, `/per/<slug>/`;
 - the footer's «Marketing» column, the ⌘K palette and «Chi siamo» (all
   three read the registry's `DOORS`), the FAQ's answers, the learning
   page's studio card.
@@ -63,7 +64,8 @@ work (`Proof.astro`) lead back to alpacode.it.
 | Reader | Where | What they find | Next |
 | --- | --- | --- | --- |
 | Businesses and professionals who need a site, an e-commerce, a tool | alpacode.it (home, `/servizi`, `/lavori`) | the work done for you; the showcase; the method | a call, the contact form |
-| Who has a trade and wants the site done for them: coaches, licensed professionals, dog trainers, yoga and wellness | studio `/per/<slug>/` (`sites/studio/src/data/trades.ts`); the old `/offerta/<slug>` redirect there, the English ones to `/en/servizi/siti-web/` | a site as a yearly service, in the studio's voice | the page's form, the version already chosen |
+| Who has a trade and wants the site done for them: coaches, licensed professionals, dog trainers, yoga and wellness | studio `/per/<slug>/` (`sites/studio/src/data/trades.ts`) | a site as a yearly service, in the studio's voice | the page's form, the version already chosen |
+| The same trades, who want a site designed around them | `/offerta/<slug>/`, IT + EN (`src/data/campaigns.ts`) | the bespoke site as a project, in the house's voice; the door to the ready-made one | the page's form, a call |
 | People who build sites (developers, web designers) | `/per-chi-fa-siti/` (hosting, AI) | the codebase, the course, 1:1 | the form |
 | Agencies | `/partner` | the three models (refer, resell, swap) | the application |
 | Freelance social media managers | `/social-media-manager` (linked from the outreach emails) | the tech team behind them, white label: a fixed rate, their margin, the client stays theirs | a 15-minute call, WhatsApp, the form |

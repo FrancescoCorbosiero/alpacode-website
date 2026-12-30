@@ -66,6 +66,7 @@ is check, build and looking at the pages (below).
   routes. `pages/lavori/[slug].astro`: a page per project.
 - `data/` — **all copy and content lives here**, typed, `Record<Lang, …>`
   or `{ it, en }`. Components never hardcode copy. Key files:
+  `campaigns.ts` (the bespoke site per trade, `/offerta/*`),
   `audiences.ts` (the
   audience registry: which page speaks to whom, the "other doors"),
   `landing/*` and `*-landing.ts` (bespoke landings), `service-pages/*`
@@ -116,8 +117,8 @@ is check, build and looking at the pages (below).
 - `i18n/` — `ui.ts` (UI strings, meta), `utils.ts` (`localizePath`).
 
 `shared/` — what both sites use: `i18n.ts`, `data/business.ts` (the
-company facts), `data/trades.ts` (the trades with a page on the studio, and the
-old `/offerta/<slug>` that lead there), `data/compartments.ts` (the tree of the sites: each
+company facts), `data/trades.ts` (the trades, each with a page on both sites:
+`/offerta/<slug>/` on the house, `/per/<slug>/` on the studio), `data/compartments.ts` (the tree of the sites: each
 node's `kind` and `parent`, `children()`, `trail()`, `doorTo()`),
 `server/*` (env, guard, mail, JSONL), `engine/` (the motion core and
 the shared effects). Alpacode Studio (`sites/studio/`): its own
