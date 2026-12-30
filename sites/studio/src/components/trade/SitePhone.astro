@@ -1,0 +1,36 @@
+---
+/* The hero's visual: the thing itself. The trade's site, finished, on a
+   phone (data/trades.ts, `show.site`), with the dog looking over it.
+   An example, and it says so: no invented business, name or review.
+   CSS only (it's above the fold). */
+import type { TradeShow } from "../../data/trades";
+import DogPeek from "./DogPeek.astro";
+
+interface Props {
+  site: TradeShow["site"];
+}
+const { site } = Astro.props;
+---
+
+<div class="fx-sp" role="img" aria-label={`Un esempio di sito finito, sul telefono: ${site.hook}`}>
+  <DogPeek class="fx-sp-dog" />
+  <div class="fx-sp-phone" aria-hidden="true">
+    <div class="fx-sp-screen">
+      <div class="fx-sp-url">tuonome.it</div>
+      <div class="fx-sp-top"><b>Il tuo nome</b><i></i></div>
+      <div class="fx-sp-hero">
+        <small>{site.role}</small>
+        <strong>{site.hook}</strong>
+        <span class="fx-sp-btn">{site.action}</span>
+        <svg class="fx-sp-hills" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 40C60 0 120 10 170 36s90 20 130-6v40H0Z" fill="#1f9d7c"></path><path d="M0 58c50-24 110-22 170-6s90 8 130-4v22H0Z" fill="#157a60"></path></svg>
+        <svg class="fx-sp-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d4ff3a"></circle><path d="M6 8c10 6 10 18 0 25M34 8c-10 6-10 18 0 25" fill="none" stroke="#fff" stroke-width="3"></path></svg>
+      </div>
+      <ul class="fx-sp-list">
+        {site.list.map((l) => (
+          <li><b>{l.t}</b><small>{l.d}</small><i>→</i></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <span class="fx-hand fx-sp-note" aria-hidden="true">un esempio: il tuo avrà il tuo nome</span>
+</div>

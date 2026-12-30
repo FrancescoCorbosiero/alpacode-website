@@ -1,13 +1,15 @@
 ---
 /* The site made for a trade (data/trades.ts): the hook, the search their
    clients make, why, the two versions, how it goes, the questions, and
-   the form with the version already chosen. */
+   the form with the version already chosen. A trade with `show` has its
+   own telling (components/trade/TradeView.astro). */
 import Studio from "../../layouts/Studio.astro";
 import Hero from "../../components/Hero.astro";
 import Search from "../../components/Search.astro";
 import Chapters from "../../components/Chapters.astro";
 import Qa from "../../components/Qa.astro";
 import Proof from "../../components/Proof.astro";
+import TradeView from "../../components/trade/TradeView.astro";
 import ContactForm from "../../components/ContactForm.astro";
 import { TRADE_PAGES, TRADE_QA, TRADE_STEPS, VERSIONS, type Trade } from "../../data/trades";
 import { breadcrumbs, faqPage, organization } from "../../lib/schema";
@@ -33,6 +35,8 @@ const head = trade.head;
     faqPage(TRADE_QA),
   ]}
 >
+  {trade.show ? <TradeView trade={trade} /> : (
+    <>
   <Hero head={head}>
     <a class="fx-btn" href="#scrivi">Voglio il mio sito <span aria-hidden="true">↓</span></a>
     <a class="fx-link fx-hero-more" href="#versioni">Cosa comprende</a>
@@ -113,4 +117,6 @@ const head = trade.head;
       </div>
     </div>
   </section>
+    </>
+  )}
 </Studio>

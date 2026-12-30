@@ -1,0 +1,55 @@
+---
+/* "Riporta": what's scattered today (data/trades.ts, `show.loose`) lies
+   on the field; the dog runs across as the visitor scrolls and each
+   piece it reaches jumps into its place in the site. The trade's three
+   reasons are the scene's beats. Laid out (no script, reduced motion):
+   the site complete, the dog standing by it, the reasons in a column. */
+import type { Trade } from "../../data/trades";
+import DogRun from "./DogRun.astro";
+
+interface Props {
+  trade: Trade;
+}
+const { trade } = Astro.props;
+const show = trade.show!;
+---
+
+<section class="fx-section fx-field-section">
+  <div class="fx-wrap">
+    <div class="fx-choose-head" data-reveal>
+      <span class="fx-hand">{show.fetch.hand}</span>
+      <h2 class="fx-title">{show.fetch.title}</h2>
+    </div>
+  </div>
+  <div class="fx-ft" data-scene="fetch" style="--len:4">
+    <div class="fx-ft-stage" data-scene-stage>
+      <div class="fx-wrap fx-ft-grid">
+        <ol class="fx-ft-beats" data-scene-beats>
+          {trade.why.items.map((w) => (
+            <li class="fx-ft-beat" data-scene-beat>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="fx-ft-site">
+          <div class="fx-ft-bar" aria-hidden="true"><i></i><i></i><i></i><span>tuonome.it</span></div>
+          <ul class="fx-ft-slots">
+            {show.loose.map((l) => (
+              <li class="fx-ft-slot">
+                <div class="fx-ft-item" data-ft-item>
+                  <b>{l.t}</b>
+                  <small>{l.home}</small>
+                  <span class="fx-ft-was" data-ft-was aria-hidden="true"><b>{l.t}</b><em>{l.was}</em></span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="fx-ft-ground" aria-hidden="true"></div>
+      <div class="fx-ft-dog" data-ft-dog><DogRun /></div>
+      <div data-scene-progress aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+/* The steps, as a throw: the ball bounces from one to the next with the
+   scroll (engine/effects/throw.ts) and rests on the last. */
+interface Props {
+  steps: { t: string; d: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="fx-throw" data-throw>
+  {steps.map((s, i) => (
+    <li>
+      <span class="fx-throw-mark" data-throw-mark aria-hidden="true">
+        {i === steps.length - 1 && <span class="fx-throw-ball" data-throw-ball />}
+      </span>
+      <h3>{s.t}</h3>
+      <p>{s.d}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,710 @@
+/* ============================================================
+   A trade's page (components/trade/). The trade's colour (--ac) stops
+   being a detail: it's the ground the hero's phone, the scene and the
+   form stand on. Volt stays the button's.
+   ============================================================ */
+.fx-trade {
+  --earth: #0b3b33;
+}
+
+/* ---------- Hero ---------- */
+.fx-trade .fx-hero {
+  padding-bottom: clamp(20px, 5vh, 72px);
+}
+.fx-trade .fx-hero::after {
+  display: none;
+}
+.fx-trade .fx-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 41vw;
+  border-radius: 56px 0 0 56px;
+  background: var(--ac);
+}
+.fx-trade .fx-ghost {
+  /* Inside the plate, its drift included. */
+  right: 0;
+  bottom: -1vw;
+  font-size: 15.5vw;
+  color: rgba(255, 255, 255, 0.3);
+  -webkit-text-stroke: 0;
+}
+.fx-sp {
+  position: relative;
+  width: min(100%, 330px, 46svh);
+  margin-top: 84px;
+  justify-self: center;
+}
+.fx-hero-visual:has(.fx-sp) {
+  justify-items: center;
+}
+.fx-sp-phone {
+  position: relative;
+  z-index: 1;
+  padding: 10px;
+  border-radius: 40px;
+  background: var(--ink);
+  box-shadow: 0 50px 80px -40px rgba(4, 40, 34, 0.8);
+}
+.fx-sp-screen {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 31px;
+  background: #fff;
+  color: var(--ink);
+}
+.fx-sp-url {
+  padding: 3.4cqw;
+  font-size: 3.8cqw;
+  font-weight: 700;
+  text-align: center;
+  color: var(--mute-ink);
+  background: var(--paper);
+}
+.fx-sp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4cqw 5.5cqw;
+  font-size: 4.6cqw;
+}
+.fx-sp-top b {
+  font-weight: 800;
+}
+.fx-sp-top i {
+  width: 6.5cqw;
+  height: 3.4cqw;
+  border-block: 0.8cqw solid var(--ink);
+}
+.fx-sp-hero {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 3.4cqw;
+  padding: 7cqw 5.5cqw 31cqw;
+  background: #ffe9c9;
+}
+.fx-sp-hero small {
+  font-size: 4cqw;
+  font-weight: 700;
+  color: var(--earth);
+}
+.fx-sp-hero strong {
+  font: 400 11.4cqw/0.98 var(--display);
+  letter-spacing: -0.02em;
+}
+.fx-sp-btn {
+  position: relative;
+  z-index: 1;
+  padding: 3.2cqw 4.4cqw;
+  border-radius: 99px;
+  background: var(--earth);
+  color: #fff;
+  font-size: 4.1cqw;
+  font-weight: 800;
+}
+.fx-sp-hills {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 28cqw;
+}
+.fx-sp-ball {
+  position: absolute;
+  right: 12cqw;
+  bottom: 15cqw;
+  width: 12cqw;
+}
+.fx-sp-list {
+  list-style: none;
+  margin: 0;
+  padding: 2cqw 5.5cqw 5cqw;
+}
+.fx-sp-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 3cqw 0;
+  border-bottom: 1px solid var(--rule-ink);
+}
+.fx-sp-list li:last-child {
+  border: 0;
+}
+.fx-sp-list b {
+  font-size: 4.8cqw;
+  line-height: 1.2;
+}
+.fx-sp-list small {
+  grid-row: 2;
+  font-size: 3.8cqw;
+  color: var(--mute-ink);
+}
+.fx-sp-list i {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-style: normal;
+  font-weight: 800;
+}
+.fx-sp-dog {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 12px);
+  z-index: 2;
+  width: 46%;
+  margin-left: -23%;
+}
+.fx-sp-note {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* The dog over an edge. */
+.fx-peek {
+  overflow: hidden;
+}
+.fx-peek-ear {
+  transform-box: fill-box;
+}
+.fx-peek-ear--l {
+  transform-origin: 90% 10%;
+}
+.fx-peek-ear--r {
+  transform-origin: 10% 10%;
+}
+.fx-peek-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-peek-body {
+    animation: fx-peek 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 0.9s both;
+  }
+  .fx-peek-eyes {
+    animation: fx-blink 5s 2.4s infinite;
+  }
+  .fx-peek-ear--r {
+    animation: fx-ear 5s ease-in-out 3s infinite;
+  }
+  .fx-sp-ball {
+    animation: fx-ball 0.9s cubic-bezier(0.3, 0, 0.6, 1) 1.8s 6 alternate;
+  }
+}
+@keyframes fx-peek {
+  from {
+    transform: translateY(130px);
+  }
+}
+@keyframes fx-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes fx-ear {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  91% {
+    transform: rotate(-22deg);
+  }
+}
+@keyframes fx-ball {
+  to {
+    transform: translateY(-130%) rotate(60deg);
+  }
+}
+
+/* ---------- The search ---------- */
+.fx-found {
+  align-items: center;
+}
+.fx-found .fx-search .is-you {
+  padding-block: 26px;
+}
+
+/* ---------- The field: the scene and the form ---------- */
+.fx-field-section {
+  background: var(--ac);
+  color: var(--ink);
+}
+.fx-field-section .fx-hand {
+  color: var(--ink);
+}
+.fx-field-section .fx-split-side .fx-lede {
+  color: var(--ink);
+}
+.fx-field-section:has(.fx-ft) {
+  padding-bottom: 0;
+}
+.fx-field-section:has(.fx-ft) .fx-choose-head {
+  margin-bottom: 0;
+}
+.fx-ft {
+  --ground: clamp(84px, 14svh, 130px);
+  --scene-progress-color: var(--ac);
+  --scene-gutter: var(--gutter);
+}
+.fx-ft-stage {
+  position: relative;
+  box-sizing: border-box;
+  padding: clamp(36px, 6vw, 72px) 0 calc(var(--ground) + 170px);
+}
+.fx-ft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.fx-ft-beats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.fx-ft-beat h3 {
+  margin: 0 0 12px;
+  font: 400 clamp(26px, 3vw, 42px) / 0.98 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.fx-ft-beat p {
+  margin: 0;
+  max-width: 26em;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+}
+.fx-ft-site {
+  padding: 0 clamp(12px, 1.6vw, 20px) clamp(12px, 1.6vw, 20px);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 40px 70px -40px rgba(4, 40, 34, 0.7);
+}
+.fx-ft-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 16px 4px;
+}
+.fx-ft-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rule-ink);
+}
+.fx-ft-bar span {
+  margin: 0 auto;
+  padding: 5px 26px;
+  border-radius: 99px;
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 800;
+}
+.fx-ft-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fx-ft-slot {
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--rule-ink);
+}
+.fx-ft-item {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  min-height: clamp(96px, 20svh, 190px);
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--earth);
+  color: #fff;
+}
+.fx-ft-slot:nth-child(2) .fx-ft-item,
+.fx-ft-slot:nth-child(3) .fx-ft-item {
+  background: #ffe9c9;
+  color: var(--ink);
+}
+.fx-ft-item b {
+  font: 400 clamp(19px, 2vw, 27px) / 1 var(--display);
+}
+.fx-ft-item small {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+/* How it is today: over the piece while it lies on the field. */
+.fx-ft-was {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  border-radius: inherit;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  opacity: 0;
+  box-shadow: 0 12px 24px -12px rgba(4, 40, 34, 0.7);
+}
+.fx-ft-was em {
+  font: 600 clamp(20px, 2vw, 27px) / 1 var(--hand);
+  color: #c8321a;
+}
+.fx-ft-ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ground);
+  background: var(--earth);
+}
+.fx-ft-dog {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: calc(var(--ground) - 16px);
+  width: clamp(150px, 17vw, 250px);
+  pointer-events: none;
+}
+.fx-dog {
+  width: 100%;
+  overflow: visible;
+}
+[data-scene="fetch"][data-scene-live] .fx-ft-stage {
+  padding: 24px 0 calc(var(--ground) + 96px);
+}
+
+/* ---------- The two versions ---------- */
+.fx-section:has(> .fx-wrap > .fx-vers),
+.fx-section:has(> .fx-wrap > .fx-works) {
+  overflow-x: clip;
+}
+.fx-vers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.fx-ver {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 18px;
+  padding: clamp(26px, 3.6vw, 52px);
+  border-radius: 36px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.fx-ver--plus {
+  margin-top: 56px;
+  margin-left: -20px;
+  background: var(--ac);
+}
+.fx-ver--plus::before {
+  content: "+";
+  position: absolute;
+  top: -46px;
+  right: 36px;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--volt);
+  font: 400 60px/1 var(--display);
+}
+.fx-ver h3 {
+  margin: 0;
+  font: 400 clamp(30px, 3.6vw, 52px) / 0.95 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.fx-ver--plus h3 {
+  padding-right: 70px;
+}
+.fx-ver p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 18px;
+}
+.fx-ver ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fx-ver ul li {
+  padding: 12px 0;
+  border-top: 1.5px solid rgba(11, 14, 20, 0.16);
+  font-weight: 700;
+}
+.fx-ver--plus ul li:first-child {
+  font-weight: 800;
+}
+.fx-ver .fx-btn {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- The throw ---------- */
+.fx-throw {
+  --mark: 26px;
+  --high: 76px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--high) + 16px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.fx-throw li {
+  position: relative;
+}
+.fx-throw li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--mark) / 2);
+  top: calc(var(--mark) / 2 - var(--high));
+  width: calc(100% + 24px);
+  height: var(--high);
+  box-sizing: border-box;
+  border: 2.5px dashed rgba(11, 14, 20, 0.28);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.fx-throw-mark {
+  --on: 1;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--mark);
+  height: var(--mark);
+  margin-bottom: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ac) calc(var(--on) * 100%), #cfd6e4);
+}
+.fx-throw-ball {
+  position: absolute;
+  z-index: 2;
+  inset: -10px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at -18% 50%, transparent 40%, #fff 41% 47%, transparent 48%),
+    radial-gradient(circle at 118% 50%, transparent 40%, #fff 41% 47%, transparent 48%),
+    #b9e60f;
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+.fx-throw h3 {
+  margin: 0 0 10px;
+  font: 400 clamp(24px, 2.4vw, 34px) / 1 var(--display);
+  letter-spacing: -0.01em;
+}
+.fx-throw p {
+  margin: 0;
+  max-width: 17em;
+  font-weight: 600;
+}
+
+/* ---------- The work ---------- */
+.fx-works-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.fx-works-head .fx-choose-head {
+  margin: 0;
+}
+.fx-works-head .fx-btn {
+  flex: none;
+}
+.fx-works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.fx-work {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+}
+.fx-work-shot {
+  overflow: hidden;
+  margin-bottom: 12px;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: var(--ink-2);
+}
+.fx-work-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  /* The shots' last pixels are the next section's: left out. */
+  transform: scale(1.07);
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease);
+}
+.fx-work:hover img {
+  transform: scale(1.12);
+}
+.fx-work-name {
+  font: 400 clamp(20px, 1.9vw, 26px) / 1.1 var(--display);
+}
+.fx-work-kind {
+  color: var(--mute);
+  font-weight: 700;
+}
+.fx-work-kind i {
+  font-style: normal;
+  color: var(--volt);
+}
+
+/* ---------- The form ---------- */
+.fx-write {
+  padding-top: clamp(130px, 18vh, 190px);
+}
+.fx-write-card {
+  position: relative;
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: 36px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.fx-write-dog {
+  position: absolute;
+  right: 48px;
+  bottom: calc(100% - 14px);
+  width: 170px;
+}
+
+/* ---------- Responsive ---------- */
+/* A short laptop: the buttons stay in the first screen. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .fx-trade .fx-hero {
+    padding-top: 12px;
+  }
+  .fx-trade .fx-hero .fx-hook {
+    font-size: clamp(40px, min(12cqi, 9svh), 80px);
+    margin-bottom: 20px;
+  }
+  .fx-trade .fx-hero .fx-sticker {
+    margin-bottom: 14px;
+  }
+  .fx-trade .fx-hero .fx-lede {
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+}
+@media (max-width: 900px) {
+  .fx-trade .fx-hero {
+    padding-bottom: 0;
+  }
+  .fx-trade .fx-hero::before {
+    content: none;
+  }
+  .fx-trade .fx-ghost {
+    display: none;
+  }
+  .fx-trade .fx-hero-visual {
+    width: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    justify-self: stretch;
+    padding: 0 var(--gutter) 28px;
+    border-radius: 36px 36px 0 0;
+    background: var(--ac);
+  }
+  .fx-sp {
+    width: min(76%, 300px);
+    margin-top: 118px;
+  }
+  .fx-ft-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-scene="fetch"][data-scene-live] .fx-ft-stage {
+    padding: 16px 0 calc(var(--ground) + 84px);
+  }
+  [data-scene="fetch"][data-scene-live] .fx-ft-grid {
+    gap: 18px;
+  }
+  .fx-ft-bar {
+    padding: 10px 2px;
+  }
+  .fx-ft-slots {
+    gap: 8px;
+  }
+  .fx-ft-item {
+    min-height: clamp(76px, 13svh, 120px);
+    padding: 12px;
+  }
+  .fx-vers,
+  .fx-works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fx-ver--plus {
+    margin: -18px 0 0;
+  }
+  .fx-ver--plus::before {
+    top: -40px;
+    right: 24px;
+    width: 76px;
+    height: 76px;
+    font-size: 48px;
+  }
+  .fx-throw {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding-top: 10px;
+  }
+  .fx-throw li {
+    padding-left: 56px;
+  }
+  .fx-throw-mark {
+    position: absolute;
+    left: 10px;
+    top: 2px;
+  }
+  .fx-throw li:not(:last-child)::before {
+    left: calc(10px + var(--mark) / 2 - 1px);
+    top: 14px;
+    width: 0;
+    height: calc(100% + 30px);
+    border: 0;
+    border-left: 2.5px dashed rgba(11, 14, 20, 0.28);
+    border-radius: 0;
+  }
+  .fx-works-head {
+    flex-wrap: wrap;
+  }
+  .fx-write {
+    padding-top: clamp(56px, 9vh, 90px);
+  }
+  .fx-write-card {
+    margin-top: 84px;
+  }
+  .fx-write-dog {
+    right: 24px;
+    width: 130px;
+  }
+}

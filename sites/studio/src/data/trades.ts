@@ -28,6 +28,20 @@ export interface Trade {
   search: string;
   /** Three reasons, from their working day. */
   why: { title: string; items: Chapter[] };
+  /** The page told with the trade's own things (components/trade/): a
+   *  trade without it keeps the plain page. */
+  show?: TradeShow;
+}
+
+export interface TradeShow {
+  /** The example site on the hero's phone: no invented name or review. */
+  site: { role: string; hook: string; action: string; list: { t: string; d: string }[] };
+  /** The scene where what's scattered comes home. */
+  fetch: { hand: string; title: string };
+  /** Four pieces: where each is today (`was`), what it is on the site (`home`). */
+  loose: { t: string; was: string; home: string }[];
+  /** The form's title. */
+  close: string;
 }
 
 const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
@@ -104,6 +118,26 @@ const COPY: Record<TradeSlug, Omit<Trade, "slug" | "name">> = {
         { t: "Un link solo", d: "Iscrizioni, orari, contatti: in bio ne metti uno, e porta a casa tua." },
         { t: "Percorsi chiari", d: "Puppy class, base, agility: chi ti scrive sa già cosa chiederti." },
       ],
+    },
+    show: {
+      site: {
+        role: "Educazione cinofila",
+        hook: "Il cane giusto ce l'hai già.",
+        action: "Prenota la prima lezione",
+        list: [
+          { t: "Puppy class", d: "Per chi ha un cucciolo" },
+          { t: "Educazione base", d: "In campo e in città" },
+          { t: "Agility", d: "Per chi vuole correre" },
+        ],
+      },
+      fetch: { hand: "riporta!", title: "Oggi è sparso. Sul tuo sito torna tutto." },
+      loose: [
+        { t: "Orari", was: "in una storia", home: "Sempre lì, anche domani" },
+        { t: "Iscrizioni", was: "in un modulo a parte", home: "Si compilano sul sito" },
+        { t: "Percorsi", was: "spiegati in chat", home: "Una pagina ciascuno" },
+        { t: "Contatti", was: "in fondo alla bio", home: "A un tocco, ovunque" },
+      ],
+      close: "Ora lancia tu.",
     },
   },
   "olistica-yoga": {

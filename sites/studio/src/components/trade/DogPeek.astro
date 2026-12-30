@@ -1,0 +1,28 @@
+---
+/* The dog that looks over an edge: the head and two paws, drawn flat in
+   the studio's shapes. Stands on the edge (bottom of the svg = the edge,
+   the paws come over it). It comes up once and blinks: CSS only
+   (styles/trade.css), it may be above the fold. */
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={["fx-peek", cls]} viewBox="0 0 200 150" aria-hidden="true">
+  <g class="fx-peek-body">
+    <path d="M58 150V74c0-34 18-54 42-54s42 20 42 54v76Z" fill="#fff"></path>
+    <path d="M104 20c23 2 38 22 38 54v12c-20 2-36-10-38-30Z" fill="#c98a4b"></path>
+    <g class="fx-peek-ear fx-peek-ear--l"><path d="M70 26C46 18 30 36 28 62c-1 18 4 32 14 32 12 0 18-20 22-38Z" fill="#8a5527"></path></g>
+    <g class="fx-peek-ear fx-peek-ear--r"><path d="M130 26c24-8 40 10 42 36 1 18-4 32-14 32-12 0-18-20-22-38Z" fill="#8a5527"></path></g>
+    <g class="fx-peek-eyes" fill="#0b0e14"><circle cx="82" cy="70" r="6.5"></circle><circle cx="118" cy="70" r="6.5"></circle></g>
+    <circle cx="84.500" cy="67.500" r="2" fill="#fff"></circle><circle cx="120.500" cy="67.500" r="2" fill="#fff"></circle>
+    <ellipse cx="100" cy="98" rx="27" ry="20" fill="#fff"></ellipse>
+    <path d="M88 88c0-6 24-6 24 0 0 7-8 12-12 12s-12-5-12-12Z" fill="#0b0e14"></path>
+    <path d="M100 100v7m0 0c-3 6-12 6-14 1m14-1c3 6 12 6 14 1" fill="none" stroke="#0b0e14" stroke-width="3" stroke-linecap="round"></path>
+  </g>
+  <g fill="#fff" stroke="#0b0e14" stroke-width="3" stroke-linecap="round">
+    <path d="M34 150v-10c0-20 34-20 34 0v10Z"></path><path d="M132 150v-10c0-20 34-20 34 0v10Z"></path>
+    <path d="M46 150v-8m10 8v-8m88 8v-8m10 8v-8" stroke-width="2.500"></path>
+  </g>
+</svg>
