@@ -18,7 +18,12 @@ export interface CaseShot {
   alt: L10n;
 }
 
+/** The client's own colours on the stage and the arrival, and what runs
+ *  the journey's line (styles/cases.css, `.cst--<theme>`). */
+export type CaseTheme = "car" | "pallet" | "float" | "sheet" | "brush";
+
 export interface CaseStoryData {
+  theme: CaseTheme;
   /** The statement the page opens on: the visitor's problem, in a breath. */
   opening: L10n;
   before: { title: L10n; text: L10n };
@@ -33,7 +38,8 @@ export interface CaseStoryData {
   /** Pieces worth a closer look (desktop screens). */
   details: { title: L10n; text: L10n; shot: CaseShot }[];
   counts: { n: number; label: L10n }[];
-  after: { from: L10n; to: L10n; text: L10n };
+  /** `from` only when the owner said what was there before. */
+  after: { from?: L10n; to: L10n; text: L10n };
   /** What it means for the reader, with the service page it leads to. */
   lesson: { title: L10n; text: L10n; link: L10n; href: string };
 }

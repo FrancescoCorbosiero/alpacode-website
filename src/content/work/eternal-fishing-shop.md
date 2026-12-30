@@ -9,4 +9,5 @@ descriptor:
 tags: ["Shopify", "E-commerce", "Digital marketing"]
 kind: ecommerce
 place: cesano-maderno
+url: "https://eternalfishingshop.it/"
 ---

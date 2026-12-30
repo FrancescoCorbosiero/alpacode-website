@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 # BOZZA: arrivato solo l'indirizzo. `npm run work-pull` ne legge il sito
 # (tools/work/digests/gtcars.md); scritta la scheda, togli `draft`.
 sector: { it: "Auto", en: "Cars" }

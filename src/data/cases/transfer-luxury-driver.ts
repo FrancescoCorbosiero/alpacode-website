@@ -1,5 +1,5 @@
 /* Transfer Luxury Driver. The before and the after are the owner's words
-   (tools/work/lavori.txt); everything else is read off the live site on
+   (tools/work/lavori.txt; the visits, on 30 December 2026: no period said); everything else is read off the live site on
    30 December 2026, the counts included: 17 destinations on the map of
    /areas, 5 English and 5 German pages, 5 vehicles, 4 booking steps. */
 import type { CaseStoryData } from "./types";
@@ -14,6 +14,7 @@ import areasDesktop from "../../assets/cases/transfer-luxury-driver/areas-deskto
 import fleetDesktop from "../../assets/cases/transfer-luxury-driver/fleet-desktop.webp";
 
 export const transferLuxuryDriver: CaseStoryData = {
+  theme: "car",
   opening: {
     it: "Chi cerca un autista per l'aeroporto ha un volo, un orario e un telefono in mano. Se non ti trova, sale in macchina con qualcun altro.",
     en: "Someone looking for a driver to the airport has a flight, a time and a phone in hand. If they can't find you, they get into someone else's car.",
@@ -111,8 +112,8 @@ export const transferLuxuryDriver: CaseStoryData = {
     from: { it: "Offline", en: "Offline" },
     to: { it: "Su Google", en: "On Google" },
     text: {
-      it: "Oggi il servizio si trova su Google, e dal sito arrivano clienti e collaborazioni.",
-      en: "Today the service shows up on Google, and the site brings in clients and partnerships.",
+      it: "Oggi il servizio si trova su Google, il sito ha ricevuto decine di migliaia di visite, e da lì arrivano clienti e collaborazioni.",
+      en: "Today the service shows up on Google, the site has had tens of thousands of visits, and it brings in clients and partnerships.",
     },
   },
   lesson: {

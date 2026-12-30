@@ -3,6 +3,53 @@
    here; the journey switches to its stage on [data-scene-live], set by
    its script (engine/effects/journey.ts).
    ============================================================ */
+/* The client's own colours, on the stage (--st*) and at the arrival
+   (--end*); everything else is the house. */
+.cst {
+  --st: #0b0e14;
+  --st-ink: #f0f3f9;
+  --st-accent: #8fb0f5;
+  --st-glow: rgba(59, 114, 233, 0.5);
+  --st-mark: var(--blue);
+  --end: var(--blue-fill);
+  --end-ink: #fff;
+}
+.cst--pallet {
+  --st: #04192c;
+  --st-accent: #e6ef93;
+  --st-glow: rgba(24, 128, 150, 0.55);
+  --st-mark: #e6ef93;
+  --end: #e6ef93;
+  --end-ink: #04192c;
+}
+.cst--float {
+  --st: #0c1f16;
+  --st-ink: #f6efe0;
+  --st-accent: #93c9a4;
+  --st-glow: rgba(56, 128, 88, 0.55);
+  --st-mark: #e2503a;
+  --end: #1f4730;
+  --end-ink: #f6efe0;
+}
+.cst--sheet {
+  --st: #0f0f16;
+  --st-ink: #f5f1e6;
+  --st-accent: #cfae5b;
+  --st-glow: rgba(184, 150, 62, 0.42);
+  --st-mark: #b8963e;
+  --end: #c4a24a;
+  --end-ink: #0f0f16;
+}
+.cst--brush {
+  --st: #f3f0e8;
+  --st-ink: #17130f;
+  --st-accent: #8a5a00;
+  --st-glow: rgba(240, 130, 160, 0.38);
+  --st-mark: #ffc21a;
+  --end: #ffc21a;
+  --end-ink: #17130f;
+}
+
 .cst h2 {
   margin: 0;
   font-family: var(--display);
@@ -74,12 +121,11 @@
 
 /* ---------- The journey ---------- */
 .cst-journey {
-  background: #0b0e14;
-  color: #f0f3f9;
+  background: var(--st);
+  color: var(--st-ink);
 }
-.cst-journey .label--on-ink,
-.cst-after .label--on-ink {
-  color: #f0f3f9;
+.cst-journey .label--on-ink {
+  color: var(--st-ink);
 }
 .cst-journey-head {
   display: grid;
@@ -97,7 +143,7 @@
   margin: 0;
   font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1.55;
-  color: rgba(240, 243, 249, 0.72);
+  color: color-mix(in srgb, var(--st-ink) 72%, transparent);
 }
 .cst-stage {
   position: relative;
@@ -128,7 +174,7 @@
   margin-bottom: 14px;
   font-family: var(--display);
   font-size: 20px;
-  color: #8fb0f5;
+  color: var(--st-accent);
 }
 .cst-stop h3 {
   font-size: 24px;
@@ -138,7 +184,7 @@
   margin: 14px 0 0;
   font-size: 16px;
   line-height: 1.55;
-  color: rgba(240, 243, 249, 0.74);
+  color: color-mix(in srgb, var(--st-ink) 74%, transparent);
 }
 @media (max-width: 900px) {
   .cst-stops {
@@ -203,7 +249,7 @@
   display: block;
   position: absolute;
   inset: 0;
-  background: radial-gradient(48vmax 40vmax at calc(8% + var(--ride, 0) * 84%) 100%, rgba(59, 114, 233, 0.5), transparent 70%);
+  background: radial-gradient(48vmax 40vmax at calc(8% + var(--ride, 0) * 84%) 100%, var(--st-glow), transparent 70%);
 }
 .cst-ride[data-scene-live] .cst-line {
   display: block;
@@ -211,12 +257,12 @@
   height: 2px;
   /* Clear of the page's floating buttons, bottom right. */
   margin: 44px max(0px, 92px - max(0px, (100vw - 1480px) / 2)) 34px 0;
-  background: rgba(240, 243, 249, 0.2);
+  background: color-mix(in srgb, var(--st-ink) 20%, transparent);
 }
 .cst-line-fill {
   position: absolute;
   inset: 0;
-  background: #f0f3f9;
+  background: var(--st-ink);
   transform-origin: 0 50%;
   transform: scaleX(var(--ride, 0));
 }
@@ -227,15 +273,15 @@
   width: 12px;
   height: 12px;
   margin-left: calc(var(--at) * -12px);
-  border: 2px solid rgba(240, 243, 249, 0.5);
-  background: #0b0e14;
+  border: 2px solid color-mix(in srgb, var(--st-ink) 50%, transparent);
+  background: var(--st);
   transition:
     background 0.3s,
     border-color 0.3s;
 }
 .cst-line-stop.is-reached {
-  border-color: #f0f3f9;
-  background: #f0f3f9;
+  border-color: var(--st-ink);
+  background: var(--st-ink);
 }
 .cst-line-stop b {
   position: absolute;
@@ -245,29 +291,39 @@
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
-  color: rgba(240, 243, 249, 0.62);
+  color: color-mix(in srgb, var(--st-ink) 62%, transparent);
   transition: color 0.3s;
 }
 .cst-line-stop.is-reached b {
-  color: #f0f3f9;
+  color: var(--st-ink);
 }
 .cst-line-stop:last-of-type b {
   left: auto;
   right: 0;
 }
-/* The car: a square on its rail, its headlight ahead of it. */
-.cst-car {
+/* What runs the line: every case its own. */
+.cst-marker {
+  --w: 34px;
   position: absolute;
   left: calc(var(--ride, 0) * 100%);
-  top: -9px;
-  width: 34px;
-  height: 20px;
-  margin-left: calc(var(--ride, 0) * -34px);
-  background: var(--blue);
+  width: var(--w);
+  margin-left: calc(var(--ride, 0) * var(--w) * -1);
 }
-.cst-car::after {
+.cst-marker::before,
+.cst-marker::after {
   content: "";
   position: absolute;
+}
+/* The car: a square on its rail, its headlight ahead of it. */
+.cst--car .cst-marker {
+  top: -9px;
+  height: 20px;
+  background: var(--st-mark);
+}
+.cst--car .cst-marker::before {
+  display: none;
+}
+.cst--car .cst-marker::after {
   left: 100%;
   top: -22px;
   width: 190px;
@@ -275,6 +331,84 @@
   background: linear-gradient(90deg, rgba(214, 228, 255, 0.65), transparent);
   clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
   opacity: calc(1 - var(--ride, 0) * var(--ride, 0));
+}
+/* The pallet: four boxes on their boards. */
+.cst--pallet .cst-marker {
+  --w: 44px;
+  top: -38px;
+  height: 38px;
+}
+.cst--pallet .cst-marker::before {
+  inset: 0 3px 9px;
+  background:
+    linear-gradient(var(--st), var(--st)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--st), var(--st)) 0 50% / 100% 2px no-repeat,
+    var(--st-mark);
+}
+.cst--pallet .cst-marker::after {
+  inset: auto 0 0;
+  height: 7px;
+  background:
+    linear-gradient(var(--st-ink), var(--st-ink)) 0 0 / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--st-ink) 0 8px, transparent 8px 18px);
+}
+/* The float: on the water, it leans as it's pulled. */
+.cst--float .cst-marker {
+  --w: 22px;
+  top: -13px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(#e2503a 0 50%, #f6efe0 50%);
+  transform: rotate(calc(sin(var(--ride, 0) * 1080deg) * 16deg));
+}
+.cst--float .cst-marker::before {
+  left: calc(50% - 1.5px);
+  bottom: 100%;
+  width: 3px;
+  height: 26px;
+  background: linear-gradient(#e2503a 0 10px, #f6efe0 10px);
+}
+.cst--float .cst-marker::after {
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: 5px;
+  background: #f6efe0;
+}
+/* The policy: a sheet, its lines, its seal. */
+.cst--sheet .cst-marker {
+  --w: 28px;
+  top: -40px;
+  height: 36px;
+  background: #fffdf6;
+}
+.cst--sheet .cst-marker::before {
+  inset: 7px 6px 15px;
+  background: repeating-linear-gradient(#3a3a44 0 2px, transparent 2px 6px);
+}
+.cst--sheet .cst-marker::after {
+  right: 5px;
+  bottom: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--st-mark);
+}
+/* The brush: the line is its stroke. */
+.cst--brush .cst-line-fill {
+  inset: -5px 0 -6px;
+  background: var(--st-mark);
+  clip-path: polygon(0 34%, 9% 12%, 27% 20%, 46% 4%, 68% 16%, 86% 6%, 100% 22%, 98.6% 48%, 100% 74%, 82% 90%, 61% 82%, 38% 98%, 17% 86%, 3% 92%);
+}
+.cst--brush .cst-marker {
+  --w: 16px;
+  top: -15px;
+  height: 18px;
+  background: #2a211a;
+  clip-path: polygon(20% 0, 80% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.cst--brush .cst-line {
+  overflow: visible;
 }
 @media (max-width: 900px) {
   .cst-ride[data-scene-live] .cst-stage > .wrap-wide {
@@ -304,8 +438,14 @@
   .cst-ride[data-scene-live] .cst-line {
     margin: 26px 58px 30px 0;
   }
-  .cst-car::after {
+  .cst--car .cst-marker::after {
     width: 90px;
+  }
+  /* Clear of the phone above it. */
+  .cst--pallet .cst-marker,
+  .cst--sheet .cst-marker {
+    scale: 0.66;
+    transform-origin: 50% 100%;
   }
   .cst-line-stop b {
     font-size: 13px;
@@ -406,7 +546,7 @@
 }
 .cst-counts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--c), minmax(0, 1fr));
   gap: 32px 24px;
   margin: 36px 0 0;
 }
@@ -434,9 +574,9 @@
 /* ---------- Where it got to ---------- */
 .cst-after {
   padding: clamp(88px, 10vw, 150px) 0;
-  background: var(--blue-fill);
-  color: #fff;
-  --kicker-strut: #fff;
+  background: var(--end);
+  color: var(--end-ink);
+  --kicker-strut: var(--end-ink);
 }
 .cst-shift {
   display: grid;
@@ -449,7 +589,7 @@
 .cst-shift s {
   justify-self: start;
   font-size: clamp(32px, 4.6vw, 72px);
-  color: rgba(255, 255, 255, 0.78);
+  color: color-mix(in srgb, var(--end-ink) 78%, transparent);
   text-decoration-thickness: 0.08em;
 }
 .cst-shift strong {
@@ -462,6 +602,10 @@
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 600;
   line-height: 1.4;
+}
+
+.cst-after .label--on-ink {
+  color: var(--end-ink);
 }
 
 /* ---------- For the reader ---------- */

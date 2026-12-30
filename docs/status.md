@@ -24,7 +24,7 @@ validare», chiedi.
 | Lo sfondo: la facciata di vetro | `src/styles/tokens.css` (`--field*`, `--glass*`, `--mullion`), `src/styles/base.css` | Via la carta color crema. Sotto tutto c'è un campo di luce blu fisso (tre aloni su un gradiente) con i montanti di una facciata sulle sei colonne della griglia (tre sul tablet, due sul telefono); il campo deriva piano con lo scroll (dove il browser lo sa fare; fermo altrove e a movimento ridotto). Header, sezioni «tinta», card, mega menu, ⌘K e menu mobile sono lastre di vetro (trasparenza e sfocatura). Il tema scuro ha la sua facciata; le landing restano nel campo chiaro anche in tema scuro, come prima la carta. |
 | Le pagine dei servizi | `/servizi/<slug>/` e `/en/servizi/<slug>/` — `src/data/service-pages/`, `src/components/landing/ServiceLanding.astro`, `src/lib/landing/machines.ts` | **Nuove**, sul kit delle landing, nel blu della casa: consulenza-digitale, siti-web, e-commerce, software-su-misura, integrazioni-ai, manutenzione, formazione. Ognuna: la testata con la sua **macchina** (una scena in loop presa dal servizio: la roadmap che si riordina, il disegno a filo che diventa sito, l'ordine che passa carrello, pagamento e spedizione, il foglio Excel che passa le righe al processo, l'AI che risponde e una persona che approva, il monitor del sito, la lezione), i fatti della riga di `/servizi`, «Quando serve» (il problema barrato e la correzione scritta a penna), cosa comprende, come lavoriamo, i lavori che lo provano (solo dove ci sono), le domande, il modulo (`campaign: servizio-<slug>`). Registrate in `audiences.ts` («servizi»), nel footer (colonna «Servizi»), nel mega menu, su `/servizi` (ogni riga porta alla sua pagina), con lo schema `Service` e la loro card di condivisione (`npm run og -- services`). |
 | La vetrina | `/lavori/` e `/lavori/<id>/` (IT + EN) — `src/content/work/*.md`, `src/data/work.ts` | Fatta: righe tipografiche, filtri per tipo (Flip), la cornice del sito che segue il mouse, una pagina per progetto con la sua card di condivisione (`npm run og -- work`), la transizione dalla riga alla pagina. **I lavori da «URL -> parole chiave»**: `tools/work/lavori.txt` (una riga per lavoro, in ordine di importanza), `npm run work-pull` (ordina le schede, crea in bozza le mancanti, legge i siti in `tools/work/digests/`, scatta le schermate), la skill `work-from-url` (come si scrive la scheda). |
-| I casi studio | `src/data/cases/`, `src/components/cases/CaseStory.astro`, `src/engine/effects/journey.ts`, `src/styles/cases.css` | **Nuovi** (30 dicembre): il racconto lungo dentro la pagina del lavoro (`/lavori/<id>/`, IT e EN), un file di dati per progetto sullo stesso modello. Il primo è Transfer Luxury Driver: la partenza, il percorso di chi prenota (un palco fermo, quattro fermate con le schermate vere del sito e un'auto che corre sulla linea), le tre lingue, i dettagli, i numeri contati sul sito, l'arrivo. Chi non ha ancora il racconto tiene il caso breve. |
+| I casi studio | `src/data/cases/`, `src/components/cases/CaseStory.astro`, `src/engine/effects/journey.ts`, `src/styles/cases.css` | **Nuovi** (30 dicembre): il racconto lungo dentro la pagina del lavoro (`/lavori/<id>/`, IT e EN), un file di dati per progetto sullo stesso modello. Cinque: Transfer Luxury Driver, Logistica Sanchez, Eternal Fishing Shop, Cesana, Tiziana Guerra (scheda nuova). La partenza, il percorso del cliente (un palco fermo, quattro fermate con le schermate vere del sito), i dettagli, i numeri contati sul sito, l'arrivo. Ognuno ha i colori del suo cliente e qualcosa che corre sulla linea (`theme`: auto, pallet, galleggiante, polizza, pennello). Chi non ha ancora il racconto tiene il caso breve. |
 | Casi di studio, Metodo, Dove operiamo (home) | `src/components/home/` | Rifatti: i casi su un palco fermo (il «prima» barrato, entra il «dopo»); l'Italia a punti con un arco verso ogni cliente e la lista dei clienti per luogo. Il Metodo, il **tabellone delle partenze** («Come si parte.»: palette che girano lettera per lettera; `effects/method.ts`), **non è più sulla home** (26 ottobre, per snellirla): resta su `/servizi`. |
 | La mappa | `src/data/places.ts`, `src/components/home/Coverage.astro`, `src/engine/effects/map.ts` | Una città per regione (tutte e venti: dove c'è un cliente vale il cliente). Torino, Roma e Napoli sono collegate alla base con un arco più chiaro di quello dei clienti; la legenda sotto la mappa distingue «Clienti» da «Da remoto, in tutta Italia». |
 | Contatti | `/contatti/` — `src/components/pages/Contatti.astro`, `src/data/contatti.ts`, `src/data/wizard.ts`, `src/components/islands/BriefBuilder.tsx`, `src/styles/contatti.css` | **Rifatta** (26 ottobre) per convertire: in cima «Quattro modi per cominciare» (il brief, la call, WhatsApp, l'email con «Copia l'indirizzo»), lastre di vetro che si accendono, con l'orologio dello studio (aperto o chiuso, ora di Milano) e il tempo di risposta. Poi **il brief che si scrive da solo**: tre tap e un contatto, e accanto il foglio indirizzato a chi lo legge si compila a ogni risposta; la bozza resta sul dispositivo finché non la invii; un link può impostare la prima risposta con il servizio (`/contatti/?servizio=e-commerce`, per una campagna o una mail: oggi nessuna pagina lo usa); dopo l'invio propone subito la call (Cal.com) o WhatsApp. Poi «Cosa succede quando scrivi» (quattro passi, dalla copy delle FAQ), quattro domande dalla FAQ, il modulo lungo (che c'era) con la persona a cui scrivi e i dati diretti, la mappa. Ogni via d'ingresso si misura: `contact_channel`, `brief_start`, `lead_sent` (nel `dataLayer` e come eventi `alpa:*`). Il vecchio `BriefWizard.tsx` non c'è più (i link a `#wizard` arrivano al brief). |
@@ -526,12 +526,16 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 
 ## Decisioni aperte
 
-- **I casi studio** (30 dicembre): prima di pubblicarne uno, l'accordo del
-  cliente a comparire. Transfer Luxury Driver usa il «prima» e il «dopo»
-  scritti dal proprietario; il resto è letto dal sito, e la pagina dà per
-  fatto da Alpacode tutto quello che mostra: da confermare. Poi gli altri:
-  Logistica Sanchez, Eternal Fishing Shop, Cesana, ResellPiacenza,
-  Tiziana Guerra, Shoes Clothing Store.
+- **I casi studio** (30 dicembre): i clienti sono d'accordo a comparire e
+  il lavoro è tutto del proprietario, con l'aiuto dell'AI generativa: se e
+  come dirlo in pagina è da decidere. Risultati: solo quelli dati da lui
+  (Transfer Luxury Driver: decine di migliaia di visite, periodo non
+  detto); per gli altri nessuno. Assunti: Eternal Fishing Shop e
+  Tiziana Guerra non dicono com'era prima; Tiziana Guerra senza anno né
+  luogo; Cesana ha 9 settori (la scheda diceva 8) e sta a Milano nella
+  scheda, a Lissone sul suo sito. Le schermate dei quattro siti sono
+  rifatte dal vivo. Mancano ResellPiacenza (lo shop è in pausa, chiesta
+  dal cliente) e Shoes Clothing Store.
 
 - **L'hosting** (`docs/hosting.md`, «Le domande»; il nome è deciso): uno o tre piani, le lingue, l'area
   clienti. Fuori dal sito: il rivenditore di domini, l'email, i server.
@@ -684,4 +688,5 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 - Branch `claude/project-thread-qo1ede`, 30 dicembre — le condizioni di
   Alpacode Hosting (`/condizioni/`) e le informative dei tre siti.
 - Branch `claude/project-thread-o3y56v`, 30 dicembre — i casi studio: il
-  modello e il primo, Transfer Luxury Driver.
+  modello, Transfer Luxury Driver, Logistica Sanchez, Eternal Fishing
+  Shop, Cesana e Tiziana Guerra.

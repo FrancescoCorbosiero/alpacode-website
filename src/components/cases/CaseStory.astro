@@ -26,7 +26,7 @@ const n = s.journey.stops.length;
 const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths: [320, 480, 780], loading: "lazy" as const });
 ---
 
-<div class="cst">
+<div class={`cst cst--${s.theme}`}>
   <section class="cst-open">
     <div class="wrap-wide">
       <p class="cst-statement" data-scrub>{s.opening[lang]}</p>
@@ -75,7 +75,7 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
                 </span>
               ))
             }
-            <i class="cst-car" />
+            <i class="cst-marker" />
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
       }
       <div class="cst-inside">
         <p class="label" data-kicker>{L.inside}</p>
-        <dl class="cst-counts">
+        <dl class="cst-counts" style={`--c:${s.counts.length}`}>
           {
             s.counts.map((c) => (
               <div data-reveal>
@@ -141,7 +141,7 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
     <div class="wrap-wide">
       <p class="label label--on-ink" data-kicker>{L.after}</p>
       <p class="cst-shift">
-        <s data-mark="strike">{s.after.from[lang]}</s>
+        {s.after.from && <s data-mark="strike">{s.after.from[lang]}</s>}
         <strong data-split="lines">{s.after.to[lang]}</strong>
       </p>
       <p class="cst-after-text" data-reveal>{s.after.text[lang]}</p>
