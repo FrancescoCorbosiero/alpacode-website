@@ -10,7 +10,7 @@ tags: ["E-commerce", "WooCommerce", "Social"]
 kind: ecommerce
 place: piacenza
 url: "https://resellpiacenza.shop/"
-featured: 1
+featured: 2
 case:
   problem:
     it: "Un negozio con un pubblico di veri appassionati, ma vendite ferme ai confini della città."

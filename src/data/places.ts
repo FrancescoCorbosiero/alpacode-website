@@ -25,6 +25,7 @@ export const PLACES = {
   brianza: { name: { it: "Brianza", en: "Brianza" }, lat: 45.69, lon: 9.25 },
   seregno: { name: { it: "Seregno", en: "Seregno" }, lat: 45.6503, lon: 9.2028 },
   "cesano-maderno": { name: { it: "Cesano Maderno", en: "Cesano Maderno" }, lat: 45.6297, lon: 9.1447 },
+  lissone: { name: { it: "Lissone", en: "Lissone" }, lat: 45.6123, lon: 9.2414 },
   piacenza: { name: { it: "Piacenza", en: "Piacenza" }, lat: 45.0526, lon: 9.6929 },
   barletta: { name: { it: "Barletta", en: "Barletta" }, lat: 41.3196, lon: 16.2834 },
 } satisfies Record<string, Place>;
@@ -68,4 +69,4 @@ export const BASE: PlaceId = "monza";
 
 /** The places within a short drive of the base: on the map they are one
  *  cluster with the base, so they get no label of their own. */
-export const LOCAL: PlaceId[] = ["monza", "milano", "brianza", "seregno", "cesano-maderno"];
+export const LOCAL: PlaceId[] = ["monza", "milano", "brianza", "seregno", "cesano-maderno", "lissone"];

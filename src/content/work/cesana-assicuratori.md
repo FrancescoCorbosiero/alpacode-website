@@ -8,7 +8,7 @@ descriptor:
   en: "A corporate site that conveys authority and generates B2B leads. Sectors, agreements and consumer protection."
 tags: ["Istituzionale", "SEO", "Lead"]
 kind: sito
-place: milano
+place: lissone
 url: "https://cesanaassicuratori.it/"
 featured: 3
 case:
@@ -19,5 +19,5 @@ case:
     it: "Un sito aziendale che trasmette autorevolezza e chiarezza: settori e servizi, convenzioni, angolo del consumatore e reclami, tutto navigabile. Un'architettura dei contenuti pensata per generare contatti qualificati nei comparti B2B."
     en: "A corporate site that conveys authority and clarity: sectors and services, agreements, a consumer corner and complaints, all navigable. A content architecture built to generate qualified B2B leads."
   before: { v: { it: "Datato", en: "Dated" }, d: { it: "poco credibile", en: "low credibility" } }
-  after: { v: { it: "8 aree", en: "8 areas" }, d: { it: "per settore e comparto", en: "by sector & line" } }
+  after: { v: { it: "Moderno", en: "Modern" }, d: { it: "9 settori, hosting incluso", en: "9 sectors, hosting included" } }
 ---

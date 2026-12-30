@@ -10,7 +10,7 @@ tags: ["Sito", "Prenotazioni online", "Google"]
 kind: sito
 place: milano
 url: "https://transferluxurydriverncc.it/"
-featured: 2
+featured: 1
 case:
   problem:
     it: "Un servizio di autista di lusso senza uno spazio online: chi lo cercava su Google non lo trovava."
@@ -19,5 +19,5 @@ case:
     it: "Un sito con le prenotazioni online: i servizi, la flotta e le zone servite, e un modulo che chiede subito quello che serve (transfer o a ore, partenza, destinazione, data, ora, passeggeri) per rispondere con un preventivo. Oggi il sito porta clienti e collaborazioni, e il servizio si trova su Google."
     en: "A site with online booking: the services, the fleet and the areas served, and a form that asks up front for what's needed (a transfer or by the hour, pick-up, destination, date, time, passengers) to answer with a quote. Today the site brings in clients and partnerships, and the service shows up on Google."
   before: { v: { it: "Offline", en: "Offline" }, d: { it: "nessuno spazio online", en: "no space online" } }
-  after: { v: { it: "Su Google", en: "On Google" }, d: { it: "clienti e collaborazioni dal sito", en: "clients and partners from the site" } }
+  after: { v: { it: "Su Google", en: "On Google" }, d: { it: "decine di migliaia di visite", en: "tens of thousands of visits" } }
 ---

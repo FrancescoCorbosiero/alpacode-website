@@ -2,7 +2,8 @@
 /* /lavori/<id>/ — a project's case page. The head (number, name,
    descriptor, the facts) and the site in its frame — the same frame
    the /lavori row had, carried over by the view transition. Then,
-   when the entry has them: the case in short (problem, what we did,
+   the long case study (src/data/cases/<id>.ts) when it's written; if
+   not, what the entry has: the case in short (problem, what we did,
    before and after), the long story (the entry's Markdown body, written
    by the studio), the client's quote once confirmed. Last, the next
    project. Only what the entry holds is shown: no section is filled
@@ -13,6 +14,8 @@ import { localizePath } from "../../i18n/utils";
 import { PLACES } from "../../data/places";
 import { KIND_LABELS, factsOf, fullShotFor, hostOf, no, shotFor, workHref, workLabels, type Work } from "../../data/work";
 import BrowserFrame from "../BrowserFrame.astro";
+import CaseStory from "../cases/CaseStory.astro";
+import { storyFor } from "../../data/cases";
 import CtaFinal from "../home/CtaFinal.astro";
 
 interface Props {
@@ -28,6 +31,8 @@ const d = entry.data;
 const title = d.title[lang];
 const host = hostOf(d.url);
 const story = d.case;
+/* The long case study, when it's written: it takes the short case's place. */
+const long = storyFor(entry.id);
 const hasBody = !!entry.body?.trim();
 const { Content } = hasBody ? await render(entry) : { Content: null };
 const quote = d.quoteConfirmed && d.quote ? d.quote[lang] : null;
@@ -111,8 +116,10 @@ const nextTitle = next.data.title[lang];
     </div>
   </div>
 
+  {long && <CaseStory lang={lang} story={long} bar={host ?? title} />}
+
   {
-    story && (
+    story && !long && (
       <section class="case-story">
         <div class="wrap-wide case-story-grid">
           <div class="case-block">

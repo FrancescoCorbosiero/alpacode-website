@@ -1,0 +1,204 @@
+---
+/* The long story of a project, on its case page: the statement and where
+   it started, in short; its strong point, with the site at work and what
+   makes it convert; the journey of the client's customer (a pinned
+   scene, the journey effect), the closer looks, the data sheet, where it
+   got to, and the invitation to the reader. Data: src/data/cases/<id>.ts. Every
+   block is complete without a script and under reduced motion. */
+import { Image } from "astro:assets";
+import type { Lang } from "../../i18n/types";
+import { localizePath } from "../../i18n/utils";
+import type { CaseShot, CaseStoryData } from "../../data/cases/types";
+import BookCall from "../BookCall.astro";
+import BrowserFrame from "../BrowserFrame.astro";
+import CaseClip from "./CaseClip.astro";
+import "../../styles/cases.css";
+
+interface Props {
+  lang: Lang;
+  story: CaseStoryData;
+  /** What the frames' address bar shows. */
+  bar: string;
+}
+const { lang, story: s, bar } = Astro.props;
+const L = {
+  it: { before: "La partenza", strength: "Il punto forte", gain: "A cosa serve", journey: "Il percorso", inside: "Scheda tecnica", after: "L'arrivo", lesson: "Tocca a te", call: "Prenota una call" },
+  en: { before: "Where it started", strength: "The strong point", gain: "What it's for", journey: "The journey", inside: "Data sheet", after: "Where it got to", lesson: "Your turn", call: "Book a call" },
+}[lang];
+const n = s.journey.stops.length;
+const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths: [320, 480, 780], loading: "lazy" as const });
+---
+
+<div class={`cst cst--${s.theme}`}>
+  <section class="cst-open">
+    <div class="wrap-wide">
+      <p class="cst-statement" data-scrub>{s.opening[lang]}</p>
+      <div class="cst-before">
+        <p class="label" data-kicker>{L.before}</p>
+        <h2 data-split="lines">{s.before.title[lang]}</h2>
+        <p data-reveal>{s.before.text[lang]}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cst-strength" aria-labelledby="cst-strength-title">
+    <div class="wrap-wide">
+      <div class="cst-strength-head">
+        <p class="label" data-kicker>{L.strength}</p>
+        <h2 id="cst-strength-title" data-split="lines">{s.strength.title[lang]}</h2>
+        <p data-reveal>{s.strength.text[lang]}</p>
+      </div>
+      <CaseClip clip={s.strength.clip} bar={bar} lang={lang} class="cst-strength-clip" />
+      <ul class="cst-points">
+        {
+          s.strength.points.map((pt) => (
+            <li class="cst-point" data-reveal>
+              <h3>{pt.name[lang]}</h3>
+              <p class="cst-point-what">{pt.what[lang]}</p>
+              <p class="cst-point-gain">
+                <span class="visually-hidden">{L.gain}: </span>
+                <mark data-mark="highlight">{pt.gain[lang]}</mark>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="cst-journey" aria-labelledby="cst-journey-title">
+    <div class="wrap-wide cst-journey-head">
+      <p class="label label--on-ink" data-kicker>{L.journey}</p>
+      <h2 id="cst-journey-title" data-split="lines">{s.journey.title[lang]}</h2>
+      <p data-reveal>{s.journey.lede[lang]}</p>
+    </div>
+    <div class="cst-ride" data-scene="journey" style={`--len:${n + 1};--n:${n}`}>
+      <div class="cst-stage" data-scene-stage>
+        <div class="cst-light" aria-hidden="true"></div>
+        <div class="wrap-wide">
+          <ol class="cst-stops">
+            {
+              s.journey.stops.map((stop, i) => (
+                <li class="cst-stop" data-journey-stop>
+                  <div class="cst-stop-text" data-journey-text>
+                    <span class="cst-stop-no" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <h3>{stop.title[lang]}</h3>
+                    <p>{stop.text[lang]}</p>
+                  </div>
+                  <div class="cst-phone" data-journey-screen>
+                    <Image {...phone(stop.shot)} sizes="(max-width: 900px) 60vw, 340px" />
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="cst-line" data-journey-line aria-hidden="true">
+            <i class="cst-line-fill" />
+            {
+              s.journey.stops.map((stop, i) => (
+                <span class="cst-line-stop" data-journey-node style={`--at:${i / (n - 1)}`}>
+                  <b>{stop.name[lang]}</b>
+                </span>
+              ))
+            }
+            <i class="cst-marker" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    s.trio && (
+      <section class="cst-trio">
+        <div class="wrap-wide cst-trio-grid">
+          <div class="cst-trio-text">
+            <h2 data-split="lines">{s.trio.title[lang]}</h2>
+            <p data-reveal>{s.trio.text[lang]}</p>
+          </div>
+          <ul class="cst-fan">
+            {s.trio.shots.map((shot, i) => (
+              <li data-reveal>
+                <span class="cst-search">{s.trio!.searches[i]}</span>
+                <div class="cst-phone">
+                  <Image {...phone(shot)} sizes="(max-width: 900px) 64vw, 340px" />
+                </div>
+                <span class="cst-fan-label">{shot.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="cst-details">
+    <div class="wrap-wide">
+      {
+        s.details.map((d) => (
+          <article class="cst-detail">
+            <div class="cst-detail-shot" data-clip>
+              {d.clip ? (
+                <CaseClip clip={d.clip} bar={bar} lang={lang} />
+              ) : (
+                <BrowserFrame shot={d.shot.src} alt={d.shot.alt[lang]} bar={bar} sizes="(max-width: 900px) 100vw, 860px" />
+              )}
+            </div>
+            <div class="cst-detail-text" data-reveal>
+              <h3>{d.title[lang]}</h3>
+              <p>{d.text[lang]}</p>
+            </div>
+          </article>
+        ))
+      }
+      <div class="cst-inside">
+        <p class="label" data-kicker>{L.inside}</p>
+        <dl class="cst-counts" style={`--c:${s.counts.length}`}>
+          {
+            s.counts.map((c) => (
+              <div data-reveal>
+                <dt>{c.label[lang]}</dt>
+                <dd>{c.n}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <dl class="cst-specs">
+          {
+            s.specs.map((x) => (
+              <div>
+                <dt>{x.k[lang]}</dt>
+                <dd>{x.v[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cst-after">
+    <div class="wrap-wide">
+      <p class="label label--on-ink" data-kicker>{L.after}</p>
+      <p class="cst-shift">
+        {s.after.from && <s data-mark="strike">{s.after.from[lang]}</s>}
+        <strong data-split="lines">{s.after.to[lang]}</strong>
+      </p>
+      <p class="cst-after-text" data-reveal>{s.after.text[lang]}</p>
+    </div>
+  </section>
+
+  <section class="cst-lesson">
+    <div class="wrap-wide">
+      <p class="label" data-kicker>{L.lesson}</p>
+      <h2 data-split="lines">{s.lesson.title[lang]}</h2>
+      <p data-reveal>{s.lesson.text[lang]}</p>
+      <div class="cst-lesson-do" data-reveal>
+        <BookCall label={L.call} journey="case-story" lang={lang} class="btn-blue" />
+        <a class="btn btn-ghost" href={localizePath(s.lesson.href, lang)}>{s.lesson.link[lang]} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
