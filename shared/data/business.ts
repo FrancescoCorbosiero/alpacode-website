@@ -22,12 +22,13 @@ export const business = {
   legal: {
     form: { it: "ditta individuale", en: "sole proprietorship" },
     office: { it: "Sede operativa: Monza · Milano (IT)", en: "Office: Monza · Milan (IT)" },
-    /** Sede legale, the full street address. */
+    /** Sede legale, the full street address: Via Galvani, 18, waiting for
+     *  the postcode and the town (docs/status.md). */
     registeredOffice: null as string | null,
     /** The REA number at the Chamber of Commerce (e.g. "MB-0000000"). */
-    rea: null as string | null,
+    rea: "MB-2785925" as string | null,
     /** The certified email (PEC). */
-    pec: null as string | null,
+    pec: "fcorbosiero@pec.it" as string | null,
   },
 } as const;
 
