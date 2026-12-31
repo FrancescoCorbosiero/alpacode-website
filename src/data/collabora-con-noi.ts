@@ -49,7 +49,14 @@ export interface CollaboraData {
   };
 
   /* The notice under the headline: more proposals than we can answer */
-  notice: { title: string; body: string };
+  notice: {
+    label: string;
+    title: string;
+    body: string;
+    /* Small facts at its foot. `date` (YYYY-MM) is the month it went up:
+       "since", so it stays true as long as the notice is there. */
+    facts: { k: string; v: string; date?: string }[];
+  };
 
   /* What it is — and what it isn't */
   isLabel: string;
@@ -117,8 +124,14 @@ export const collabora: Record<Lang, CollaboraData> = {
     },
 
     notice: {
-      title: "Riceviamo più proposte di quelle a cui riusciamo a rispondere.",
-      body: "Ci fa piacere, e ringraziamo chi ci scrive. Ma siamo uno studio piccolo e non riusciamo a rispondere a tutti: preferiamo dirlo qui, per non lasciarti in attesa. Puoi comunque mandarci la tua proposta: ti scriviamo noi se arriva un progetto adatto. Se non ricevi risposta, non è un giudizio sul tuo lavoro.",
+      label: "Avviso",
+      title: "In questo periodo riceviamo più proposte di quelle a cui riusciamo a rispondere.",
+      body: "Ci fa piacere, e ringraziamo chi ci scrive. Ma siamo uno studio piccolo e non riusciamo a rispondere a tutti: preferiamo dirlo qui, per non lasciarti in attesa. Se non ricevi risposta, non è un giudizio sul tuo lavoro.",
+      facts: [
+        { k: "Periodo", v: "Da dicembre 2026", date: "2026-12" },
+        { k: "Modulo", v: "Aperto" },
+        { k: "Ti scriviamo", v: "Se arriva un progetto adatto" },
+      ],
     },
 
     isLabel: "Per partire col piede giusto",
@@ -312,8 +325,14 @@ export const collabora: Record<Lang, CollaboraData> = {
     },
 
     notice: {
-      title: "We receive more proposals than we can answer.",
-      body: "We're glad of it, and grateful to everyone who writes. But we're a small studio and we can't reply to everyone: we'd rather say so here than keep you waiting. You're still welcome to send your proposal: we'll write to you if a suitable project comes in. If you don't hear from us, it isn't a judgement on your work.",
+      label: "Notice",
+      title: "At the moment we receive more proposals than we can answer.",
+      body: "We're glad of it, and grateful to everyone who writes. But we're a small studio and we can't reply to everyone: we'd rather say so here than keep you waiting. If you don't hear from us, it isn't a judgement on your work.",
+      facts: [
+        { k: "Period", v: "Since December 2026", date: "2026-12" },
+        { k: "Form", v: "Open" },
+        { k: "We'll write", v: "If a suitable project comes in" },
+      ],
     },
 
     isLabel: "To start on the right foot",

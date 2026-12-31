@@ -60,6 +60,11 @@ Dalla chat del 31 dicembre:
   collaborazione non promette più una risposta e non invita a prenotare
   una call (`kind: "collaboration"` in `shared/server/reply.ts`). Se
   l'avviso si toglie, si riallineano anche quelle.
+  **Rifinito** lo stesso giorno («un banner piazzato lì brutalmente»): sta
+  accanto al titolo, è il foglio in cima a una pila di proposte che si
+  compone al caricamento, e porta il periodo («Da dicembre 2026»: il mese
+  in cui è comparso, resta vero finché c'è), lo stato del modulo e quando
+  scriviamo.
 
 Dalla chat del 30 dicembre:
 
