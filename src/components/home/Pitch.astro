@@ -1,8 +1,14 @@
 ---
+/* The home's main block: why and how, played on the visitor's own
+   business. The question and the reasons on blue; the name they write
+   and the trade they pick, on the stage beside (YourSite.astro); the
+   objection answered on the white card. */
 import type { Lang } from "../../i18n/types";
 import { pitch } from "../../data/home";
+import { yours } from "../../data/yours";
 import { localizePath } from "../../i18n/utils";
 import BookCall from "../BookCall.astro";
+import YourSite from "./YourSite.astro";
 import { fit } from "../../lib/fit";
 
 interface Props {
@@ -10,31 +16,54 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = pitch[lang];
-const prodottiHref = localizePath("prodotti", lang);
+const y = yours[lang];
 const bookLabel = lang === "it" ? "Prenota una call gratuita" : "Book a free call";
-const seeProducts = lang === "it" ? "Guarda i prodotti" : "See the products";
+const trades = y.trades.map((r) => ({ ...r, href: localizePath(`offerta/${r.slug}`, lang) }));
 ---
 
-<section class="section pitch">
-  <div class="wrap-wide pitch-grid">
-    <div class="pitch-say">
-      <div class="sec-num">{t.num}</div>
-      <h2 class="pitch-lead" style={fit(t.lead)}>{t.lead}</h2>
+<section class="section pitch" data-yours data-step="clients" data-trade={trades[0].slug} data-name={y.name} data-trades={JSON.stringify(trades)}>
+  <div class="wrap-wide">
+    <div class="sec-num">{t.num}</div>
+    <h2 class="pitch-lead" style={fit(t.lead)}>{t.lead}</h2>
+
+    <div class="pitch-grid">
       <p class="pitch-intro">{t.intro}</p>
+
+      <YourSite lang={lang} />
+
+      <div class="pitch-try">
+        <label class="pitch-label" for="ys-name">{y.ask}</label>
+        <input id="ys-name" class="pitch-name" type="text" maxlength="26" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder={y.placeholder} data-ys-name />
+        <div class="pitch-trades" role="group" aria-label={y.tradeLabel}>
+          {
+            trades.map((r, i) => (
+              <button type="button" data-ys-trade={r.slug} aria-pressed={i === 0 ? "true" : "false"}>
+                {r.chip}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="pitch-cta">
+        <BookCall label={bookLabel} journey="pitch" lang={lang} class="btn-lg pitch-book" />
+        <a class="pitch-more" href={trades[0].href} data-ys-link><span data-ys="link">{trades[0].link}</span> <span class="arrow">→</span></a>
+      </div>
     </div>
 
     <div class="pitch-card">
-      <p class="pitch-objection">{t.objection}</p>
-      <p class="pitch-answer" style={fit(t.answer)}>{t.answer}</p>
+      <div>
+        <p class="pitch-objection">{t.objection}</p>
+        <p class="pitch-answer" style={fit(t.answer)}>{t.answer}</p>
+      </div>
       <p class="pitch-body">{t.body}</p>
       <ul class="pitch-chips">
         {t.chips.map((c) => <li>{c}</li>)}
       </ul>
     </div>
-
-    <div class="pitch-cta">
-      <BookCall label={bookLabel} journey="pitch" lang={lang} class="btn-blue" />
-      <a class="btn btn-ghost" href={prodottiHref}>{seeProducts} <span class="arrow">→</span></a>
-    </div>
   </div>
 </section>
+
+<script>
+  import "../../lib/yours";
+</script>

@@ -66,13 +66,21 @@
   --strut: 6px; /* the blue bar height */
 
   /* Shape, one rule: what touches the screen's edge is straight, what
-     stands off it is round. Three radii and one hairline; who gets which
-     is listed once, in styles/shape.css. */
-  --r-l: 22px; /* panels, cards, frames */
-  --r-m: 12px; /* what you press or fill in: buttons, fields, keys */
-  --r-s: 8px; /* tags, chips, small insides */
+     stands off it is round. barely round: a sharp house, its big
+     panes eased. Three radii and one hairline; who gets which is listed
+     once, in styles/shape.css. */
+  --r-l: 10px; /* panels, cards, frames */
+  --r-m: 2px; /* what you press or fill in: buttons, fields, keys */
+  --r-s: 2px; /* tags, chips, small insides */
   --line: rgba(39, 66, 128, 0.16);
   --card: #fbfcff;
+  /* A pane: frosted glass, lit from the top left corner (shape.css). The
+     planes are what it's seen against: wide slants of light on the field,
+     straight-edged (base.css). */
+  --pane: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.36) 52%, rgba(255, 255, 255, 0.58));
+  --pane-edge: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(39, 86, 194, 0.1), 0 22px 44px -28px rgba(17, 32, 72, 0.32);
+  --plane-lit: rgba(255, 255, 255, 0.5);
+  --plane-shade: rgba(59, 114, 233, 0.06);
   --lift: 0 1px 2px rgba(17, 32, 72, 0.05), 0 18px 40px -24px rgba(17, 32, 72, 0.28);
   --gutter: 32px;
   --col: 1240px;
@@ -121,6 +129,10 @@
   --blue-soft: #1a2740;
   --line: rgba(160, 184, 235, 0.17);
   --card: #131824;
+  --pane: linear-gradient(150deg, rgba(160, 188, 255, 0.17), rgba(160, 188, 255, 0.05) 52%, rgba(160, 188, 255, 0.1));
+  --pane-edge: inset 0 1px 0 rgba(190, 210, 255, 0.24), inset 1px 0 0 rgba(190, 210, 255, 0.1), 0 0 0 1px rgba(160, 184, 235, 0.1);
+  --plane-lit: rgba(120, 158, 255, 0.055);
+  --plane-shade: rgba(0, 0, 0, 0.2);
   --lift: 0 1px 2px rgba(0, 0, 0, 0.3);
   --kicker: #8fb0f5;
   /* The field at night: the same glass, lit from inside. */

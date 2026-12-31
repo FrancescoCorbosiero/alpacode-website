@@ -1,0 +1,138 @@
+---
+/* The stage of «Come e perché»: the visitor's business found on Google,
+   its dated site giving way to the new one, the first request. Three
+   states on [data-step]; laid out (no script, reduced motion) it stands
+   on the last, the finished picture. What the visitor does is in
+   lib/yours.ts, the first run on its own in engine/effects/yours.ts.
+   The drawing is one picture for a screen reader: the words are the
+   steps' and the slider's. */
+import type { Lang } from "../../i18n/types";
+import { yours } from "../../data/yours";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const y = yours[lang];
+const t = y.trades[0];
+---
+
+<div class="ys" data-ys-stage>
+  <div class="ys-steps" role="group" aria-label={y.example}>
+    {
+      y.steps.map((s) => (
+        <button type="button" class="ys-step" data-ys-go={s.id} aria-pressed={s.id === "clients" ? "true" : "false"}>
+          {s.t}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="ys-frame">
+    <div class="ys-window">
+      <div class="ys-bar" aria-hidden="true">
+        <span class="ys-dots"><i></i><i></i><i></i></span>
+        <span class="ys-addr"><span class="ys-addr-g">google.it</span><span class="ys-addr-y" data-ys="url">latuaattivita.it</span></span>
+        <span class="ys-eg">{y.example}</span>
+      </div>
+
+      <div class="ys-view">
+        <div class="ys-search" aria-hidden="true">
+          <div class="ys-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="ys-q-text" data-ys="query">{t.query}</span>
+          </div>
+          <div class="ys-hit ys-hit--yours">
+            <span class="ys-fav" data-ys="initial">L</span>
+            <span class="ys-hit-who"><b data-ys="name">{y.name}</b><small data-ys="url">latuaattivita.it</small></span>
+            <span class="ys-hit-t"><span data-ys="name">{y.name}</span> · <span data-ys="kicker">{t.kicker}</span></span>
+            <span class="ys-hit-d"><span data-ys="title">{t.title}</span> <span data-ys="sub">{t.sub}</span></span>
+          </div>
+          <div class="ys-hit ys-hit--ghost"><i></i><i></i><i></i></div>
+          <div class="ys-hit ys-hit--ghost"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="ys-site" aria-hidden="true">
+          <div class="ys-old">
+            <div class="ys-old-top">{y.old.hello}<b data-ys="name">{y.name}</b></div>
+            <ul>{y.old.links.map((l) => <li>{l}</li>)}</ul>
+            <div class="ys-old-body">
+              <p class="ys-old-wip">{y.old.wip}</p>
+              <p>{y.old.body}</p>
+              <p class="ys-old-foot"><span>{y.old.count} <b>000127</b></span><span>{y.old.best}</span></p>
+            </div>
+          </div>
+          <div class="ys-new">
+            <div class="ys-nav">
+              <b data-ys="name">{y.name}</b>
+              <span>{y.nav.map((n) => <i>{n}</i>)}</span>
+            </div>
+            <div class="ys-hero">
+              <p class="ys-kicker" data-ys="kicker">{t.kicker}</p>
+              <p class="ys-title" data-ys="title">{t.title}</p>
+              <p class="ys-sub" data-ys="sub">{t.sub}</p>
+              <span class="ys-act" data-ys="act">{t.act}</span>
+            </div>
+            <div class="ys-art">
+              <svg data-art="coach-consulenti" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+                <rect width="400" height="500" fill="#dfe9dc"></rect>
+                <circle cx="282" cy="150" r="74" fill="#f0653a"></circle>
+                <path d="M0 500V420H100V500Z" fill="#8fb39a"></path>
+                <path d="M100 500V340H200V500Z" fill="#5c8f74"></path>
+                <path d="M200 500V250H300V500Z" fill="#2c6650"></path>
+                <path d="M300 500V160H400V500Z" fill="#123f33"></path>
+                <path d="M100 340 0 420H100ZM200 250 100 340H200ZM300 160 200 250H300Z" fill="#123f33" opacity=".13"></path>
+              </svg>
+              <svg data-art="liberi-professionisti" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+                <rect width="400" height="500" fill="#d9a07c"></rect>
+                <path d="M0 0H400V60H0Z" fill="#c6835b"></path>
+                <path d="M30 500V230a75 75 0 0 1 150 0V500Z" fill="#f3e6d6"></path>
+                <path d="M220 500V230a75 75 0 0 1 150 0V500Z" fill="#f3e6d6"></path>
+                <path d="M75 500V230c0-37 17-66 42-74a75 75 0 0 1 63 74V500Z" fill="#5a2c1b"></path>
+                <path d="M265 500V230c0-37 17-66 42-74a75 75 0 0 1 63 74V500Z" fill="#5a2c1b"></path>
+                <path d="M0 440H400V500H0Z" fill="#efd9c2"></path>
+                <path d="M75 440h105l46 60H121ZM265 440h105l46 60H311Z" fill="#5a2c1b" opacity=".22"></path>
+              </svg>
+              <svg data-art="educatori-cinofili" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+                <rect width="400" height="500" fill="#ffc93c"></rect>
+                <circle cx="200" cy="500" r="230" fill="#ffb01f"></circle>
+                <path d="M128 500V330c0-60 40-96 92-96 66 0 112 62 112 150V500Z" fill="#3a2417"></path>
+                <path d="M332 470c44 0 60-34 50-76-3-12 14-15 18-4v110H332Z" fill="#3a2417"></path>
+                <path d="M100 150c0-48 34-78 84-78s86 34 86 86v112c0 20-60 40-100 10l-20-24H92c-26 0-44-16-44-38 0-16 12-24 26-26Z" fill="#3a2417"></path>
+                <path d="M212 84c42-8 82 24 82 78 0 40-14 66-34 66-24 0-34-30-38-66Z" fill="#1f120a"></path>
+                <circle cx="146" cy="150" r="9" fill="#fff4d6"></circle>
+                <path d="M48 214c0-14 12-22 26-22v20c0 10-6 14-14 14s-12-4-12-12Z" fill="#1f120a"></path>
+                <path d="M150 262c40 26 84 22 116-4l6 26c-38 28-86 30-122 6Z" fill="#e2482d"></path>
+                <circle cx="182" cy="304" r="14" fill="#fff4d6"></circle>
+                <path d="M128 500V400c26 8 40 30 40 60v40Z" fill="#fff4d6"></path>
+              </svg>
+              <svg data-art="olistica-yoga" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+                <rect width="400" height="500" fill="#f6cdbb"></rect>
+                <circle cx="210" cy="250" r="170" fill="#f3b49d"></circle>
+                <circle cx="210" cy="250" r="118" fill="#ec8f75"></circle>
+                <circle cx="210" cy="250" r="66" fill="#dd6450"></circle>
+                <path d="M0 330c80-50 150-40 220 0s130 30 180-6V500H0Z" fill="#8d5a77"></path>
+                <path d="M0 400c70-34 130-20 200 10s140 20 200-14V500H0Z" fill="#5a3a5e"></path>
+                <path d="M0 460c90-26 180 14 400-14V500H0Z" fill="#38243f"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="ys-cut">
+          <input type="range" min="4" max="96" value="96" data-ys-cut aria-label={y.compare} />
+          <span class="ys-cut-line" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"></path></svg></i></span>
+          <span class="ys-tag ys-tag--new" aria-hidden="true">{y.after}</span>
+          <span class="ys-tag ys-tag--old" aria-hidden="true">{y.before}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ys-note" aria-hidden="true">
+      <span class="ys-note-k">{y.note}<small>{y.now}</small></span>
+      <b data-ys="from">{t.from}</b>
+      <span class="ys-note-m" data-ys="ask">{t.ask}</span>
+    </div>
+    <svg class="ys-hand" aria-hidden="true" viewBox="0 0 24 28"><path d="M3 2v20l5.4-4.6L12 26l4-1.8-3.6-8.2H20Z" fill="#0b0e14" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+  </div>
+</div>

@@ -23,6 +23,8 @@ validare», chiedi.
 | Titoli delle pagine | `PageHero`, `components.css`, `landing.css`, `collabora.css`, `product-pages.css`, `voucher.css` | Più piccoli **solo sul desktop**: sul telefono hanno di nuovo le proporzioni di prima della riduzione (testate, titoli di sezione, landing, adesivo del voucher). Verificato contro la versione di prima: telefono identico a prima della riduzione, desktop identico a dopo. |
 | Lo sfondo | `src/styles/tokens.css` (`--field*`, `--glass*`), `src/styles/base.css` | Via la carta color crema. Sotto tutto c'è un campo freddo, fisso e uniforme. I montanti (le righe verticali della facciata) sono stati tolti il 31 dicembre: passavano sopra i testi. **Niente macchie di colore sfocate**: il proprietario le ha fatte togliere (31 dicembre), con quelle delle pagine dei casi, delle pagine prodotto e la luce che seguiva il mouse sulle lastre. Header, sezioni «tinta», card, mega menu, ⌘K e menu mobile sono lastre di vetro (trasparenza e sfocatura). Il tema scuro ha la sua facciata; le landing restano nel campo chiaro anche in tema scuro, come prima la carta. |
 | La forma, una regola sola | `src/styles/shape.css`, `tokens.css` (`--r-l`, `--r-m`, `--r-s`, `--line`, `--card`, `--lift`) | **Nuova** (31 dicembre), dalla tua osservazione sul troppo squadrato. Quello che tocca il bordo dello schermo è dritto, quello che ne è staccato è arrotondato: 22px pannelli, schede e cornici, 12px quello che si preme o si compila, 8px etichette. Un blocco si riconosce dalla superficie (chiara, blu, inchiostro) e da un filo sottile, non da un contorno nero. I colori non cambiano. Le landing su misura (`.lnd`) e il volantino del voucher (`.rf`) tengono i loro disegni; cambiano solo i pulsanti. |
+| «Come e perché», il blocco principale della home | `components/home/{Pitch,YourSite}.astro`, `data/yours.ts`, `lib/yours.ts`, `engine/effects/yours.ts`, `styles/yours.css` | **Nuovo** (31 dicembre), da validare. A tutta larghezza sul blu. Chi visita scrive il nome della sua attività e sceglie il mestiere (i quattro con una pagina propria): il risultato su Google, il sito e la prima richiesta diventano i suoi. Tre passi, dalle parole del testo: visibile su Google, credibile (il sito datato e quello nuovo, con una maniglia da trascinare), ti porta clienti. Parte da solo una volta, poi si ferma; un tocco lo interrompe. Il nome resta nella pagina: va solo nelle note della prenotazione, se la aprono. Il secondo link porta alla pagina del mestiere scelto (prima: «Guarda i prodotti»). |
+| Vetro e angoli | `styles/tokens.css` (`--pane`, `--plane-*`, `--r-*`), `styles/shape.css`, `base.css` | **Ritoccati** (31 dicembre), da validare. Il vetro torna dove era stato tolto (schede di home, servizi, prodotti, corsi, contatti, report, chi siamo; mega menu e ⌘K) e si legge contro larghe fasce di luce oblique, dai bordi netti, sul campo. Angoli: 2px per bottoni, campi ed etichette, 10px solo per schede e superfici grandi (prima 12, 8 e 22). |
 | La home da computer, più corta | `src/components/pages/Home.astro`, `components/home/` | **Rifatta** (31 dicembre): da 15.058 a 9.324 pixel a 1920, il 38% in meno. I siti dei clienti nella prima schermata al posto del logo gigante, i casi subito dopo, poi «Come e perché» con la risposta su una scheda, «Tre modi di aiutarti» in quattro pannelli (il quarto è l'Hosting, che non è più una sezione), prodotti, mappa, contatti. **Testi spostati, non tolti**: «Cresci alla tua scala» su `/servizi`; il Manifesto su `/chi-siamo`, con dentro la frase «Un sito bello non basta…»; «Cosa puoi aspettarti» era già su `/prodotti` e resta lì, ridisegnato; le descrizioni lunghe dei tre prodotti restano su `/prodotti`. |
 | La barra in alto: «La misura» | `Header.astro`, `src/engine/core/core.css` (`[data-read-progress]`), `.brand-measure` | **Nuova** (31 dicembre): la barra blu sotto ALPACODE si riempie mentre si legge la pagina. Tolte le altre barrette blu (in cima alla pagina, a sinistra, davanti ai titoletti e ai titoli, sotto le schede e le voci del menu). Sotto i 1200px il menu diventa a panino: prima fino a 1150 andava a capo e usciva dallo schermo. |
 | Servizi da computer | `Servizi.astro`, `components.css` (`.svc-*`) | **Rifatta** (31 dicembre): il nome dell'area resta a sinistra mentre scorrono le sue schede, su due colonne; il tabellone è un pannello unico con i quattro passi sotto, senza righe vuote. |
@@ -58,6 +60,11 @@ validare», chiedi.
 ## Decisioni del proprietario
 
 Dalla chat del 31 dicembre:
+
+- **Il vetro resta, gli angoli quasi vivi.** Gli effetti glass erano
+  «molto gradevoli»; passare da zero a tutto arrotondato era troppo,
+  anche nei moduli dei contatti. «Come e perché» è il blocco più
+  importante della home: va valorizzato con estetica, CTA e animazioni.
 
 - **Meno squadrato, home più corta.** «Forse in passato ho esagerato con
   lo stile architetturale/editoriale sharp e squadrato»: ti piace perché
@@ -265,6 +272,11 @@ Da prima, ancora valide:
 ## Ipotesi da validare
 
 Decise da Claude, non confermate.
+
+**Il blocco principale, il vetro, gli angoli** (31 dicembre)
+- I siti d'esempio (nome «La tua attività», etichetta «Un esempio») hanno
+  colori loro, come i siti dei clienti: la palette della casa non cambia.
+- Le fasce di luce oblique sullo sfondo: servono a far leggere il vetro.
 
 **La home corta e la forma** (31 dicembre)
 - Tolte le righe verticali dello sfondo (i montanti): passavano sui testi.

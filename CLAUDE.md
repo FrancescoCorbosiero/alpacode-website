@@ -105,7 +105,8 @@ is check, build and looking at the pages (below).
   `data-reveal`, `data-rail`, `data-marquee`, `data-mark`, …);
   `config.ts` (the house's classes for the hooks) and `registry.ts`
   (which effects, eager or fetched only where their hook is). The house's scenes are effects too: `effects/cases`,
-  `method`, `map`, `alpaca`, `team`, `pane` (light on the glass),
+  `method`, `map`, `yours` (the home's main block, played on the
+  visitor's own business: `lib/yours.ts`, `data/yours.ts`), `alpaca`, `team`, `pane` (light on the glass),
   `lib/landing/scenes.ts` (the landings' scenes, fetched only on
   `.lnd [data-scene]` pages) and `lib/landing/machines.ts` (the service
   pages' machines, `.lnd [data-machine]`). Page scripts import
@@ -175,11 +176,15 @@ place in `registry.ts`.
   studio's handwritten notes); the blue `#3B72E9`; paper `#F0F3F9`, ink
   `#0B0E14`. One rule of shape on the house
   (`styles/shape.css`, `--r-l/m/s`): what touches the screen's edge is
-  straight, what stands off it is round; a box is told by its surface
-  (`--card`, blue, ink), never by an ink outline. The blue bar is the
+  straight; buttons, fields and tags are near straight (2px), only the
+  big surfaces are eased (10px): the owner found all-sharp too hard and
+  all-round too soft. A box is told by its surface (glass `--pane`,
+  `--card`, blue, ink), never by an ink outline. The blue bar is the
   logo's alone (it measures the page as you read): no dashes before
   kickers, titles or lists. Behind everything a fixed, even, cool field
-  (`--field*`) and glass panes (`--glass*`): no glows, no blurred spots
+  (`--field*`), crossed by wide straight-edged slants of light
+  (`--plane-*`), and glass panes (`--glass*`, `--pane`), which the owner
+  likes: keep them. No glows, no blurred spots
   of colour, no lines across the text (the owner had them removed), never a flat cream
   or "editorial" paper; the studio is ink + volt `#D4FF3A`, rounded, a
   colour per door.
