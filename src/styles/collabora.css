@@ -26,125 +26,58 @@
 .clb-hero-accent {
   color: var(--blue);
 }
-/* Headline and text on the left, the notice beside them. */
-.clb-hero-main {
+.clb-hero-tail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(500px, 35vw);
-  grid-template-areas:
-    "title notice"
-    "tail notice";
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(40px, 5vw, 88px);
-  margin-top: 28px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 40px clamp(40px, 6vw, 96px);
+  margin-top: clamp(32px, 6vh, 56px);
 }
-.clb-hero-main .clb-hero-h1 {
-  grid-area: title;
-  margin: 0;
-}
-/* The notice: the top sheet of a pile of proposals. The sheets below
-   show their edges only, each a step deeper into the ink; on load the
-   pile builds from the bottom and the written sheet lands last. */
-.clb-notice {
-  --step: 10px;
-  grid-area: notice;
-  align-self: start;
+/* The note above the buttons: more proposals than we can answer. As
+   wide as the buttons, the size of the text, on a blue rule. */
+.clb-note {
   position: relative;
-  margin: 0 calc(var(--step) * 3) calc(var(--step) * 3) 0;
+  width: 0;
+  min-width: 100%;
+  margin-bottom: 28px;
+  padding: 2px 0 2px 18px;
 }
-.clb-notice-sheet {
+.clb-note::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  transform: translate(calc(var(--step) * var(--n)), calc(var(--step) * var(--n)));
-  border: 1px solid rgba(240, 243, 249, 0.16);
-}
-.clb-notice-sheet:nth-child(1) {
-  --n: 3;
-  background: #141b2b;
-}
-.clb-notice-sheet:nth-child(2) {
-  --n: 2;
-  background: #22345f;
-}
-.clb-notice-sheet:nth-child(3) {
-  --n: 1;
+  inset: 0 auto 0 0;
+  width: 2px;
   background: var(--blue);
+  transform-origin: top;
 }
-.clb-notice-top {
-  position: relative;
-  padding: 26px 28px 8px;
-  background: #f0f3f9;
-  color: #0b0e14;
+.clb-note p {
+  margin: 0;
 }
-.clb-notice-label {
-  margin: 0 0 14px;
+.clb-note-meta {
   font-size: 14px;
-  font-weight: 700;
-  color: #2a5bc7;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(240, 243, 249, 0.62);
 }
-.clb-notice-t {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(21px, 1.75vw, 26px);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
-}
-.clb-notice-body {
-  margin: 14px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: #465065;
-}
-.clb-notice-facts {
-  margin: 20px 0 0;
-}
-.clb-notice-facts > div {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 12px;
-  padding: 11px 0;
-  border-top: 1px solid #d3dae6;
-  font-size: 15px;
-  line-height: 1.4;
-}
-.clb-notice-facts dt {
-  color: #465065;
-}
-.clb-notice-facts dd {
-  margin: 0;
-  font-weight: 700;
+.clb-note .clb-note-text {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .clb-notice-sheet,
-  .clb-notice-top {
-    animation: clbSheet 0.9s var(--ease-expo) backwards;
+  .clb-note[data-intro] {
+    --intro-d: 0.56s;
   }
-  .clb-notice-sheet:nth-child(1) {
-    animation-delay: 0.2s;
-  }
-  .clb-notice-sheet:nth-child(2) {
-    animation-delay: 0.32s;
-  }
-  .clb-notice-sheet:nth-child(3) {
-    animation-delay: 0.44s;
-  }
-  .clb-notice-top {
-    animation-delay: 0.58s;
+  .clb-note::before {
+    animation: clbNoteRule 0.9s var(--ease-expo) 0.75s backwards;
   }
 }
-@keyframes clbSheet {
+@keyframes clbNoteRule {
   from {
-    opacity: 0;
-    transform: translate(72px, -56px);
+    transform: scaleY(0);
   }
-}
-.clb-hero-tail {
-  grid-area: tail;
-  display: grid;
-  align-content: start;
-  gap: 32px;
-  margin-top: clamp(28px, 5vh, 48px);
 }
 .clb-hero-lede {
   margin: 0;
@@ -526,32 +459,29 @@
 }
 
 /* ---------- Responsive ---------- */
-/* One column before the headline runs out of room. */
-@media (max-width: 1100px) {
-  .clb-hero-main {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "title" "notice" "tail";
-    grid-template-rows: none;
+@media (max-width: 1000px) {
+  .clb-hero-tail {
+    grid-template-columns: 1fr;
   }
-  .clb-notice {
-    --step: 7px;
+  .clb-note {
     max-width: 560px;
-    margin-top: 32px;
-  }
-  .clb-notice-top {
-    padding: 22px 20px 6px;
-  }
-}
-@media (max-width: 1080px) {
-  .clb-steps ol {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 40px;
+    min-width: min(100%, 560px);
   }
 }
 /* On a phone the longest words of the headline fit their line whole. */
 @media (max-width: 480px) {
   .clb-hero-h1 {
     font-size: 11.2vw;
+  }
+  /* Clear of the WhatsApp button, which floats over this side. */
+  .clb-note {
+    padding-right: 44px;
+  }
+}
+@media (max-width: 1080px) {
+  .clb-steps ol {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
   }
 }
 @media (max-width: 900px) {

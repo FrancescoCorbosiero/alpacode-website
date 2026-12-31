@@ -19,34 +19,18 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
   <section class="clb-hero">
     <div class="wrap-wide">
       <p class="label label--on-ink" data-intro>{t.hero.label}</p>
-      <div class="clb-hero-main">
-        <h1 class="clb-hero-h1 intro-lines">
-          <span class="line"><span>{t.hero.line1}</span></span>
-          <span class="line clb-hero-accent"><span>{t.hero.line2}</span></span>
-        </h1>
-        {/* The notice: the top sheet of a pile of proposals. */}
-        <aside class="clb-notice" aria-labelledby="clb-notice-t">
-          <span class="clb-notice-sheet" aria-hidden="true"></span>
-          <span class="clb-notice-sheet" aria-hidden="true"></span>
-          <span class="clb-notice-sheet" aria-hidden="true"></span>
-          <div class="clb-notice-top">
-            <p class="clb-notice-label">{t.notice.label}</p>
-            <h2 class="clb-notice-t" id="clb-notice-t">{t.notice.title}</h2>
-            <p class="clb-notice-body">{t.notice.body}</p>
-            <dl class="clb-notice-facts">
-              {
-                t.notice.facts.map((f) => (
-                  <div>
-                    <dt>{f.k}</dt>
-                    <dd>{f.date ? <time datetime={f.date}>{f.v}</time> : f.v}</dd>
-                  </div>
-                ))
-              }
-            </dl>
+      <h1 class="clb-hero-h1 intro-lines">
+        <span class="line"><span>{t.hero.line1}</span></span>
+        <span class="line clb-hero-accent"><span>{t.hero.line2}</span></span>
+      </h1>
+      <div class="clb-hero-tail">
+        <p class="clb-hero-lede" data-intro>{t.hero.lede}</p>
+        <div class="clb-hero-act">
+          {/* Too many proposals to answer: read right before the button. */}
+          <div class="clb-note" role="note" data-intro>
+            <p class="clb-note-meta"><time datetime={t.notice.since}>{t.notice.period}</time> · {t.notice.form}</p>
+            <p class="clb-note-text">{t.notice.text}</p>
           </div>
-        </aside>
-        <div class="clb-hero-tail">
-          <p class="clb-hero-lede" data-intro>{t.hero.lede}</p>
           <div class="clb-hero-ctas" data-intro>
             <a class="btn btn-blue" href="#proposta">{t.hero.cta1} <span class="arrow">→</span></a>
             <a class="btn btn-on-ink" href="#cosa-e">{t.hero.cta2} <span class="arrow">↓</span></a>
