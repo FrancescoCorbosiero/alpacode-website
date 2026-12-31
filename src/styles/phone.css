@@ -196,7 +196,6 @@
 
   /* ---------- Pitch ---------- */
   .pitch-intro {
-    margin-top: 16px;
     font-size: 17px;
   }
   .pitch-card {
@@ -210,14 +209,11 @@
     text-wrap: balance;
   }
   .pitch-body {
-    margin-top: 16px;
     font-size: 16px;
     line-height: 1.5;
   }
   .pitch-chips {
     gap: 14px 12px;
-    margin-top: 22px;
-    padding-top: 22px;
   }
   .pitch-chips li {
     padding-left: 24px;

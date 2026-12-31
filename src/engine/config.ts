@@ -38,6 +38,8 @@ export const config = {
       ".section-head .lede",
       ".band-cta",
       ".pitch-intro",
+      ".ys",
+      ".pitch-try",
       ".pitch-card",
       ".pitch-cta",
       ".verbs .verb",

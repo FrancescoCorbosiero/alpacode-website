@@ -38,15 +38,28 @@ body {
 
 /* ---------- The field ----------
    Behind every page, fixed to the screen: an even light, one cool tone a
-   little deeper towards the ground. No glows, no blurred spots of
-   colour, no lines crossing the text. */
+   little deeper towards the ground, crossed by wide slants of light with
+   straight edges, that the panes of glass soften as they pass over
+   them. No glows, no blurred spots of colour, no lines crossing the
+   text. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--field-top) 0%, var(--field) 55%, var(--field-bottom) 100%);
+  background:
+    linear-gradient(
+      116deg,
+      transparent 14%,
+      var(--plane-lit) 14% 31%,
+      transparent 31% 44%,
+      var(--plane-shade) 44% 58%,
+      transparent 58% 71%,
+      var(--plane-lit) 71% 79%,
+      transparent 79%
+    ),
+    linear-gradient(to bottom, var(--field-top) 0%, var(--field) 55%, var(--field-bottom) 100%);
 }
 
 a {

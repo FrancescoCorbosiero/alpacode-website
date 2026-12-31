@@ -67,8 +67,10 @@ const topLabel = lang === "it" ? "Torna su" : "Back to top";
     const inView = new Set<Element>();
     io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
-      fab.classList.toggle("is-resting", inView.size > 0);
+      fab.classList.toggle("is-resting", [...inView].some((el) => !el.matches(".pitch")));
+      // The home's main block has its own call and fills the screen's side.
+      fab.classList.toggle("is-away", [...inView].some((el) => el.matches(".pitch")));
     });
-    document.querySelectorAll(".pitch-cta, .cta-final-actions, .site-footer, main form, .cal-inline").forEach((el) => io?.observe(el));
+    document.querySelectorAll(".pitch, .pitch-cta, .cta-final-actions, .site-footer, main form, .cal-inline").forEach((el) => io?.observe(el));
   });
 </script>
