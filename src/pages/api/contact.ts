@@ -105,6 +105,7 @@ export const POST: APIRoute = async (context) => {
     void sendMail(
       autoReply({
         site: "house",
+        kind: campaign === "collabora-con-noi" ? "collaboration" : undefined,
         lang: lang === "en" ? "en" : "it",
         name,
         email,

@@ -28,6 +28,11 @@ import type { PartnerFormLabels } from "../components/islands/PartnerForm";
 
    3. NO INVENTED NUMBERS OR PROMISES. No rates, no response
       times, no "we always reply": we write when a project fits.
+
+   The notice in the hero says there are more proposals than we can
+   answer, so nobody is left waiting. The form, its confirmation, the
+   FAQ and the auto-reply (shared/server/reply.ts, `kind`) say the
+   same: when the notice changes or goes, they change with it.
    ============================================================ */
 
 export interface CollaboraData {
@@ -42,6 +47,9 @@ export interface CollaboraData {
     cta2: string;
     facts: { k: string; v: string }[];
   };
+
+  /* The notice under the headline: more proposals than we can answer */
+  notice: { title: string; body: string };
 
   /* What it is — and what it isn't */
   isLabel: string;
@@ -108,9 +116,14 @@ export const collabora: Record<Lang, CollaboraData> = {
       ],
     },
 
+    notice: {
+      title: "Riceviamo più proposte di quelle a cui riusciamo a rispondere.",
+      body: "Ci fa piacere, e ringraziamo chi ci scrive. Ma siamo uno studio piccolo e non riusciamo a rispondere a tutti: preferiamo dirlo qui, per non lasciarti in attesa. Puoi comunque mandarci la tua proposta: ti scriviamo noi se arriva un progetto adatto. Se non ricevi risposta, non è un giudizio sul tuo lavoro.",
+    },
+
     isLabel: "Per partire col piede giusto",
     isTitle: "Cosa è, e cosa no.",
-    isLede: "Due righe di chiarezza prima di scriverci: ci aiutano a rispondere bene, e ti evitano di aspettare qualcosa che non possiamo offrire.",
+    isLede: "Due righe di chiarezza prima di scriverci: ti fanno risparmiare tempo, e ti evitano di aspettare qualcosa che non possiamo offrire.",
     isNot: {
       title: "Non è",
       items: [
@@ -234,7 +247,7 @@ export const collabora: Record<Lang, CollaboraData> = {
       },
       {
         q: "Mi risponderete?",
-        a: "Leggiamo ogni proposta con attenzione e ti scriviamo quando c'è un progetto in cui ha senso lavorare insieme. Può volerci un po': se non ti sentiamo subito, non è un no — è solo che quel progetto non è ancora arrivato.",
+        a: "Non sempre: le proposte sono molte e non riusciamo a rispondere a tutti. Ti scriviamo noi se arriva un progetto in cui ha senso lavorare insieme. Se non ricevi risposta, non è un giudizio sul tuo lavoro: non restare in attesa di noi.",
       },
       {
         q: "Come funziona il compenso?",
@@ -252,7 +265,7 @@ export const collabora: Record<Lang, CollaboraData> = {
     formLabel: "Proposta",
     formTitle: "Proponi una collaborazione.",
     formLede:
-      "Raccontaci chi sei, cosa fai e come immagini di lavorare con noi. Bastano poche righe e un link ai tuoi lavori: quando arriva il progetto giusto, ti scriviamo noi.",
+      "Raccontaci chi sei, cosa fai e come immagini di lavorare con noi. Bastano poche righe e un link ai tuoi lavori. Non riusciamo a rispondere a tutti: se arriva il progetto giusto, ti scriviamo noi.",
     formLabels: {
       name: "Nome e cognome, o studio",
       namePlaceholder: "Maria Rossi · Studio Rossi",
@@ -278,7 +291,7 @@ export const collabora: Record<Lang, CollaboraData> = {
       consent:
         "Ho letto la privacy policy e acconsento al trattamento dei dati per essere ricontattato/a.",
       ack: "Ho capito che si tratta di una collaborazione tra professionisti, non di un'offerta di lavoro.",
-      confirm: "Grazie, proposta ricevuta. Se arriva il progetto giusto, ti scriviamo noi.",
+      confirm: "Grazie, proposta ricevuta. Non riusciamo a rispondere a tutti: se arriva il progetto giusto, ti scriviamo noi.",
       error: "Qualcosa è andato storto: riprova o scrivici a {email}.",
     },
   },
@@ -298,9 +311,14 @@ export const collabora: Record<Lang, CollaboraData> = {
       ],
     },
 
+    notice: {
+      title: "We receive more proposals than we can answer.",
+      body: "We're glad of it, and grateful to everyone who writes. But we're a small studio and we can't reply to everyone: we'd rather say so here than keep you waiting. You're still welcome to send your proposal: we'll write to you if a suitable project comes in. If you don't hear from us, it isn't a judgement on your work.",
+    },
+
     isLabel: "To start on the right foot",
     isTitle: "What it is, and what it isn't.",
-    isLede: "A little clarity before you write: it helps us answer well, and saves you waiting for something we can't offer.",
+    isLede: "A little clarity before you write: it saves you time, and saves you waiting for something we can't offer.",
     isNot: {
       title: "It isn't",
       items: [
@@ -424,7 +442,7 @@ export const collabora: Record<Lang, CollaboraData> = {
       },
       {
         q: "Will you reply?",
-        a: "We read every proposal carefully and write to you when there's a project where working together makes sense. It can take a while: if you don't hear from us right away, it isn't a no — that project just hasn't arrived yet.",
+        a: "Not always: there are many proposals and we can't reply to everyone. We'll write to you if a project comes in where working together makes sense. If you don't hear from us, it isn't a judgement on your work: please don't wait on us.",
       },
       {
         q: "How does compensation work?",
@@ -442,7 +460,7 @@ export const collabora: Record<Lang, CollaboraData> = {
     formLabel: "Proposal",
     formTitle: "Propose a collaboration.",
     formLede:
-      "Tell us who you are, what you do and how you picture working with us. A few lines and a link to your work are enough: when the right project comes along, we'll write to you.",
+      "Tell us who you are, what you do and how you picture working with us. A few lines and a link to your work are enough. We can't reply to everyone: if the right project comes along, we'll write to you.",
     formLabels: {
       name: "Full name, or studio",
       namePlaceholder: "Maria Rossi · Studio Rossi",
@@ -468,7 +486,7 @@ export const collabora: Record<Lang, CollaboraData> = {
       consent:
         "I have read the privacy policy and consent to data processing to be contacted back.",
       ack: "I understand this is a collaboration between professionals, not a job offer.",
-      confirm: "Thanks, proposal received. If the right project comes along, we'll write to you.",
+      confirm: "Thanks, proposal received. We can't reply to everyone: if the right project comes along, we'll write to you.",
       error: "Something went wrong: try again or email us at {email}.",
     },
   },

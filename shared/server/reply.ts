@@ -18,6 +18,9 @@ export type Site = "house" | "studio" | "hosting";
 
 export interface ReplyInput {
   site: Site;
+  /** A collaboration proposal (the house's /collabora-con-noi/): thanks,
+   *  no promise of an answer, no call to book. */
+  kind?: "collaboration";
   lang: Lang;
   name: string;
   email: string;
@@ -55,8 +58,9 @@ interface Words {
   kicker: string;
   title: string;
   body: string;
-  callLine: string;
-  callButton: string;
+  /** The call to book: both or neither. */
+  callLine?: string;
+  callButton?: string;
   recapLabel: string;
   aboutLabel: string;
   noMessage: string;
@@ -104,6 +108,37 @@ function words(r: ReplyInput): Words {
       privacy: "Privacy",
       privacyPath: "/privacy/",
     };
+  }
+  if (r.kind === "collaboration") {
+    return r.lang === "en"
+      ? {
+          subject: "We've received your proposal · Alpacode",
+          preheader: "Your proposal has arrived. We can't reply to everyone: we'll write to you if a suitable project comes in.",
+          kicker: "Proposal received",
+          title: `Thank you, ${first}.`,
+          body: `Your proposal has arrived. We receive more of them than we can answer, and we'd rather say so now than keep you waiting: if a project suited to your craft comes in, we'll write to you from ${box}. If you don't hear from us, it isn't a judgement on your work.`,
+          recapLabel: "Your proposal",
+          aboutLabel: "Topic",
+          noMessage: "No message: you left us your details.",
+          signoff: "The Alpacode team",
+          why: "You're receiving this email because you wrote to us through the form on alpacode.it. If you didn't, you can ignore it: we won't write again.",
+          privacy: "Privacy",
+          privacyPath: "/en/privacy/",
+        }
+      : {
+          subject: "Abbiamo ricevuto la tua proposta · Alpacode",
+          preheader: "La tua proposta è arrivata. Non riusciamo a rispondere a tutti: ti scriviamo noi se arriva un progetto adatto.",
+          kicker: "Proposta ricevuta",
+          title: `Grazie, ${first}.`,
+          body: `La tua proposta è arrivata. Ne riceviamo più di quelle a cui riusciamo a rispondere, e preferiamo dirtelo subito per non lasciarti in attesa: se arriva un progetto adatto al tuo mestiere, ti scriviamo noi da ${box}. Se non ricevi risposta, non è un giudizio sul tuo lavoro.`,
+          recapLabel: "La tua proposta",
+          aboutLabel: "Argomento",
+          noMessage: "Nessun messaggio: ci hai lasciato i tuoi recapiti.",
+          signoff: "Il team Alpacode",
+          why: "Ricevi questa email perché ci hai scritto dal modulo di alpacode.it. Se non hai scritto tu, puoi ignorarla: non ti scriveremo altro.",
+          privacy: "Privacy",
+          privacyPath: "/privacy/",
+        };
   }
   if (r.lang === "en") {
     return {
@@ -250,10 +285,10 @@ export function autoReply(r: ReplyInput): Mail {
 <tr><td style="padding:18px 32px 0">
 <p style="margin:0;font:400 16px/1.6 ${TEXT};color:${l.ink}">${esc(w.body)}</p>
 </td></tr>
-<tr><td style="padding:22px 32px 0">
+${w.callLine && w.callButton ? `<tr><td style="padding:22px 32px 0">
 <p style="margin:0 0 16px;font:400 15px/1.6 ${TEXT};color:${l.mute}">${esc(w.callLine)}</p>
 <a href="${esc(r.book)}" style="display:inline-block;padding:14px 22px;background:${l.accent};color:${l.onAccent};border-radius:${r.site === "studio" ? "999px" : "0"};font:700 15px/1 ${TEXT};text-decoration:none">${esc(w.callButton)} &rarr;</a>
-</td></tr>
+</td></tr>` : ""}
 <tr><td style="padding:28px 32px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${l.recap};border-radius:${r.site === "studio" ? "14px" : "0"};${r.site !== "studio" ? `border-left:3px solid ${l.accent};` : ""}">
 <tr><td style="padding:18px 20px">
@@ -283,9 +318,7 @@ ${esc(w.why)} <a href="${esc(privacy)}" style="color:${l.mute}">${esc(w.privacy)
     "",
     w.body,
     "",
-    w.callLine,
-    `${w.callButton}: ${r.book}`,
-    "",
+    ...(w.callLine && w.callButton ? [w.callLine, `${w.callButton}: ${r.book}`, ""] : []),
     `${w.recapLabel}${r.about ? ` (${w.aboutLabel}: ${r.about})` : ""}:`,
     message || w.noMessage,
     "",
