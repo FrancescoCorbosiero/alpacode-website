@@ -1,13 +1,11 @@
 ---
-/* Metodo — «Come si parte.»: the four steps on a departures board.
-   The board (ink, square split flaps) shows the step on stage in its
-   top row (its number and its destination in the big flaps, its note
-   in the board's blue) and the steps to come under it. On a pinned
-   stage the method scene ([data-scene="method"]) flips it as the
-   visitor scrolls: a step departs, the next rolls up to the top row,
-   the step's text hands over beside it. Laid out (no script, reduced
-   motion) it's the whole board, every step on it, beside the four
-   steps. */
+/* Metodo — «Come si parte.»: the four steps on a departures board. One
+   ink panel: on top the board's row (the step's number and destination
+   in split flaps, its note in the board's blue), under it the four
+   steps along a line. On a pinned stage the method scene
+   ([data-scene="method"]) turns the row and moves the light from a step
+   to the next as the visitor scrolls. Laid out (no script, reduced
+   motion) the board shows the first step and every text is lit. */
 import type { Lang } from "../../i18n/types";
 import { process } from "../../data/home";
 import BookCall from "../BookCall.astro";
@@ -26,7 +24,7 @@ const bookLabel = lang === "it" ? "Prenota la prima call" : "Book the first call
 
 /** The destination's flaps: as many as the longest destination needs. */
 const TO = 8;
-const [first, ...rest] = t.steps;
+const first = t.steps[0];
 ---
 
 <section class="section section--tint process">
@@ -40,7 +38,7 @@ const [first, ...rest] = t.steps;
     </div>
   </div>
 
-  <div class="method-scene" data-scene="method" style="--len:4.2">
+  <div class="method-scene" data-scene="method" style="--len:2.6">
     <div class="method-stage" data-scene-stage>
       <div class="wrap-wide">
         <div class="method">
@@ -49,10 +47,6 @@ const [first, ...rest] = t.steps;
               <div class="board-head">
                 <span class="board-title"><i class="board-dot" data-board-dot></i>{t.board.title}</span>
                 <span>{t.board.from}</span>
-              </div>
-              <div class="board-cols">
-                <span class="board-col-no">{t.board.step}</span>
-                <span>{t.board.to}</span>
               </div>
               {
                 first && (
@@ -67,26 +61,9 @@ const [first, ...rest] = t.steps;
                   </div>
                 )
               }
-              <div class="board-next">
-                <span class="board-label">{t.board.next}</span>
-                <ol>
-                  {
-                    rest.map((s) => (
-                      <li class="board-row" data-board-row>
-                        <span class="board-no">
-                          <Flaps word={s.n} n={2} />
-                        </span>
-                        <span class="board-to">
-                          <Flaps word={s.to} n={TO} />
-                        </span>
-                        <span class="board-note" data-board-note>{s.note}</span>
-                      </li>
-                    ))
-                  }
-                </ol>
-              </div>
             </div>
           </div>
+          <div class="method-rail" data-method-rail aria-hidden="true"><i></i></div>
           <ol class="method-steps">
             {
               t.steps.map((s) => (
@@ -99,7 +76,6 @@ const [first, ...rest] = t.steps;
             }
           </ol>
         </div>
-        <div class="method-rail" data-method-rail hidden aria-hidden="true"><i></i></div>
       </div>
     </div>
   </div>

@@ -16,6 +16,7 @@ import { COMPARTMENTS, DOORS, doorTo } from "@shared/data/compartments";
 import PageHero from "../PageHero.astro";
 import Statement from "../Statement.astro";
 import CtaFinal from "../home/CtaFinal.astro";
+import Manifesto from "../home/Manifesto.astro";
 import Br from "../Br.astro";
 import Alpaca from "../Alpaca.astro";
 
@@ -190,5 +191,7 @@ const PANES = ["a", "b", "c"] as const;
     }
   </div>
 </section>
+
+<Manifesto lang={lang} />
 
 <CtaFinal lang={lang} />

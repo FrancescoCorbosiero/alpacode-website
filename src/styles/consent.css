@@ -27,17 +27,16 @@
   --cc-toggle-on-bg: #3b72e9;
   --cc-toggle-off-bg: #687387;
 
-  --cc-btn-border-radius: 0;
-  --cc-modal-border-radius: 0;
+  --cc-btn-border-radius: var(--r-m);
+  --cc-modal-border-radius: var(--r-l);
   --cc-modal-transition-duration: 0.25s;
 }
 
-/* Square everything + the signature blue strut on top of each modal. */
+/* The house's shape (tokens.css): a panel, a hairline. */
 #cc-main .cm,
 #cc-main .pm {
-  border: 1px solid #0a0a0a;
-  border-top: 6px solid #3b72e9;
-  border-radius: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
 }
 #cc-main .cm__title,
 #cc-main .pm__title {
@@ -46,7 +45,7 @@
 }
 #cc-main .cm__btn,
 #cc-main .pm__btn {
-  border-radius: 0;
+  border-radius: var(--r-m);
   font-weight: 700;
   letter-spacing: 0.02em;
 }

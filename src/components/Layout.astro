@@ -256,17 +256,15 @@ const cmdLabels: CmdLabels = {
     <ClientRouter />
   </head>
   <body data-page={active ?? "404"}>
-    <div data-read-progress aria-hidden="true"></div>
     <a class="skip-link" href="#main">{ui.skip[lang]}</a>
     {
       minimal ? (
         <header class="site-header campaign-header">
-          <div class="header-strut" />
           <div class="header-row">
             <a class="brand" href={homeHref} aria-label="Alpacode — home">
               <span class="brand-mark">
                 <span class="brand-name">ALPACODE</span>
-                <span class="brand-strut" aria-hidden="true" />
+                <span class="brand-measure" aria-hidden="true"><i data-read-progress></i></span>
               </span>
             </a>
             <div class="nav-actions">
@@ -289,7 +287,6 @@ const cmdLabels: CmdLabels = {
     {
       minimal ? (
         <footer class="site-footer campaign-footer" data-sticky-hide>
-          <div class="footer-strut" />
           <div class="wrap-wide">
             <div class="campaign-foot-row">
               <span class="campaign-foot-brand">ALPACODE</span>

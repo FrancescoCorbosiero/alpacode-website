@@ -6,9 +6,8 @@ interface Props {
   line1: string;
   line2?: string;
   lede?: string;
-  bar?: boolean;
 }
-const { crumb, line1, line2, lede, bar = true } = Astro.props;
+const { crumb, line1, line2, lede } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -16,7 +15,7 @@ const { crumb, line1, line2, lede, bar = true } = Astro.props;
     <p class="crumb label" data-intro>{crumb}</p>
     {/* Each line is its own mask for the on-load rise (styles/motion.css). */}
     <h1 class="intro-lines" style={fit([line1, line2].filter(Boolean).join("\n"))}>
-      <span class="line"><span>{bar && <span class="bar" aria-hidden="true" />}{line1}</span></span>
+      <span class="line"><span>{line1}</span></span>
       {line2 && <span class="line"><span>{line2}</span></span>}
     </h1>
     {lede && <p class="lede" data-intro>{lede}</p>}

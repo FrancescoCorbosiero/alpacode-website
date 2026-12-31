@@ -18,24 +18,20 @@
   --mute-2: #465065;
   --blue: #3b72e9;
   --blue-deep: #2756c2;
+  /* The line over a title. */
+  --kicker: #2756c2;
   --blue-soft: #dce5fa;
   /* The brand blue a hair deeper, for fills that carry small white text
      (buttons, pills): #3b72e9 gives 4.4:1 with white, this gives 4.6:1 —
      WCAG AA — and reads as the same blue. */
   --blue-fill: #376fe4;
-  /* The facade: the page is a glass front, not a sheet of paper.
-     The field is the light behind it (a cool base, the brand blue's
-     light and the sky's, drifting with the scroll); the mullions are the
-     structure, hairlines on the layout's columns; the panes are frosted
-     glass, square, with a lit top edge. (base.css draws the field and
-     the mullions; the panes are the surfaces that used to be paper-2.) */
+  /* The field is the even light behind the page (one cool tone, a little
+     deeper towards the ground, never a glow); the panes over it are
+     frosted glass with a lit top edge. (base.css draws the field; the
+     panes are the surfaces that used to be paper-2.) */
   --field: #eaf0fa;
   --field-top: #f6f9fe;
   --field-bottom: #e2e9f6;
-  --field-blue: rgba(59, 114, 233, 0.27);
-  --field-sky: rgba(92, 170, 255, 0.3);
-  --field-deep: rgba(39, 86, 194, 0.17);
-  --mullion: rgba(39, 86, 194, 0.085);
   --glass: rgba(255, 255, 255, 0.46);
   --glass-strong: rgba(250, 252, 255, 0.86);
   --glass-hover: rgba(255, 255, 255, 0.66);
@@ -68,6 +64,16 @@
 
   /* Scale */
   --strut: 6px; /* the blue bar height */
+
+  /* Shape, one rule: what touches the screen's edge is straight, what
+     stands off it is round. Three radii and one hairline; who gets which
+     is listed once, in styles/shape.css. */
+  --r-l: 22px; /* panels, cards, frames */
+  --r-m: 12px; /* what you press or fill in: buttons, fields, keys */
+  --r-s: 8px; /* tags, chips, small insides */
+  --line: rgba(39, 66, 128, 0.16);
+  --card: #fbfcff;
+  --lift: 0 1px 2px rgba(17, 32, 72, 0.05), 0 18px 40px -24px rgba(17, 32, 72, 0.28);
   --gutter: 32px;
   --col: 1240px;
 
@@ -113,14 +119,14 @@
   --mute: #8b95a8;
   --mute-2: #bcc5d5;
   --blue-soft: #1a2740;
-  /* The facade at night: the same glass, lit from inside. */
+  --line: rgba(160, 184, 235, 0.17);
+  --card: #131824;
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --kicker: #8fb0f5;
+  /* The field at night: the same glass, lit from inside. */
   --field: #0a0d14;
   --field-top: #0e121c;
   --field-bottom: #070a10;
-  --field-blue: rgba(59, 114, 233, 0.26);
-  --field-sky: rgba(56, 128, 235, 0.16);
-  --field-deep: rgba(39, 86, 194, 0.2);
-  --mullion: rgba(143, 176, 245, 0.07);
   --glass: rgba(22, 28, 41, 0.5);
   --glass-strong: rgba(18, 23, 34, 0.86);
   --glass-hover: rgba(30, 38, 55, 0.62);
@@ -160,6 +166,9 @@
   --mute: #687387;
   --mute-2: #465065;
   --blue-soft: #dce5fa;
+  --kicker: #2756c2;
+  --line: rgba(39, 66, 128, 0.16);
+  --card: #fbfcff;
   --glass: rgba(255, 255, 255, 0.46);
   --glass-strong: rgba(250, 252, 255, 0.86);
   --glass-hover: rgba(255, 255, 255, 0.66);
@@ -172,10 +181,6 @@
   --field: #eaf0fa;
   --field-top: #f6f9fe;
   --field-bottom: #e2e9f6;
-  --field-blue: rgba(59, 114, 233, 0.27);
-  --field-sky: rgba(92, 170, 255, 0.3);
-  --field-deep: rgba(39, 86, 194, 0.17);
-  --mullion: rgba(39, 86, 194, 0.085);
 }
 :root[data-theme="dark"] body:has(.lnd),
 :root[data-theme="dark"] body:has(.rf) {

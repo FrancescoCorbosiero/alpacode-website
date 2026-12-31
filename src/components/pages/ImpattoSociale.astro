@@ -55,7 +55,7 @@ function facetColumns(quarters: Quarter[], key: (typeof FACET_KEYS)[number]) {
     <div class="wrap-wide">
       <p class="crumb label" data-intro>{t.hero.crumb}</p>
       <h1 class="intro-lines">
-        <span class="line"><span><span class="bar" aria-hidden="true" />{t.hero.line1}</span></span>
+        <span class="line"><span>{t.hero.line1}</span></span>
         <span class="line"><span>{t.hero.line2}</span></span>
       </h1>
       <p class="lede" data-intro>{t.hero.lede}</p>
@@ -107,7 +107,6 @@ function facetColumns(quarters: Quarter[], key: (typeof FACET_KEYS)[number]) {
               <span class="soc-pillar-no">{p.n}</span>
               <span class="soc-pillar-k">{p.k}</span>
               <h3>{p.t}</h3>
-              <span class="soc-pillar-strut" aria-hidden="true" />
               <p>{p.d}</p>
             </article>
           ))
@@ -156,7 +155,6 @@ function facetColumns(quarters: Quarter[], key: (typeof FACET_KEYS)[number]) {
                     <span class="rep-kpi-k">{k.k}</span>
                     <span class="rep-kpi-v">{n(kpiValues[i] ?? 0)}</span>
                     <span class="rep-kpi-u">{k.unit}</span>
-                    <span class="rep-kpi-strut" aria-hidden="true" />
                     <p>{k.d}</p>
                   </div>
                 ))}

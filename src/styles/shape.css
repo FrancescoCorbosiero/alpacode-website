@@ -1,0 +1,101 @@
+/* ============================================================
+   Shape — one rule for the whole site.
+   What touches the screen's edge is straight; what stands off it is
+   round. Panels, cards and frames take --r-l, what you press or fill in
+   --r-m, tags and small insides --r-s (tokens.css). A box is told by its
+   surface (--card, blue or ink) and a hairline (--line), never by an ink
+   outline. The blocks written with the rule carry their radius in their
+   own sheet; this file brings the others to it.
+   ============================================================ */
+
+/* ---------- Panels, cards, frames ---------- */
+.mega,
+.mega .mega-feature,
+.cmdk,
+.course,
+.svc-door,
+.svc-cross,
+.article .prose img,
+.post-cover .post-cover-img,
+.img-slot,
+.cst-phone,
+.about-pane,
+.about-door,
+.brief-builder,
+.brief-sheet,
+.ct-person,
+.pp-feature,
+.pp-hero-stage,
+.pp-hero-stage-card,
+.clb-form-card,
+.sus-cross,
+.rep-contact,
+.faq-index {
+  border-radius: var(--r-l);
+}
+.img-slot,
+.cst-phone,
+.about-door,
+.brief-builder {
+  overflow: hidden;
+}
+
+/* ---------- What you press or fill in ---------- */
+.icon-btn,
+.mnav-burger,
+.mnav-close,
+.hero-video-toggle,
+.fab-btn,
+.share-btn,
+.field input:not([type="checkbox"], [type="radio"]),
+.field textarea,
+.field select,
+.faq-search input,
+.brief-option,
+.brief-back,
+.ct-copy,
+.works-chip,
+.works-thumb .bframe,
+.cst-clip-again,
+.contact-available,
+.campaign-lang {
+  border-radius: var(--r-m);
+}
+
+/* ---------- Tags and small insides ---------- */
+.product-tag,
+.kbd,
+.about-tags li,
+.about-face,
+.case-tags li,
+.blog-tab-count,
+.blog-featured-meta .kicker,
+.mega h5 .mega-door-name,
+.clb-form-tag,
+.sus-pledge-when,
+.rep-q-state,
+.brief-stamp {
+  border-radius: var(--r-s);
+}
+
+/* ---------- The outlines ---------- */
+.mnav-burger,
+.mnav-close,
+.course,
+.about-door,
+.brief-builder,
+.brief-sheet,
+.brief-option,
+.ct-person,
+.sus-cross,
+.cst-phone {
+  border-color: var(--line);
+}
+
+/* On a phone these run from edge to edge: straight. */
+@media (max-width: 700px) {
+  .brief-builder,
+  .works-chip {
+    border-radius: 0;
+  }
+}

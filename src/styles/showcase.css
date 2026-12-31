@@ -16,17 +16,19 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--ink);
-  background: var(--paper);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--card);
+  box-shadow: var(--lift);
 }
 .bframe-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 30px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--ink);
-  background: var(--paper-2);
+  height: 36px;
+  padding: 0 16px;
+  background: var(--card);
 }
 .bframe-dots {
   display: flex;
@@ -37,11 +39,10 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid var(--ink);
+  background: var(--rule);
 }
 .bframe-dots i:first-child {
   background: var(--blue);
-  border-color: var(--blue);
 }
 .bframe-addr {
   flex: 1;
@@ -783,6 +784,7 @@
   flex: 1;
   height: 3px;
   overflow: hidden;
+  border-radius: 2px;
   background: var(--rule);
 }
 .cs-progress i {
@@ -820,6 +822,16 @@
 }
 .cases-scene[data-scene][data-scene-live] .cs:not(.is-active) {
   pointer-events: none;
+}
+/* On a desk the stage centres its content: the title above and the button
+   below close on it instead of leaving a gap. */
+@media (min-width: 901px) {
+  .cases-scene[data-scene][data-scene-live] {
+    margin-block: calc(-1 * clamp(0px, (100svh - 670px) / 2, 200px)) calc(-1 * clamp(0px, (100svh - 720px) / 2, 150px));
+  }
+  .method-scene[data-scene][data-scene-live] {
+    margin-block: calc(-1 * clamp(0px, (100svh - 580px) / 2, 240px)) calc(-1 * clamp(0px, (100svh - 640px) / 2, 190px));
+  }
 }
 @media (max-width: 900px) {
   .cases-scene[data-scene][data-scene-live] .cs {
@@ -861,87 +873,88 @@
 
 /* ---------- Home: Metodo — the departures board ---------- */
 .method {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 40px 64px;
-  align-items: center;
+  padding: clamp(22px, 2.8vw, 48px);
+  border-radius: var(--r-l);
+  background: #0b0e14;
+  color: #f0f3f9;
+}
+:root[data-theme="dark"] .method {
+  background: #131824;
 }
 .method-steps {
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 2.4vw, 40px);
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--ink);
-}
-.method-text {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 6px 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--rule);
 }
 .method-no {
-  grid-row: span 2;
-  font-family: var(--display);
-  font-size: 30px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--blue);
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #8fb0f5;
 }
 .method-text h3 {
-  margin: 0;
+  margin: 10px 0 0;
   font-family: var(--display);
-  font-size: 22px;
-  line-height: 1.05;
+  font-weight: 400;
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.08;
   letter-spacing: -0.01em;
 }
 .method-text p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--mute-2);
+  max-width: 32ch;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(240, 243, 249, 0.8);
 }
-@media (max-width: 900px) {
-  .method {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* The line the four steps stand on. */
+.method-rail {
+  height: 4px;
+  margin-top: clamp(28px, 3.4vw, 52px);
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(240, 243, 249, 0.16);
+}
+.method-rail i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--blue);
+  transform-origin: left center;
 }
 
-/* The board: ink by design, in both themes; square flaps of two halves
-   (the seam between them is the board showing through). --cb is the big
-   flap's width, from the board's own width: two for the number, a gap,
-   eight for the destination. */
+/* The board: square flaps of two halves (the seam between them is the
+   panel showing through). --cb is a flap's width, from the board's own
+   width: two for the number, a gap, eight for the destination, and room
+   for the note beside them. */
 .board {
-  --b-bg: #0b0e14;
   --b-cell: #181d29;
   --b-cell-up: #1e2432;
   --b-ch: #f0f3f9;
-  --b-mute: rgba(240, 243, 249, 0.62);
-  --b-faint: rgba(240, 243, 249, 0.42);
-  --b-rule: rgba(240, 243, 249, 0.14);
-  --g: 5px;
-  --gw: 24px;
-  padding: clamp(18px, 2.6vw, 36px);
-  background: var(--b-bg);
+  --b-mute: rgba(240, 243, 249, 0.72);
+  --g: 6px;
+  --gw: clamp(14px, 2vw, 32px);
   color: var(--b-ch);
-  box-shadow: 0 34px 60px -38px rgba(11, 14, 20, 0.6);
 }
 :root[data-theme="dark"] .board {
-  box-shadow: 0 0 0 1px rgba(240, 243, 249, 0.1);
+  --b-cell: #1e2534;
+  --b-cell-up: #262e40;
 }
 .board-in {
   container-type: inline-size;
 }
 .board-in > * {
-  --cb: min(66px, calc((100cqi - 8 * var(--g) - var(--gw)) / 10));
+  --cb: min(88px, calc((100cqi - 8 * var(--g) - var(--gw)) / 13));
 }
 .board-head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--b-rule);
-  font-size: 13px;
+  margin-bottom: clamp(18px, 2vw, 30px);
+  font-size: 15px;
   font-weight: 700;
   color: var(--b-mute);
 }
@@ -952,26 +965,13 @@
   color: var(--b-ch);
 }
 .board-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   background: var(--blue);
 }
-.board-cols {
+.board-now {
   display: flex;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--b-faint);
-}
-.board-col-no {
-  flex: none;
-  width: calc(2 * var(--cb) + var(--g));
-  margin-right: var(--gw);
-}
-.board-now,
-.board-row {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
 }
 .board-no,
@@ -985,48 +985,16 @@
 .board-now {
   --c: var(--cb);
 }
+
 .board-now .board-no .fl {
-  color: var(--blue);
+  color: #8fb0f5;
 }
 .board-now .board-note {
-  flex-basis: 100%;
-  min-height: 1.3em;
-  margin-top: 14px;
-  padding-left: calc(2 * var(--cb) + var(--g) + var(--gw));
-  font-size: clamp(15px, 1.5vw, 20px);
+  margin-left: var(--gw);
+  font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 800;
-  color: var(--blue);
-}
-.board-next {
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 1px solid var(--b-rule);
-}
-.board-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--b-faint);
-}
-.board-next ol {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.board-row {
-  --c: max(15px, calc(var(--cb) * 0.5));
-  --g: 3px;
-  --gw: 14px;
-  gap: 4px 0;
-}
-.board-row .board-note {
-  min-height: 1.4em;
-  margin-left: 18px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--b-faint);
+  line-height: 1.2;
+  color: #8fb0f5;
 }
 .fl {
   position: relative;
@@ -1038,20 +1006,19 @@
   line-height: 1;
   color: var(--b-ch);
 }
-.board-row .fl {
-  color: var(--b-mute);
-}
 .fl > span {
   position: absolute;
   left: 0;
   right: 0;
   height: calc(50% - 0.5px);
   overflow: hidden;
+  border-radius: 0 0 var(--r-s) var(--r-s);
   background: var(--b-cell);
 }
 .fl > .fl-up,
 .fl > .fl-fall {
   top: 0;
+  border-radius: var(--r-s) var(--r-s) 0 0;
   background: var(--b-cell-up);
 }
 .fl > .fl-dn,
@@ -1076,35 +1043,9 @@
 .fl-rise b {
   bottom: 0;
 }
-@media (max-width: 600px) {
-  .board {
-    --g: 3px;
-    --gw: 12px;
-  }
-  .board-row .board-note {
-    flex-basis: 100%;
-    margin-left: calc(2 * var(--c) + var(--g) + var(--gw));
-    font-size: 12px;
-  }
-}
 
-.method-rail {
-  height: 3px;
-  margin-top: 28px;
-  overflow: hidden;
-  background: var(--rule);
-}
-.method-rail i {
-  display: block;
-  height: 100%;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-/* The scene (live, the method effect): the board on a sticky stage
-   (stage.css), the steps' texts sharing one place beside it (under it on
-   a phone), handed over by the script. */
+/* The scene (live, the method effect): the panel on a sticky stage
+   (stage.css), the light on one step at a time. */
 .method-scene[data-scene][data-scene-live] .method-stage {
   padding: 76px 0 28px;
   box-sizing: border-box;
@@ -1112,57 +1053,57 @@
 .method-scene[data-scene][data-scene-live] .method-stage > .wrap-wide {
   width: 100%;
 }
-.method-scene[data-scene][data-scene-live] .method-steps {
-  display: grid;
-  border-top: 0;
-}
 .method-scene[data-scene][data-scene-live] .method-text {
-  grid-area: 1 / 1;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 14px;
-  padding: 0;
-  border-bottom: 0;
+  opacity: 0.42;
+  transition: opacity 0.4s var(--ease);
 }
-.method-scene[data-scene][data-scene-live] .method-no {
-  grid-row: auto;
-  font-size: 64px;
-}
-.method-scene[data-scene][data-scene-live] .method-text h3 {
-  font-size: 30px;
-}
-.method-scene[data-scene][data-scene-live] .method-text p {
-  max-width: 34ch;
-  font-size: 17px;
+.method-scene[data-scene][data-scene-live] .method-text.is-on {
+  opacity: 1;
 }
 @media (max-width: 900px) {
-  .method-scene[data-scene][data-scene-live] .method {
-    gap: 24px;
+  .board {
+    --g: 4px;
   }
-  .method-scene[data-scene][data-scene-live] .method-text {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 6px 14px;
+  .board-in > * {
+    --cb: calc((100cqi - 8 * var(--g) - var(--gw)) / 10);
   }
-  .method-scene[data-scene][data-scene-live] .method-no {
-    grid-row: span 2;
-    font-size: 30px;
+  .board-now {
+    flex-wrap: wrap;
   }
-  .method-scene[data-scene][data-scene-live] .method-text h3 {
-    font-size: 22px;
+  .board-now .board-note {
+    flex-basis: 100%;
+    min-height: 1.3em;
+    margin: 14px 0 0;
   }
-  .method-scene[data-scene][data-scene-live] .method-text p {
-    font-size: 15px;
+  .method-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
-}
-@media (max-width: 600px) {
-  /* On a phone the stage holds the board and one text: the notes of the
-     steps to come step aside (their texts say it), and the text keeps
-     clear of the floating buttons. */
-  .method-scene[data-scene][data-scene-live] .board-row .board-note {
-    display: none;
+  .method-text {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: baseline;
   }
+  .method-text h3 {
+    margin: 0;
+    font-size: 21px;
+  }
+  .method-text p {
+    grid-column: 2;
+    max-width: none;
+    margin-top: 6px;
+  }
+  /* On a phone's stage only the step on stage says its text. */
   .method-scene[data-scene][data-scene-live] .method-steps {
-    padding-right: 60px;
+    min-height: 236px;
+    align-content: start;
+  }
+  .method-scene[data-scene][data-scene-live] .method-text:not(.is-on) p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

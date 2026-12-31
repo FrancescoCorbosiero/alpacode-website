@@ -7,8 +7,8 @@
    1. INTRO — the house's order of arrival above the fold, on top of the
       core's .intro-lines and [data-intro] (CSS keyframes: the first
       screen moves on first paint, without waiting for the script):
-      the kickers first, the heroes' actions and facts last, the home
-      lockup assembling after the claim, the heroes' bars drawing in.
+      the kickers first, the heroes' actions and facts last, the clients'
+      sites rising from the home hero's edge.
    2. HOVERS — the small moves that answer the pointer.
 
    prefers-reduced-motion: none of it moves (the foot of the sheet).
@@ -32,39 +32,21 @@
     --intro-d: 0.78s;
   }
 
-  /* Home hero lockup: the logo assembles after the claim. */
-  [data-hero] .hero-wordmark .row {
-    overflow: hidden;
-    padding: 0.06em 0 0.04em;
-    margin: -0.06em 0 -0.04em;
+  /* The hero's sites come up from its edge, one after the other. */
+  .hero-site .bframe {
+    animation: introRise 1.1s var(--ease-expo) backwards;
+    animation-delay: 0.5s;
   }
-  [data-hero] .hero-wordmark .row > span {
-    display: inline-block;
-    animation: introLine 1.3s var(--ease-expo) backwards;
-    animation-delay: 0.35s;
+  .hero-site:nth-child(1) .bframe {
+    animation-delay: 0.6s;
   }
-  [data-hero] .hero-wordmark .row-2 > span {
+  .hero-site:nth-child(3) .bframe {
     animation-delay: 0.7s;
   }
-  [data-hero] .hero-wordmark .row-2 > span + span {
-    animation-delay: 0.78s;
-  }
-  [data-hero] .hero-bar {
-    animation: introBar 1.2s var(--ease-expo) 0.55s backwards;
-  }
-
-  /* Inner-page hero bar. */
-  .page-hero h1 .bar {
-    animation: introBar 1s var(--ease-expo) 0.45s backwards;
-  }
 }
-
-@keyframes introBar {
+@keyframes introRise {
   from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    transform: translateY(70%);
   }
 }
 
@@ -94,16 +76,6 @@
 }
 
 /* ---------- 2. Hovers ---------- */
-/* Verb hover: strut grows */
-.verb .v-strut {
-  transition:
-    width 0.6s var(--ease-expo),
-    background 200ms;
-}
-.verb:hover .v-strut {
-  width: 128px;
-}
-
 /* Blog row arrow nudges */
 .blog-row .arr {
   transition: transform 0.45s var(--ease-expo);

@@ -74,7 +74,6 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
     </div>
     <div class="cst-ride" data-scene="journey" style={`--len:${n + 1};--n:${n}`}>
       <div class="cst-stage" data-scene-stage>
-        <div class="cst-light" aria-hidden="true"></div>
         <div class="wrap-wide">
           <ol class="cst-stops">
             {
@@ -181,12 +180,16 @@ const phone = (shot: CaseShot) => ({ src: shot.src, alt: shot.alt[lang], widths:
 
   <section class="cst-after">
     <div class="wrap-wide">
-      <p class="label label--on-ink" data-kicker>{L.after}</p>
-      <p class="cst-shift">
-        {s.after.from && <s data-mark="strike">{s.after.from[lang]}</s>}
-        <strong data-split="lines">{s.after.to[lang]}</strong>
-      </p>
-      <p class="cst-after-text" data-reveal>{s.after.text[lang]}</p>
+      <div class="cst-after-card">
+        <div>
+          <p class="label label--on-ink" data-kicker>{L.after}</p>
+          <p class="cst-shift">
+            {s.after.from && <s data-mark="strike">{s.after.from[lang]}</s>}
+            <strong data-split="lines">{s.after.to[lang]}</strong>
+          </p>
+        </div>
+        <p class="cst-after-text" data-reveal>{s.after.text[lang]}</p>
+      </div>
     </div>
   </section>
 

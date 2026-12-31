@@ -56,12 +56,6 @@ export const heroVideo: HeroVideo | null = {
   poster: "/media/hero-poster.webp",
 };
 
-/* ---------------- Statement (between the pitch and the services) ---------------- */
-export const homeStatement: Record<Lang, string> = {
-  it: "Un sito bello non basta. Lavoriamo perché sia visibile, credibile e porti clienti: lo progettiamo, lo costruiamo e lo seguiamo anche dopo il lancio.",
-  en: "A good-looking site isn't enough. We work so it's visible, credible and brings in clients: we design it, build it, and look after it once it's live.",
-};
-
 /* ---------------- 01 Verbs ---------------- */
 export interface Verb {
   num: string;
@@ -183,7 +177,7 @@ export const manifesto: Record<Lang, ManifestoData> = {
     pillars: [
       { n: "I", label: "Pilastro I", t: "Il digitale è per tutti.", d: "Un sito o un'app non devono essere un lusso da migliaia di euro. Troviamo soluzioni alla portata di privati e piccole imprese, non solo dei grandi." },
       { n: "II", label: "Pilastro II", t: "Si sceglie insieme.", d: "Ogni scelta tecnica te la spieghiamo in parole semplici, prima di farla: cosa costruiamo, in che ordine e perché. A decidere sei tu." },
-      { n: "III", label: "Pilastro III", t: "Conta il risultato.", d: "Un sito bello non basta. Lavoriamo perché sia visibile, credibile e porti clienti — e lo misuriamo con numeri veri." },
+      { n: "III", label: "Pilastro III", t: "Conta il risultato.", d: "Un sito bello non basta. Lavoriamo perché sia visibile, credibile e porti clienti: lo progettiamo, lo costruiamo e lo seguiamo anche dopo il lancio. E lo misuriamo con numeri veri." },
       { n: "IV", label: "Pilastro IV", t: "Condividiamo quello che sappiamo.", d: "Quello che impariamo lo restituiamo in corsi, guide e risorse. La conoscenza serve poco se resta chiusa." },
     ],
     sig: { name: "Francesco Corbosiero", role: "fondatore, Alpacode" },
@@ -195,7 +189,7 @@ export const manifesto: Record<Lang, ManifestoData> = {
     pillars: [
       { n: "I", label: "Pillar I", t: "Digital is for everyone.", d: "A website or an app shouldn't be a thousands-of-euros luxury. We find solutions within reach for individuals and small businesses, not just the big players." },
       { n: "II", label: "Pillar II", t: "We choose together.", d: "We explain every technical choice in plain words before we make it: what we build, in what order and why. You have the final say." },
-      { n: "III", label: "Pillar III", t: "Results are what count.", d: "A good-looking site isn't enough. We work so it's visible, credible and brings clients — and we measure it with real numbers." },
+      { n: "III", label: "Pillar III", t: "Results are what count.", d: "A good-looking site isn't enough. We work so it's visible, credible and brings in clients: we design it, build it, and look after it once it's live. And we measure it with real numbers." },
       { n: "IV", label: "Pillar IV", t: "We share what we know.", d: "What we learn we give back as courses, guides and resources. Knowledge serves little if it stays locked away." },
     ],
     sig: { name: "Francesco Corbosiero", role: "founder, Alpacode" },
@@ -488,9 +482,8 @@ export interface ProcessData {
   num: string;
   heading: string;
   lede: string;
-  /** The board's own words: its title, where it leaves from, the labels
-   *  of its columns and of the steps to come. */
-  board: { title: string; from: string; step: string; to: string; next: string };
+  /** The board's own words: its title and where it leaves from. */
+  board: { title: string; from: string };
   steps: ProcessStep[];
 }
 
@@ -499,7 +492,7 @@ export const process: Record<Lang, ProcessData> = {
     num: "Metodo",
     heading: "Come si parte.",
     lede: "Dalla prima call al lancio, in quattro passi.",
-    board: { title: "Partenze", from: "Monza · Milano", step: "Passo", to: "Destinazione", next: "A seguire" },
+    board: { title: "Partenze", from: "Monza · Milano" },
     steps: [
       { n: "01", t: "Call gratuita", d: "Trenta minuti per capire cosa ti serve. Niente vendite, niente impegno.", to: "CALL", note: "30 minuti" },
       { n: "02", t: "Proposta scritta", d: "Entro pochi giorni: cosa faremo, in quanto tempo e a che costo, in parole semplici.", to: "PROPOSTA", note: "cosa · tempi · costo" },
@@ -511,7 +504,7 @@ export const process: Record<Lang, ProcessData> = {
     num: "Method",
     heading: "How it starts.",
     lede: "From the first call to launch, in four steps.",
-    board: { title: "Departures", from: "Monza · Milan", step: "Step", to: "Destination", next: "Next" },
+    board: { title: "Departures", from: "Monza · Milan" },
     steps: [
       { n: "01", t: "Free call", d: "Thirty minutes to understand what you need. No sales, no commitment.", to: "CALL", note: "30 minutes" },
       { n: "02", t: "Written proposal", d: "Within a few days: what we'll do, how long it takes and what it costs, in plain words.", to: "PROPOSAL", note: "what · when · cost" },

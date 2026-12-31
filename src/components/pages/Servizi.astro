@@ -6,6 +6,7 @@ import { localizePath } from "../../i18n/utils";
 import PageHero from "../PageHero.astro";
 import Statement from "../Statement.astro";
 import Process from "../home/Process.astro";
+import Scale from "../home/Scale.astro";
 import CtaFinal from "../home/CtaFinal.astro";
 
 interface Props {
@@ -47,6 +48,7 @@ const rowLink = (n: string, door?: { href: string; rowLabel: string }): { href: 
             <h2 class="svc-group-verb">{g.verb}</h2>
             <p class="svc-group-tag">{g.tagline}</p>
           </div>
+          <div class="svc-cards">
           {g.rows.map((r) => {
             const link = rowLink(r.n, g.door);
             return (
@@ -81,6 +83,7 @@ const rowLink = (n: string, door?: { href: string; rowLabel: string }): { href: 
               </span>
             </a>
           )}
+          </div>
         </div>
       ))
     }
@@ -95,4 +98,5 @@ const rowLink = (n: string, door?: { href: string; rowLabel: string }): { href: 
 <Statement text={t.statement} />
 
 <Process lang={lang} bare />
+<Scale lang={lang} />
 <CtaFinal lang={lang} />
