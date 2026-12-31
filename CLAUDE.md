@@ -174,8 +174,9 @@ place in `registry.ts`.
 - **Brand**: Archivo Black (display) + Manrope (text) + Caveat (the
   studio's handwritten notes); the blue `#3B72E9`; paper `#F0F3F9`, ink
   `#0B0E14`. The house has square corners and its landings take its
-  blue; it stands on a glass facade (a fixed field of blue light with
-  mullions, glass panes: `--field*`, `--glass*`), never a flat cream
+  blue; it stands on a glass facade (a fixed, even, cool field with
+  mullions, glass panes: `--field*`, `--glass*`; no glows, no blurred
+  spots of colour: the owner had them removed), never a flat cream
   or "editorial" paper; the studio is ink + volt `#D4FF3A`, rounded, a
   colour per door.
 - **Motion**: above the fold in CSS (first paint never waits on JS);

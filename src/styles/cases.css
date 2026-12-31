@@ -11,7 +11,6 @@
   --st: #0b0e14;
   --st-ink: #f0f3f9;
   --st-accent: #8fb0f5;
-  --st-glow: rgba(59, 114, 233, 0.5);
   --st-mark: var(--blue);
   --end: var(--blue-fill);
   --end-ink: #fff;
@@ -22,7 +21,6 @@
 .cst--pallet {
   --st: #04192c;
   --st-accent: #e6ef93;
-  --st-glow: rgba(24, 128, 150, 0.55);
   --st-mark: #e6ef93;
   --end: #e6ef93;
   --end-ink: #04192c;
@@ -33,7 +31,6 @@
   --st: #0c1f16;
   --st-ink: #f6efe0;
   --st-accent: #93c9a4;
-  --st-glow: rgba(56, 128, 88, 0.55);
   --st-mark: #e2503a;
   --end: #1f4730;
   --end-ink: #f6efe0;
@@ -44,7 +41,6 @@
   --st: #0d0c0a;
   --st-ink: #f6f4ef;
   --st-accent: #f7b500;
-  --st-glow: rgba(190, 132, 0, 0.42);
   --st-mark: #f7b500;
   --end: #f7b500;
   --end-ink: #0d0c0a;
@@ -55,7 +51,6 @@
   --st: #0f0f16;
   --st-ink: #f5f1e6;
   --st-accent: #cfae5b;
-  --st-glow: rgba(184, 150, 62, 0.42);
   --st-mark: #b8963e;
   --end: #c4a24a;
   --end-ink: #0f0f16;
@@ -66,7 +61,6 @@
   --st: #f3f0e8;
   --st-ink: #17130f;
   --st-accent: #8a5a00;
-  --st-glow: rgba(240, 130, 160, 0.38);
   --st-mark: #ffc21a;
   --end: #ffc21a;
   --end-ink: #17130f;
@@ -273,7 +267,6 @@
 .cst-stage > .wrap-wide {
   position: relative;
 }
-.cst-light,
 .cst-line {
   display: none;
 }
@@ -365,12 +358,6 @@
   border-color: transparent;
   outline-color: transparent;
   background: none;
-}
-.cst-ride[data-scene-live] .cst-light {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(48vmax 40vmax at calc(8% + var(--ride, 0) * 84%) 100%, var(--st-glow), transparent 70%);
 }
 .cst-ride[data-scene-live] .cst-line {
   display: block;

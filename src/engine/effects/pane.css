@@ -7,10 +7,8 @@
    Reduced motion and no script: it waits there, the lettering is
    drawn and filled as the stylesheet says.
 
-   The pointer's light: a soft radial glow at --px --py (% of the
-   pane), shown while a mouse is over it (.is-lit, set by the
-   script). The pane needs position: relative and overflow: hidden
-   (the site's CSS: it clips its own light).
+   The pane needs position: relative and overflow: hidden (the site's
+   CSS: it clips its own light).
    ============================================================ */
 .pane-glint {
   position: absolute;
@@ -27,28 +25,4 @@
     transparent 58%
   );
   transform: translateX(-100%);
-}
-[data-pane]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at calc(var(--px, 50) * 1%) calc(var(--py, 0) * 1%),
-    rgba(255, 255, 255, 0.38),
-    rgba(255, 255, 255, 0) 42%
-  );
-  opacity: 0;
-  transition: opacity 0.5s var(--ease, ease);
-}
-[data-pane].is-lit::after {
-  opacity: 1;
-}
-:root[data-theme="dark"] [data-pane]::after {
-  background: radial-gradient(
-    circle at calc(var(--px, 50) * 1%) calc(var(--py, 0) * 1%),
-    rgba(143, 176, 245, 0.22),
-    rgba(143, 176, 245, 0) 42%
-  );
 }
