@@ -11,6 +11,7 @@ kind: sito
 place: lissone
 url: "https://cesanaassicuratori.it/"
 featured: 3
+phoneCrop: 19
 case:
   problem:
     it: "Competenze assicurative di alto livello, raccontate da un sito che non rendeva loro giustizia."

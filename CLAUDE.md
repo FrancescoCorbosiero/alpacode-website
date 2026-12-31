@@ -117,6 +117,8 @@ is check, build and looking at the pages (below).
   and the entries'), `motion.css` (the house's own: the intro's order, the
   hovers), `landing.css` (the landing kit, imported by its views only),
   `voucher.css`, `showcase.css`, page-specific sheets.
+  `phone.css`, last: the phone's proportions (up to 700px), the dock;
+  a heading fills the column with `fit()` (`lib/fit.ts`).
 - `i18n/` — `ui.ts` (UI strings, meta), `utils.ts` (`localizePath`).
 
 `shared/` — what both sites use: `i18n.ts`, `data/business.ts` (the

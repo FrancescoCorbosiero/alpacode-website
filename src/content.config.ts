@@ -55,6 +55,9 @@ const work = defineCollection({
     draft: z.boolean().default(false),
     /** Told as a case on the home, in this order. Needs `case`. */
     featured: z.number().optional(),
+    /** On a phone the home crops the site's phone screen: how far down the
+     *  crop starts, in % (0, the top, by default). */
+    phoneCrop: z.number().min(0).max(100).optional(),
     /** The case in short: the home's scene and the head of the case page.
      *  The long story is the entry's body (Markdown), written later. */
     case: z

@@ -9,9 +9,10 @@
 import type { Lang } from "../../i18n/types";
 import { localizePath } from "../../i18n/utils";
 import { cases } from "../../data/home";
-import { factsOf, featuredWorks, hostOf, no, shotFor, workHref, workLabels } from "../../data/work";
+import { factsOf, featuredWorks, hostOf, no, phoneShotFor, shotFor, workHref, workLabels } from "../../data/work";
 import BrowserFrame from "../BrowserFrame.astro";
 import Br from "../Br.astro";
+import { fit } from "../../lib/fit";
 
 interface Props {
   lang: Lang;
@@ -28,7 +29,7 @@ const casesCta = lang === "it" ? "Vedi tutti i lavori" : "See all the work";
     <div class="section-head">
       <div>
         <div class="sec-num">{c.num}</div>
-        <h2><Br text={c.heading} /></h2>
+        <h2 style={fit(c.heading)}><Br text={c.heading} /></h2>
       </div>
       <p class="lede">{c.lede}</p>
     </div>
@@ -45,12 +46,13 @@ const casesCta = lang === "it" ? "Vedi tutti i lavori" : "See all the work";
             const title = d.title[lang];
             return (
               <li class="cs" data-case>
-                <div class="cs-media" data-case-frame>
+                <div class="cs-media" style={phoneShotFor(w.id) && `--crop:0 ${d.phoneCrop ?? 0}%`} data-case-frame>
                   <BrowserFrame
                     shot={shotFor(w.id)}
+                    phone={phoneShotFor(w.id)}
                     alt={lang === "it" ? `Il sito di ${title}` : `${title}'s website`}
                     bar={hostOf(d.url) ?? title}
-                    sizes="(max-width: 900px) 100vw, 56vw"
+                    sizes="(max-width: 700px) 220vw, (max-width: 900px) 100vw, 56vw"
                     class="cs-frame"
                   />
                 </div>

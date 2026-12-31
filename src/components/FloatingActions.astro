@@ -1,6 +1,8 @@
 ---
 import type { Lang } from "../i18n/types";
 import { business } from "@shared/data/business";
+import { ui } from "../i18n/ui";
+import BookCall from "./BookCall.astro";
 
 interface Props {
   lang: Lang;
@@ -14,7 +16,16 @@ const waLabel = lang === "it" ? "Scrivici su WhatsApp" : "Message us on WhatsApp
 const topLabel = lang === "it" ? "Torna su" : "Back to top";
 ---
 
+{/* On a phone these are one bar along the lower edge, in the thumb's
+    reach: the menu, the call, WhatsApp (styles/phone.css). It comes up
+    once the first screen, with its own buttons, is behind. */}
 <div class="fab" data-fab>
+  <button class="fab-menu" type="button" data-mobile-nav-open aria-label={ui.menuOpen[lang]} aria-expanded="false" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h12"></path>
+    </svg>
+  </button>
+  <BookCall label={lang === "it" ? "Prenota una call" : "Book a call"} journey="dock" lang={lang} class="btn-blue fab-call" />
   <a
     class="fab-btn fab-wa"
     href={waHref}
@@ -43,3 +54,21 @@ const topLabel = lang === "it" ? "Torna su" : "Back to top";
     </svg>
   </button>
 </div>
+
+<script>
+  /* The phone's bar steps down where the page already offers what it
+     does: beside a section's own call, at the final call, over a form (and its
+     keyboard), in the footer. */
+  let io: IntersectionObserver | undefined;
+  document.addEventListener("astro:page-load", () => {
+    io?.disconnect();
+    const fab = document.querySelector<HTMLElement>("[data-fab]");
+    if (!fab) return;
+    const inView = new Set<Element>();
+    io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      fab.classList.toggle("is-resting", inView.size > 0);
+    });
+    document.querySelectorAll(".pitch-cta, .cta-final-actions, .site-footer, main form, .cal-inline").forEach((el) => io?.observe(el));
+  });
+</script>

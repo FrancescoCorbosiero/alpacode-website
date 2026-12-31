@@ -3,6 +3,9 @@ import type { Lang } from "../../i18n/types";
 import { hero, heroVideo } from "../../data/home";
 import { localizePath } from "../../i18n/utils";
 import BookCall from "../BookCall.astro";
+import { getImage } from "astro:assets";
+import { fit } from "../../lib/fit";
+import { phoneShotFor } from "../../data/work";
 
 interface Props {
   lang: Lang;
@@ -15,6 +18,16 @@ const videoLabels =
   lang === "it"
     ? { pause: "Metti in pausa il video di sfondo", play: "Riprendi il video di sfondo" }
     : { pause: "Pause the background video", play: "Play the background video" };
+
+/* The phone's hero ends on the work: three clients' sites as they are on
+   a phone, rising from the lower edge. Desktops keep the lockup. */
+const reel = await Promise.all(
+  ["tiziana-guerra", "transfer-luxury-driver", "cesana-assicuratori"]
+    .map(phoneShotFor)
+    .filter((src) => src !== undefined)
+    .map((src) => getImage({ src, widths: [360, 540, 780], sizes: "56vw", format: "webp", quality: 70 })),
+);
+const reelLabel = lang === "it" ? "Alcuni siti fatti da noi: vedi i lavori" : "Some of the sites we built: see the work";
 
 /* "Digitalizziamo *privati*" → text + highlighted segments. */
 const segments = (line: string) =>
@@ -77,7 +90,7 @@ const segments = (line: string) =>
 
     {/* The wordmark below is brand furniture (and Italian-only), so the h1
         is the localized claim. Each line is its own mask for the intro. */}
-    <h1 class="hero-claim intro-lines">
+    <h1 class="hero-claim intro-lines" style={fit(t.claim.join("\n").replaceAll("*", ""))}>
       {
         t.claim.map((line) => (
           <span class="line">
@@ -97,6 +110,16 @@ const segments = (line: string) =>
       </div>
     </div>
   </div>
+
+  <a class="hero-reel" href={lavoriHref} aria-label={reelLabel} data-journey="hero-reel">
+    {
+      reel.map((r) => (
+        <span class="hero-reel-screen">
+          <img src={r.src} srcset={r.srcSet.attribute} sizes="56vw" width="780" height="1688" alt="" loading="lazy" decoding="async" />
+        </span>
+      ))
+    }
+  </a>
 
   <div class="wrap-wide hero-lockup" aria-hidden="true" data-hero-away="22" data-hero-fade="1">
     <div class="hero-wordmark">

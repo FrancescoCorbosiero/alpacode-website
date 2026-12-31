@@ -131,8 +131,8 @@ const letters = [...business.wordmark].map((ch, i, all) => ({
           columns.map((groups) => (
             <div class="foot-col">
               {groups.map((g) => (
-                <div class="foot-group">
-                  <h2 class="foot-h">{g.title}</h2>
+                <details class="foot-group" open data-foot-group>
+                  <summary><h2 class="foot-h">{g.title}</h2></summary>
                   <ul>
                     {g.links.map((l) => (
                       <li>
@@ -144,7 +144,7 @@ const letters = [...business.wordmark].map((ch, i, all) => ({
                       </li>
                     ))}
                   </ul>
-                </div>
+                </details>
               ))}
             </div>
           ))
@@ -226,6 +226,18 @@ const letters = [...business.wordmark].map((ch, i, all) => ({
     clockStarted = true;
     window.setInterval(tick, 30_000);
   }
+
+  /* On a phone the link groups fold: the footer opens closed, and a tap
+     opens a group. Elsewhere they're plain columns, always open. */
+  const phone = window.matchMedia("(max-width: 700px)");
+  function foldFooter(): void {
+    document.querySelectorAll<HTMLDetailsElement>("[data-foot-group]").forEach((d) => {
+      d.open = !phone.matches;
+      d.querySelector("summary")?.setAttribute("tabindex", phone.matches ? "0" : "-1");
+    });
+  }
+  phone.addEventListener("change", foldFooter);
+  document.addEventListener("astro:page-load", foldFooter);
 
   document.addEventListener("astro:page-load", start);
   if (document.readyState === "loading") {
