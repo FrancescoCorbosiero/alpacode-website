@@ -26,39 +26,58 @@
 .clb-hero-accent {
   color: var(--blue);
 }
-/* The notice: a sheet of paper on the ink band, the one light thing in
-   the hero, so it's read before the lede and the buttons. */
-.clb-notice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: 14px 48px;
-  align-items: start;
-  margin-top: clamp(28px, 5vh, 48px);
-  padding: 28px 32px 30px;
-  background: #f0f3f9;
-  color: #0b0e14;
-  border-left: 8px solid var(--blue);
-}
-.clb-notice-t {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(22px, 1.9vw, 28px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.clb-notice p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.55;
-}
 .clb-hero-tail {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 40px;
+  align-items: start;
+  gap: 40px clamp(40px, 6vw, 96px);
   margin-top: clamp(32px, 6vh, 56px);
+}
+/* The note above the buttons: more proposals than we can answer. As
+   wide as the buttons, the size of the text, on a blue rule. */
+.clb-note {
+  position: relative;
+  width: 0;
+  min-width: 100%;
+  margin-bottom: 28px;
+  padding: 2px 0 2px 18px;
+}
+.clb-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--blue);
+  transform-origin: top;
+}
+.clb-note p {
+  margin: 0;
+}
+.clb-note-meta {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(240, 243, 249, 0.62);
+}
+.clb-note .clb-note-text {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clb-note[data-intro] {
+    --intro-d: 0.56s;
+  }
+  .clb-note::before {
+    animation: clbNoteRule 0.9s var(--ease-expo) 0.75s backwards;
+  }
+}
+@keyframes clbNoteRule {
+  from {
+    transform: scaleY(0);
+  }
 }
 .clb-hero-lede {
   margin: 0;
@@ -440,10 +459,13 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .clb-steps ol {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 40px;
+@media (max-width: 1000px) {
+  .clb-hero-tail {
+    grid-template-columns: 1fr;
+  }
+  .clb-note {
+    max-width: 560px;
+    min-width: min(100%, 560px);
   }
 }
 /* On a phone the longest words of the headline fit their line whole. */
@@ -451,24 +473,23 @@
   .clb-hero-h1 {
     font-size: 11.2vw;
   }
+  /* Clear of the WhatsApp button, which floats over this side. */
+  .clb-note {
+    padding-right: 44px;
+  }
+}
+@media (max-width: 1080px) {
+  .clb-steps ol {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
 }
 @media (max-width: 900px) {
-  .clb-notice {
-    grid-template-columns: 1fr;
-    padding: 22px 20px 24px;
-  }
-  .clb-notice p {
-    font-size: 16px;
-  }
-  .clb-hero-tail,
   .clb-split,
   .clb-forms,
   .clb-pact,
   .clb-cross {
     grid-template-columns: 1fr;
-  }
-  .clb-hero-tail {
-    align-items: start;
   }
   .clb-facts {
     grid-template-columns: 1fr;

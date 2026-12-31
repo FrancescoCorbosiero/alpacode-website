@@ -29,10 +29,10 @@ import type { PartnerFormLabels } from "../components/islands/PartnerForm";
    3. NO INVENTED NUMBERS OR PROMISES. No rates, no response
       times, no "we always reply": we write when a project fits.
 
-   The notice in the hero says there are more proposals than we can
+   The note in the hero says there are more proposals than we can
    answer, so nobody is left waiting. The form, its confirmation, the
    FAQ and the auto-reply (shared/server/reply.ts, `kind`) say the
-   same: when the notice changes or goes, they change with it.
+   same: when the note changes or goes, they change with it.
    ============================================================ */
 
 export interface CollaboraData {
@@ -48,8 +48,10 @@ export interface CollaboraData {
     facts: { k: string; v: string }[];
   };
 
-  /* The notice under the headline: more proposals than we can answer */
-  notice: { title: string; body: string };
+  /* The note above the buttons: more proposals than we can answer.
+     `since` (YYYY-MM) is the month it went up: it stays true as long as
+     the note is there. */
+  notice: { since: string; period: string; form: string; text: string };
 
   /* What it is — and what it isn't */
   isLabel: string;
@@ -117,8 +119,10 @@ export const collabora: Record<Lang, CollaboraData> = {
     },
 
     notice: {
-      title: "Riceviamo più proposte di quelle a cui riusciamo a rispondere.",
-      body: "Ci fa piacere, e ringraziamo chi ci scrive. Ma siamo uno studio piccolo e non riusciamo a rispondere a tutti: preferiamo dirlo qui, per non lasciarti in attesa. Puoi comunque mandarci la tua proposta: ti scriviamo noi se arriva un progetto adatto. Se non ricevi risposta, non è un giudizio sul tuo lavoro.",
+      since: "2026-12",
+      period: "Da dicembre 2026",
+      form: "Modulo aperto",
+      text: "Riceviamo più proposte di quelle a cui riusciamo a rispondere. Se arriva un progetto adatto, ti scriviamo noi.",
     },
 
     isLabel: "Per partire col piede giusto",
@@ -265,7 +269,7 @@ export const collabora: Record<Lang, CollaboraData> = {
     formLabel: "Proposta",
     formTitle: "Proponi una collaborazione.",
     formLede:
-      "Raccontaci chi sei, cosa fai e come immagini di lavorare con noi. Bastano poche righe e un link ai tuoi lavori. Non riusciamo a rispondere a tutti: se arriva il progetto giusto, ti scriviamo noi.",
+      "Raccontaci chi sei, cosa fai e come immagini di lavorare con noi. Bastano poche righe e un link ai tuoi lavori. Siamo uno studio piccolo e non riusciamo a rispondere a tutti: se arriva il progetto giusto, ti scriviamo noi. Se non ricevi risposta, non è un giudizio sul tuo lavoro.",
     formLabels: {
       name: "Nome e cognome, o studio",
       namePlaceholder: "Maria Rossi · Studio Rossi",
@@ -312,8 +316,10 @@ export const collabora: Record<Lang, CollaboraData> = {
     },
 
     notice: {
-      title: "We receive more proposals than we can answer.",
-      body: "We're glad of it, and grateful to everyone who writes. But we're a small studio and we can't reply to everyone: we'd rather say so here than keep you waiting. You're still welcome to send your proposal: we'll write to you if a suitable project comes in. If you don't hear from us, it isn't a judgement on your work.",
+      since: "2026-12",
+      period: "Since December 2026",
+      form: "Form open",
+      text: "We receive more proposals than we can answer. If a suitable project comes in, we'll write to you.",
     },
 
     isLabel: "To start on the right foot",
@@ -460,7 +466,7 @@ export const collabora: Record<Lang, CollaboraData> = {
     formLabel: "Proposal",
     formTitle: "Propose a collaboration.",
     formLede:
-      "Tell us who you are, what you do and how you picture working with us. A few lines and a link to your work are enough. We can't reply to everyone: if the right project comes along, we'll write to you.",
+      "Tell us who you are, what you do and how you picture working with us. A few lines and a link to your work are enough. We're a small studio and we can't reply to everyone: if the right project comes along, we'll write to you. If you don't hear from us, it isn't a judgement on your work.",
     formLabels: {
       name: "Full name, or studio",
       namePlaceholder: "Maria Rossi · Studio Rossi",

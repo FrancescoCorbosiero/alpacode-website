@@ -54,13 +54,19 @@ validare», chiedi.
 
 Dalla chat del 31 dicembre:
 
-- **«Collabora con noi»: un avviso in testata.** Le proposte sono più di
+- **«Collabora con noi»: una nota in testata.** Le proposte sono più di
   quelle a cui si riesce a rispondere, e nessuno deve restare in attesa.
   Il modulo resta aperto (scelta mia). Modulo, conferma, FAQ ed email
   automatica dicono la stessa cosa; l'email per chi propone una
   collaborazione non promette più una risposta e non invita a prenotare
   una call (`kind: "collaboration"` in `shared/server/reply.ts`). Se
   l'avviso si toglie, si riallineano anche quelle.
+  **Rifatto** lo stesso giorno, dopo due versioni bocciate (una fascia
+  chiara, «un banner piazzato lì brutalmente»; un foglio su una pila,
+  «tutto sproporzionato»): è una nota piccola sopra i pulsanti, con il
+  mese da cui vale («Da dicembre 2026», vero finché c'è). Il resto della
+  spiegazione sta accanto al modulo. Lezione: un messaggio di una frase
+  occupa lo spazio di una frase.
 
 Dalla chat del 30 dicembre:
 
