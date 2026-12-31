@@ -1,19 +1,16 @@
 ---
+/* The home, short: what we do, the work at once, why, how we help, the
+   products, where, the call. What to expect lives on /prodotti, the
+   path on /servizi, the manifesto on /chi-siamo. */
 import type { Lang } from "../../i18n/types";
-import { homeStatement } from "../../data/home";
 import Hero from "../home/Hero.astro";
+import Cases from "../home/Cases.astro";
 import Pitch from "../home/Pitch.astro";
 import Verbs from "../home/Verbs.astro";
-import HostingBand from "../home/HostingBand.astro";
-import Values from "../home/Values.astro";
-import Scale from "../home/Scale.astro";
 import ProductsTeaser from "../home/ProductsTeaser.astro";
-import Cases from "../home/Cases.astro";
-import Manifesto from "../home/Manifesto.astro";
 import Coverage from "../home/Coverage.astro";
 import CtaFinal from "../home/CtaFinal.astro";
 import Ticker from "../Ticker.astro";
-import Statement from "../Statement.astro";
 
 interface Props {
   lang: Lang;
@@ -27,14 +24,9 @@ const tickerItems =
 
 <Hero lang={lang} />
 <Ticker items={tickerItems} variant="xl" alpaca={2} />
-<Pitch lang={lang} />
-<Statement text={homeStatement[lang]} />
-<Verbs lang={lang} />
-<HostingBand lang={lang} />
-<Values lang={lang} />
-<Scale lang={lang} />
 <Cases lang={lang} />
+<Pitch lang={lang} />
+<Verbs lang={lang} />
 <ProductsTeaser lang={lang} />
-<Manifesto lang={lang} />
 <Coverage lang={lang} />
 <CtaFinal lang={lang} />

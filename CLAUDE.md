@@ -112,11 +112,11 @@ is check, build and looking at the pages (below).
   the moves they call from their entry (`celebrate`, `nudge`,
   `scrollToTarget` from `core/scroll`, …).
 - `styles/` — `tokens.css` (palette, type, the dark theme), `base.css`
-  (with `tokens.css`, the glass facade: the field, the mullions, the
-  panes), `components.css`, `engine.css` (the engine's CSS: the core's
+  (with `tokens.css`, the field and the glass panes), `components.css`, `engine.css` (the engine's CSS: the core's
   and the entries'), `motion.css` (the house's own: the intro's order, the
   hovers), `landing.css` (the landing kit, imported by its views only),
-  `voucher.css`, `showcase.css`, page-specific sheets.
+  `voucher.css`, `showcase.css`, page-specific sheets. `shape.css`: the
+  one rule of corners and outlines, for the blocks that don't carry it.
   `phone.css`, last: the phone's proportions (up to 700px), the dock;
   a heading fills the column with `fit()` (`lib/fit.ts`).
 - `i18n/` — `ui.ts` (UI strings, meta), `utils.ts` (`localizePath`).
@@ -173,10 +173,14 @@ place in `registry.ts`.
 - **alpacode.it is IT + EN**, always both. The studio is Italian.
 - **Brand**: Archivo Black (display) + Manrope (text) + Caveat (the
   studio's handwritten notes); the blue `#3B72E9`; paper `#F0F3F9`, ink
-  `#0B0E14`. The house has square corners and its landings take its
-  blue; it stands on a glass facade (a fixed, even, cool field with
-  mullions, glass panes: `--field*`, `--glass*`; no glows, no blurred
-  spots of colour: the owner had them removed), never a flat cream
+  `#0B0E14`. One rule of shape on the house
+  (`styles/shape.css`, `--r-l/m/s`): what touches the screen's edge is
+  straight, what stands off it is round; a box is told by its surface
+  (`--card`, blue, ink), never by an ink outline. The blue bar is the
+  logo's alone (it measures the page as you read): no dashes before
+  kickers, titles or lists. Behind everything a fixed, even, cool field
+  (`--field*`) and glass panes (`--glass*`): no glows, no blurred spots
+  of colour, no lines across the text (the owner had them removed), never a flat cream
   or "editorial" paper; the studio is ink + volt `#D4FF3A`, rounded, a
   colour per door.
 - **Motion**: above the fold in CSS (first paint never waits on JS);

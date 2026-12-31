@@ -109,23 +109,12 @@
   position: relative;
   margin: 0;
   max-width: 30ch;
-  padding-top: 22px;
   font-size: clamp(20px, 1.8vw, 26px);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.about-team-note::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 48px;
-  height: var(--strut);
-  background: var(--blue);
-}
-
 /* At night the panes are lit from inside: light edges, the third pane
    a breath of light instead of a breath of ink. */
 :root[data-theme="dark"] .about-pane--a {
@@ -277,21 +266,14 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
+  gap: 20px;
 }
 .about-what-item {
   grid-column: span 2;
-  border-bottom: 1px solid var(--rule);
 }
 /* Five items: the last two share the row's width. */
 .about-what-item:nth-child(n + 4) {
   grid-column: span 3;
-}
-.about-what-item + .about-what-item {
-  border-left: 1px solid var(--rule);
-}
-.about-what-item:nth-child(4) {
-  border-left: 0;
 }
 .about-what-item a {
   display: grid;
@@ -299,15 +281,15 @@
   gap: 12px;
   height: 100%;
   padding: 28px 28px 30px;
+  border-radius: var(--r-l);
+  background: var(--card);
+  box-shadow: var(--lift);
   color: var(--ink);
-  transition: background-color 0.3s var(--ease-expo);
+  transition: translate 0.4s var(--ease-expo);
 }
-.about-what-item:nth-child(1) a,
-.about-what-item:nth-child(4) a {
-  padding-left: 0;
-}
+
 .about-what-item a:hover {
-  background: var(--glass-hover);
+  translate: 0 -4px;
 }
 .about-what-n {
   font-weight: 700;
@@ -443,10 +425,6 @@
   .about-what-item,
   .about-what-item:nth-child(n + 4) {
     grid-column: auto;
-    border-left: 0 !important;
-  }
-  .about-what-item a {
-    padding: 22px 0;
   }
   /* The plates one under the other. */
   .about-people-list {

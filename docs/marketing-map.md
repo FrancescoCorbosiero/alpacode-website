@@ -13,7 +13,7 @@ compartment signs as Alpacode and leads back home.
 | Does | IT consulting, digitalization, automation, sites and e-commerce, custom software, LLM integrations, professional training; the programs (partner, referral) | marketing: social and content, brand, UX and the user journey, campaigns, SEO, strategy; small products bought on the site |
 | Voice | authoritative, sharp, minimal, never corporate: a small studio (a ditta individuale) that knows its craft. The copy is already good: refine it, don't rewrite it | young, direct, provocative and honest: the worry named and turned around in the same line. A website, not Instagram: no DM keywords |
 | Languages | IT + EN, always both | IT |
-| Look | the glass facade (a fixed, even, cool field, no glows, mullions, glass panes: `--field*`, `--glass*`), Archivo Black + Manrope, the blue `#3B72E9`, square corners; the landings keep the light field | ink and volt `#D4FF3A`, Archivo Black + Manrope + Caveat (the notes in the hand), rounded, a colour per reader |
+| Look | the glass facade (a fixed, even, cool field, no glows, glass panes: `--field*`, `--glass*`), Archivo Black + Manrope, the blue `#3B72E9`, one rule of shape (straight at the screen's edge, round off it: `styles/shape.css`); the landings keep the light field | ink and volt `#D4FF3A`, Archivo Black + Manrope + Caveat (the notes in the hand), rounded, a colour per reader |
 | Channel | Google (SEO), word of mouth, the landings' ads | SEO, ads, social content that points to the site |
 | Converts with | a form, a call | a purchase on the site (Stripe), the contact form, a call |
 | Code | `src/` (the landing kit: `docs/landing-factory.md`) | `sites/studio/` (`sites/studio/README.md`) |

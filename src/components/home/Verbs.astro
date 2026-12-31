@@ -2,7 +2,10 @@
 import type { Lang } from "../../i18n/types";
 import { verbs } from "../../data/home";
 import { localizePath } from "../../i18n/utils";
+import { shotFor } from "../../data/work";
+import { Image } from "astro:assets";
 import Br from "../Br.astro";
+import HostingBand from "./HostingBand.astro";
 import { fit } from "../../lib/fit";
 
 interface Props {
@@ -11,10 +14,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = verbs[lang];
 const serviziHref = localizePath("servizi", lang);
+/* The first panel shows what it says: a site we built, from its corner. */
+const built = shotFor("shoes-clothing-store");
 const cta = lang === "it" ? "Vedi tutti i servizi" : "See all services";
 ---
 
-<section class="section">
+<section class="section ways">
   <div class="wrap-wide">
     <div class="section-head">
       <div>
@@ -23,22 +28,30 @@ const cta = lang === "it" ? "Vedi tutti i servizi" : "See all services";
       </div>
       <p class="lede">{t.lede}</p>
     </div>
-    <div class="verbs">
-      {
-        t.list.map((v, i) => (
-          <div class="verb" style={`--i:${i};${fit(v.word)}`}>
-            <div class="v-num">{v.num}</div>
-            <div class="v-word">{v.word.slice(0, v.word.length - v.accent.length)}<span class="accent">{v.accent}</span></div>
-            <div class="v-strut"></div>
-            <div class="v-desc">{v.d}</div>
-            <ul>
-              {v.items.map((i) => (
-                <li><span>{i}</span></li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+    {/* Four panels, two and two: the three verbs and the hosting. On a
+        phone the verbs are slabs that stack (styles/phone.css). */}
+    <div class="ways-grid">
+      <div class="verbs">
+        {
+          t.list.map((v, i) => (
+            <div class="verb" style={`--i:${i};${fit(v.word)}`}>
+              <h3 class="v-word">{v.word.slice(0, v.word.length - v.accent.length)}<span class="accent">{v.accent}</span></h3>
+              <p class="v-desc">{v.d}</p>
+              <ul>
+                {v.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+              {i === 0 && built && (
+                <div class="v-shot" aria-hidden="true">
+                  <Image src={built} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 1px, 30vw" loading="lazy" />
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+      <HostingBand lang={lang} />
     </div>
     <div class="band-cta">
       <a class="btn btn-ghost" href={serviziHref}>{cta} <span class="arrow">→</span></a>

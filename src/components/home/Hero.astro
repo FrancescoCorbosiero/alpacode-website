@@ -5,7 +5,8 @@ import { localizePath } from "../../i18n/utils";
 import BookCall from "../BookCall.astro";
 import { getImage } from "astro:assets";
 import { fit } from "../../lib/fit";
-import { phoneShotFor } from "../../data/work";
+import BrowserFrame from "../BrowserFrame.astro";
+import { hostOf, phoneShotFor, shotFor, workHref, works } from "../../data/work";
 
 interface Props {
   lang: Lang;
@@ -19,14 +20,16 @@ const videoLabels =
     ? { pause: "Metti in pausa il video di sfondo", play: "Riprendi il video di sfondo" }
     : { pause: "Pause the background video", play: "Play the background video" };
 
-/* The phone's hero ends on the work: three clients' sites as they are on
-   a phone, rising from the lower edge. Desktops keep the lockup. */
+/* The hero ends on the work: three clients' sites rising from its lower
+   edge, as they are on a phone (.hero-reel) or on a desk (.hero-sites). */
+const REEL = ["tiziana-guerra", "transfer-luxury-driver", "cesana-assicuratori"];
 const reel = await Promise.all(
-  ["tiziana-guerra", "transfer-luxury-driver", "cesana-assicuratori"]
-    .map(phoneShotFor)
+  REEL.map(phoneShotFor)
     .filter((src) => src !== undefined)
     .map((src) => getImage({ src, widths: [360, 540, 780], sizes: "56vw", format: "webp", quality: 70 })),
 );
+const list = await works();
+const sites = REEL.map((id) => list.find((w) => w.id === id)).filter((w) => w !== undefined);
 const reelLabel = lang === "it" ? "Alcuni siti fatti da noi: vedi i lavori" : "Some of the sites we built: see the work";
 
 /* "Digitalizziamo *privati*" → text + highlighted segments. */
@@ -88,8 +91,7 @@ const segments = (line: string) =>
   <div class="wrap-wide hero-inner" data-hero-away>
     <p class:list={["label", { "label--on-ink": video }]} data-intro>{t.kicker}</p>
 
-    {/* The wordmark below is brand furniture (and Italian-only), so the h1
-        is the localized claim. Each line is its own mask for the intro. */}
+    {/* The h1 is the localized claim; each line is its own mask for the intro. */}
     <h1 class="hero-claim intro-lines" style={fit(t.claim.join("\n").replaceAll("*", ""))}>
       {
         t.claim.map((line) => (
@@ -121,11 +123,13 @@ const segments = (line: string) =>
     }
   </a>
 
-  <div class="wrap-wide hero-lockup" aria-hidden="true" data-hero-away="22" data-hero-fade="1">
-    <div class="hero-wordmark">
-      <div class="row row-1"><span>ALPACODE</span></div>
-      <div class="hero-bar"></div>
-      <div class="row row-2"><span>SOLUZIONI</span><span>DIGITALI</span></div>
-    </div>
+  <div class="wrap-wide hero-sites">
+    {
+      sites.map((w) => (
+        <a class="hero-site" href={workHref(w.id, lang)} aria-label={w.data.title[lang]} data-journey="hero-site">
+          <BrowserFrame shot={shotFor(w.id)} alt="" bar={hostOf(w.data.url) ?? w.data.title[lang]} sizes="34vw" />
+        </a>
+      ))
+    }
   </div>
 </section>

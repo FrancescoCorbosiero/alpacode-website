@@ -26,7 +26,7 @@ html {
 body {
   font-family: var(--sans);
   font-feature-settings: "ss01", "cv11";
-  /* Transparent: the page is the facade over the field (below). */
+  /* Transparent: the page lies over the field (below). */
   background: transparent;
   color: var(--ink);
   font-size: 17px;
@@ -36,49 +36,17 @@ body {
   overflow-x: clip;
 }
 
-/* ---------- The facade: the field and the mullions ----------
-   Behind every page, fixed to the screen: the field, the even light
-   behind the glass (one cool tone, a little deeper towards the ground:
-   no glows, no blurred spots of colour), and over it the mullions,
-   hairlines on the wide layout's six columns. Sections are
-   transparent and the panes (section--tint, the cards) frosted glass,
-   so the mullions blur behind a pane. */
-body::before,
-body::after {
+/* ---------- The field ----------
+   Behind every page, fixed to the screen: an even light, one cool tone a
+   little deeper towards the ground. No glows, no blurred spots of
+   colour, no lines crossing the text. */
+body::before {
   content: "";
   position: fixed;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-body::before {
-  inset: 0;
   background: linear-gradient(to bottom, var(--field-top) 0%, var(--field) 55%, var(--field-bottom) 100%);
-}
-body::after {
-  inset: 0;
-  --bay: calc((min(100vw, 1480px) - 2 * var(--gutter)) / 6);
-  background: linear-gradient(to right, var(--mullion) 1px, transparent 1px) calc(50% - 3 * var(--bay)) 0 /
-    var(--bay) 100% repeat-x;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
-}
-@media (max-width: 899px) {
-  /* Three bays on a tablet, two on a phone: a facade, not graph paper. */
-  body::after {
-    --bay: calc((100vw - 2 * var(--gutter)) / 3);
-    background-position: calc(50% - 1.5 * var(--bay)) 0;
-  }
-}
-@media (max-width: 599px) {
-  body::after {
-    --bay: calc((100vw - 2 * var(--gutter)) / 2);
-    background-position: calc(50% - var(--bay)) 0;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  body::after {
-    display: none;
-  }
 }
 
 a {
@@ -131,35 +99,20 @@ img {
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
-/* Kicker — the short line above a title. Body face, sentence case, led by
-   a short blue strut (the bar from the logo). It replaces the v2 mono
-   micro-label ("§ 01 — COSA FACCIAMO"): no numbering, no tracking, no caps.
-   Landings with their own accent recolor the strut via --kicker-strut. */
+/* Kicker — the short line above a title: body face, sentence case, bold,
+   in the deep blue. No dash before it (the blue bar is the logo's, in the
+   header), no numbering, no caps. */
 .eyebrow,
 .sec-num,
 .label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0;
   font-family: var(--label);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.005em;
   text-transform: none;
-  color: var(--ink);
-}
-.eyebrow::before,
-.sec-num::before,
-.label::before {
-  content: "";
-  flex: none;
-  width: 24px;
-  height: 3px;
-  background: var(--kicker-strut, var(--blue));
-  transform: scaleX(var(--kick, 1));
-  transform-origin: left center;
+  color: var(--kicker);
 }
 .label--on-ink {
   color: var(--paper);
@@ -211,7 +164,7 @@ img {
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.01em;
-  border-radius: 0;
+  border-radius: var(--r-m);
   transition:
     color 0.45s var(--ease-expo),
     border-color 0.45s var(--ease-expo),

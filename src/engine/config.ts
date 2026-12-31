@@ -38,8 +38,7 @@ export const config = {
       ".section-head .lede",
       ".band-cta",
       ".pitch-intro",
-      ".pitch-turn",
-      ".pitch-foot",
+      ".pitch-card",
       ".pitch-cta",
       ".verbs .verb",
       ".value-group",
@@ -106,11 +105,6 @@ export const config = {
     /* Bars that draw themselves in from the left. */
     "[data-strut]": [
       ".strut-short",
-      ".v-strut",
-      ".p-strut",
-      ".value-strut",
-      ".manifesto-sig-bar",
-      ".pp-feature-strut",
     ],
     /* Kickers over the section titles: the strut draws, the label fades. */
     "[data-kicker]": [

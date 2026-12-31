@@ -31,17 +31,15 @@ const cta = lang === "it" ? "Parliamone" : "Let's talk";
       {
         t.groups.map((g) => (
           <div class="value-group">
-            <div class="value-group-label">{g.label}</div>
-            <div class="value-cards">
-              {g.items.map((v, i) => (
+            <h3 class="value-group-label">{g.label}</h3>
+            <dl>
+              {g.items.map((v) => (
                 <div class="value">
-                  <div class="value-no">{String(i + 1).padStart(2, "0")}</div>
-                  <h3>{v.t}</h3>
-                  <div class="value-strut" />
-                  <p>{v.d}</p>
+                  <dt>{v.t}</dt>
+                  <dd>{v.d}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         ))
       }

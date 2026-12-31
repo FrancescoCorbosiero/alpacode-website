@@ -723,37 +723,50 @@
 
 /* ---------- Where it got to ---------- */
 .cst-after {
-  padding: clamp(88px, 10vw, 150px) 0;
+  padding: clamp(24px, 3vw, 48px) 0;
+}
+/* A card in the case's own colour: before struck out, after beside it
+   what changed. */
+.cst-after-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 6vw, 112px);
+  align-items: end;
+  padding: clamp(28px, 4.4vw, 76px);
+  border-radius: var(--r-l);
   background: var(--end);
   color: var(--end-ink);
-  --kicker-strut: var(--end-ink);
 }
 .cst-shift {
   display: grid;
-  gap: clamp(14px, 1.6vw, 26px);
-  margin: 36px 0 0;
+  gap: clamp(6px, 0.8vw, 14px);
+  margin: clamp(28px, 4vw, 64px) 0 0;
   font-family: var(--display);
-  line-height: 0.94;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 .cst-shift s {
   justify-self: start;
-  font-size: clamp(32px, 4.6vw, 72px);
+  font-size: clamp(24px, 2.4vw, 38px);
   color: color-mix(in srgb, var(--end-ink) 78%, transparent);
-  text-decoration-thickness: 0.08em;
+  text-decoration-thickness: 0.09em;
 }
 .cst-shift strong {
   font-weight: 400;
-  font-size: clamp(58px, 13vw, 210px);
+  font-size: clamp(42px, 5.8vw, 96px);
 }
 .cst-after-text {
   max-width: 34ch;
-  margin: 36px 0 0;
-  font-size: clamp(20px, 2vw, 28px);
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.45;
 }
-
+@media (max-width: 900px) {
+  .cst-after-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .cst-after .label--on-ink {
   color: var(--end-ink);
 }

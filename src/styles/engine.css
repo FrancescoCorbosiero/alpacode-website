@@ -24,12 +24,11 @@
 @import "../engine/effects/pane.css";
 @import "../engine/effects/online.css";
 
-/* The reading progress: the blue strut down the left edge. */
+/* The reading progress: the bar under the logo. */
 [data-read-progress] {
   --read-progress-color: var(--blue);
 }
-/* "typing…" before the chat preview's bubble: square dots, the brand
-   has no round corners. */
+/* "typing…" before the chat preview's bubble. */
 [data-chat] {
   --chat-typing-dot: var(--mute-2);
 }

@@ -30,7 +30,6 @@ const t = manifesto[lang];
         t.pillars.map((p) => (
           <div class="pillar">
             <div class="p-num">{p.label}</div>
-            <div class="p-strut"></div>
             <h3>{p.t}</h3>
             <p>{p.d}</p>
           </div>
@@ -38,7 +37,6 @@ const t = manifesto[lang];
       }
     </div>
     <div class="manifesto-sig">
-      <span class="manifesto-sig-bar" aria-hidden="true"></span>
       <span class="manifesto-sig-name">{t.sig.name}</span>
       <span class="manifesto-sig-role">{t.sig.role}</span>
     </div>

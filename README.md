@@ -7,21 +7,20 @@
 >
 > The v2 handoff below was a generated prototype, and parts of it read as
 > one. v3 keeps the brand (logo-derived palette, the blue strut, Archivo
-> Black + Manrope, square corners) and **supersedes** these v2 rules:
+> Black + Manrope) and **supersedes** these v2 rules:
 >
 > - **No monospace micro-labels.** JetBrains Mono, 11px, uppercase,
 >   0.18em tracking is retired from the UI (the token is now `--label`,
 >   the body face). Kickers (`.sec-num` / `.eyebrow` / `.label`) are
->   sentence case, never numbered (`§ 01 —`, `02 ·` are gone), led by a
->   short blue strut. No `●` status dots, no numbered nav, no ⌘K chip
+>   sentence case, never numbered (`§ 01 —`, `02 ·` are gone), in the
+>   deep blue, with no dash before them. No `●` status dots, no numbered nav, no ⌘K chip
 >   (a search icon opens the palette; the shortcut still works), no
 >   version stamp in the footer, no paper-grain overlay.
 > - **Palette: blueprint paper.** The warm cream (`#F4F1E8`) and its
 >   warm greys are gone: paper is a cool off-white with a breath of the
 >   brand blue (`#F0F3F9`), ink a blue-black (`#0B0E14`). The v2 colour
->   table below is historical. Behind every page now stands a **glass
->   facade**: a fixed field of blue light with mullions on the grid's
->   columns, and glass panes for the header, the tinted sections, the
+>   table below is historical. Behind every page now stands a fixed,
+>   even, cool **field**, and glass panes for the header, the tinted sections, the
 >   cards and the menus (`--field*`, `--glass*` in `tokens.css`,
 >   `base.css`); the landings keep the light field.
 > - **Motion is GSAP + Lenis** on the site's engine (`src/engine/`,
@@ -93,8 +92,8 @@
 >   (Italy in dots, an arc to every client) are rebuilt; the Metodo, a
 >   departures board («Come si parte.»), left the home for `/servizi`.
 >   The moves are effects of the site's engine, `src/engine/effects/`.
-> - **Home hero**: the claim is the headline; the ALPACODE lockup is a
->   full-width signature on the bottom edge. Behind it, the "blueprint"
+> - **Home hero**: the claim is the headline; three clients' sites
+>   rise from the bottom edge. Behind it, the "blueprint"
 >   video: blue ink spreading in milk, graded into a duotone of the brand
 >   blue so the paper type holds AA with no scrim, with a pause button;
 >   reduced-motion and Save-Data visitors get the poster. Source in

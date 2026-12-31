@@ -1,24 +1,24 @@
 /* ============================================================
    method — Metodo, «Come si parte.»: a departures board on a pinned
-   stage. The board's top row is the step on stage (its number and its
-   destination in big split flaps, its note in the board's blue), the
-   rows under it the steps still to come. As the visitor scrolls, a step
-   departs: the next rolls up to the top row, every flap that changes
-   turns through the letters to its new one, as on a station board, and
-   the step's text hands over beside the board. Scrolling back rolls it
-   back. The board's first entrance turns it in from blank flaps (only
-   when it starts below the fold).
+   stage. The board's row is the step on stage: its number and its
+   destination in big split flaps, its note in the board's blue. As the
+   visitor scrolls, a step departs and the next takes the row, every
+   flap that changes turning through the letters to its new one, as on
+   a station board, while the light moves along the four steps under it
+   and the line over them fills. Scrolling back turns it back. The
+   board's first entrance turns it in from blank flaps (only when it
+   starts below the fold).
    Markup: data-scene="method" on a tall wrapper (--len, in screens), on
    the stage (stage.ts: its [data-scene-stage] sticks once the scene is
-   live); the board [data-board], its rows [data-board-row] (the top one
-   first), each with its number (.board-no) and its destination
-   (.board-to) in flaps [data-fl] (two halves, .fl-up and .fl-dn, each
-   with its letter in a <b>) and its note [data-board-note]; the steps'
-   texts [data-method-text], one per step, each with its line on the
-   board (data-no, data-to, data-note); the progress [data-method-rail]
-   (hidden, an i inside); [data-board-dot] blinks as the board turns.
+   live); the board [data-board] with its row [data-board-row], the
+   number (.board-no) and the destination (.board-to) in flaps [data-fl]
+   (two halves, .fl-up and .fl-dn, each with its letter in a <b>) and
+   the note [data-board-note]; the steps [data-method-text], each with
+   its line on the board (data-no, data-to, data-note), the one on stage
+   .is-on; the line [data-method-rail] (an i inside); [data-board-dot]
+   blinks as the board turns.
    Laid out (no script, reduced motion, a screen too short to pin it)
-   it's the whole board, every step on it, beside the four texts.
+   the board shows the first step, the line is full and every step lit.
    Sources: A src/components/home/Process.astro (the home and /servizi,
    Metodo).
    ============================================================ */
@@ -41,7 +41,6 @@ const HALF = 0.05; // s half a flap takes to fall, and the next half to land
 const RIPPLE = 0.028; // s between one flap and the next starting, along a row
 const ROW = 0.07; // s between one row and the next starting
 const DECODE = 0.6; // s the top row's note takes to write itself
-const SHIFT = 18; // px a step's text travels as it hands over
 const BOOT = "top 78%"; // where the board, blank, turns in
 
 interface Flap {
@@ -207,22 +206,13 @@ export function init(kit: Kit): void {
         rows.forEach((row) => row.note && (row.note.textContent = ""));
       }
 
-      let active = 0;
-      gsap.set(texts, { autoAlpha: (i: number) => (i === 0 ? 1 : 0) });
+      let active = -1;
       const go = (k: number): void => {
         if (k === active) return;
-        const dir = k > active ? 1 : -1;
-        const was = texts[active];
-        const now = texts[k];
         active = k;
+        texts.forEach((t, i) => t.classList.toggle("is-on", i === k));
         if (booted) turn(k);
-        if (was) keep(gsap.to(was, { autoAlpha: 0, y: -SHIFT * dir, duration: 0.25, ease: "power1.in", overwrite: true }));
-        if (now)
-          keep(
-            gsap.fromTo(now, { autoAlpha: 0, y: SHIFT * dir }, { autoAlpha: 1, y: 0, duration: 0.45, delay: 0.12, ease: "power2.out", overwrite: true }),
-          );
       };
-
       if (!booted)
         ScrollTrigger.create({
           trigger: board,
@@ -230,15 +220,15 @@ export function init(kit: Kit): void {
           once: true,
           onEnter: () => {
             booted = true;
-            turn(active);
+            turn(Math.max(active, 0));
           },
         });
 
       const tl = scrubbed(kit, root, { onUpdate: (st) => go(Math.min(n - 1, Math.floor(st.progress * n))) });
-      if (rail) rail.hidden = false;
       const bar = rail?.querySelector("i");
-      if (bar) tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1, immediateRender: false }, 0);
+      if (bar) tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
       tl.set({}, {}, 1);
+      go(0);
 
       return () => {
         live.forEach((a) => a.kill());
@@ -254,9 +244,8 @@ export function init(kit: Kit): void {
           row.note.textContent = row.noteFirst;
           gsap.set(row.note, { clearProps: "opacity,visibility" });
         });
-        gsap.set(texts, { clearProps: "opacity,visibility,transform" });
+        texts.forEach((t) => t.classList.remove("is-on"));
         if (dot) gsap.set(dot, { clearProps: "opacity" });
-        if (rail) rail.hidden = true;
         root.removeAttribute("data-scene-live");
         root.classList.remove("is-pinned");
       };

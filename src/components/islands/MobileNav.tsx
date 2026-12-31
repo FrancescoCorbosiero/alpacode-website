@@ -138,7 +138,6 @@ function MobileNav({ lang, active, items, itHref, enHref, contattiHref, cal, lab
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mnav-strut" aria-hidden="true" />
         <div className="mnav-head">
           <span className="mnav-title">{labels.title}</span>
           <button

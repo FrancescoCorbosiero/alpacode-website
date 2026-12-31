@@ -15,7 +15,7 @@
    6. Page transitions (core-view-transitions).
 
    Reduced motion: no intro, no transitions, the header never slides
-   away, no progress bar, no effects layer.
+   away, the bar is whole, no effects layer.
    Sources: A src/styles/motion.css:24, :114, :290, :318, :389;
    C src/styles/motion.css:16, :27, :88; C src/styles/effects.css:21;
    A src/styles/components.css:24.
@@ -108,29 +108,31 @@ html.lenis {
 }
 
 /* ---------- 4. Reading progress ---------- */
-/* A strut growing down the left edge with the scroll. Native scroll
-   timeline (Lenis drives the real scroll position, so it stays in sync);
-   decorative, so where unsupported there is simply no bar. */
+/* The bar under the logo measures the page: it starts as the logo's own
+   strut and fills to the name's whole width with the scroll. Native
+   scroll timeline (Lenis drives the real scroll position, so it stays in
+   sync); where unsupported, or under reduced motion, it's simply the
+   logo with its bar. The track is the site's (.brand-measure). */
 [data-read-progress] {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: var(--read-progress-width, 3px);
+  display: block;
+  width: 100%;
+  height: 100%;
   background: var(--read-progress-color, currentColor);
-  transform: scaleY(0);
-  transform-origin: top center;
-  z-index: 60;
-  pointer-events: none;
+  transform-origin: left center;
 }
-@supports (animation-timeline: scroll()) {
-  [data-read-progress] {
-    animation: readProgress linear both;
-    animation-timeline: scroll(root block);
-  }
-  @keyframes readProgress {
-    to {
-      transform: scaleY(1);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    [data-read-progress] {
+      animation: readProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes readProgress {
+      from {
+        transform: scaleX(var(--read-progress-from, 0.28));
+      }
+      to {
+        transform: scaleX(1);
+      }
     }
   }
 }
@@ -179,7 +181,6 @@ html.lenis {
     transition: none;
     transform: none;
   }
-  [data-read-progress],
   .fx-layer {
     display: none;
   }
