@@ -8,7 +8,8 @@
    one, or the floating one) becomes the case page's frame on the way
    (a view transition named after the project). */
 import type { Lang } from "../../i18n/types";
-import { KIND_LABELS, WORK_KINDS, factsOf, hostOf, no, shotFor, workHref, workLabels, works } from "../../data/work";
+import { KIND_LABELS, WORK_KINDS, factsOf, hostOf, no, phoneShotFor, shotFor, workHref, workLabels, works } from "../../data/work";
+import { fit } from "../../lib/fit";
 import PageHero from "../PageHero.astro";
 import BrowserFrame from "../BrowserFrame.astro";
 import Coverage from "../home/Coverage.astro";
@@ -86,7 +87,7 @@ const t =
             >
               <a class="works-link" href={workHref(w.id, lang)}>
                 <span class="works-no">{no(i)}</span>
-                <span class="works-name" style={`view-transition-name:work-title-${w.id}`}>
+                <span class="works-name" style={`view-transition-name:work-title-${w.id};${fit(title)}`}>
                   {title}
                 </span>
                 <span class="works-meta">
@@ -97,9 +98,10 @@ const t =
                 <span class="works-desc">
                   {w.data.descriptor[lang]}
                 </span>
-                <span class="works-thumb" data-cursor-thumb-pic>
+                <span class="works-thumb" data-cursor-thumb-pic style={w.data.phoneCrop != null ? `--crop:50% ${w.data.phoneCrop}%` : undefined}>
                   <BrowserFrame
                     shot={shotFor(w.id)}
+                    phone={phoneShotFor(w.id)}
                     alt=""
                     bar={hostOf(w.data.url) ?? title}
                     sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 160px"
@@ -134,3 +136,16 @@ const t =
 
 <Coverage lang={lang} bare />
 <CtaFinal lang={lang} />
+
+<script>
+  import { scrollToTarget } from "@shared/engine/core/scroll";
+
+  /* On a phone the filter stays on top while the list goes by: a new
+     choice starts the list again from its first project. */
+  document.addEventListener("change", (e) => {
+    const input = e.target as HTMLInputElement;
+    if (input.name !== "work-kind" || !matchMedia("(max-width: 700px)").matches) return;
+    const works = input.closest<HTMLElement>(".works");
+    if (works && works.getBoundingClientRect().top < 0) scrollToTarget(works.getBoundingClientRect().top + scrollY + 16);
+  });
+</script>

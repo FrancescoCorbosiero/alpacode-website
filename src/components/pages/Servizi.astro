@@ -32,11 +32,17 @@ const rowLink = (n: string, door?: { href: string; rowLabel: string }): { href: 
 
 <PageHero crumb={t.crumb} line1={t.h1Line1} line2={t.h1Line2} lede={t.lede} />
 
-<section class="section" style="padding-top:40px">
+<section class="section svc-list" style="padding-top:40px">
   <div class="wrap-wide">
+    {/* The phone's index: the four areas, a tap away (styles/phone.css). */}
+    <nav class="svc-index" aria-label={lang === "it" ? "Le aree" : "The areas"}>
+      {t.groups.map((g, i) => (
+        <a href={`#area-${i + 1}`}><span>{g.rows.length}</span>{g.verb}</a>
+      ))}
+    </nav>
     {
-      t.groups.map((g) => (
-        <div class="svc-group">
+      t.groups.map((g, i) => (
+        <div class="svc-group" id={`area-${i + 1}`}>
           <div class="svc-group-head">
             <h2 class="svc-group-verb">{g.verb}</h2>
             <p class="svc-group-tag">{g.tagline}</p>

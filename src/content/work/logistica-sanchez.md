@@ -9,5 +9,6 @@ descriptor:
 tags: ["Portale clienti", "Gestionale", "Tracciamento"]
 kind: software
 place: seregno
+phoneCrop: 4
 url: "https://logisticasanchez.com/"
 ---
