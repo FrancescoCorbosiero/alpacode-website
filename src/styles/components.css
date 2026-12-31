@@ -691,14 +691,13 @@
 }
 
 /* ---------- Hero ---------- */
-/* Full-height opener: kicker, a big three-line claim (the h1), lede and
+/* The opener: kicker, a big three-line claim (the h1), lede and
    CTAs, then three clients' sites rising from the bottom edge. Two skins: the cube field (default) and full-bleed video
    (.hero--video, see data/home.ts heroVideo). */
 .hero {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 72px);
   padding: clamp(32px, 6vh, 72px) 0 0;
   overflow: hidden;
 }
@@ -773,20 +772,18 @@
 }
 
 /* The work, in the first screen: three clients' sites side by side,
-   each a door to its case, cut by the hero's edge. They grow to fill
-   what the text leaves. */
+   each a door to its case, cut by the hero's edge. */
 .hero-sites {
-  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 1.7vw, 28px);
-  min-height: 250px;
-  max-height: 460px;
   margin-top: clamp(28px, 5vh, 52px);
 }
+/* A little shorter than its frame, so the hero's edge cuts it. */
 .hero-site {
   position: relative;
   display: block;
+  aspect-ratio: 16 / 10.4;
 }
 .hero-site .bframe {
   position: absolute;
@@ -3482,6 +3479,12 @@ cal-modal-box iframe,
 }
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
+  .header-row {
+    grid-template-columns: 1fr auto;
+  }
+  .brand {
+    justify-self: start;
+  }
   .nav {
     display: none;
   }
@@ -3501,7 +3504,6 @@ cal-modal-box iframe,
     display: none;
   }
   .hero {
-    min-height: calc(100svh - 64px);
     padding-top: 32px;
   }
   .hero-row {
