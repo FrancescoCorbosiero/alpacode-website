@@ -51,6 +51,9 @@ export const shotFor = (id: string): ImageMetadata | undefined => shot(id);
 /** The whole page, when there is one. */
 export const fullShotFor = (id: string): ImageMetadata | undefined => shot(`${id}-full`);
 
+/** The first screen of the project's site on a phone (390×844 at 3x), when there is one. */
+export const phoneShotFor = (id: string): ImageMetadata | undefined => shot(`${id}-phone`);
+
 /** The host of the live site, for the frame's address bar. */
 export const hostOf = (url: string | undefined): string | null => {
   if (!url) return null;

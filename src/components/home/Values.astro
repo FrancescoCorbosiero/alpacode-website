@@ -3,6 +3,7 @@ import type { Lang } from "../../i18n/types";
 import { values } from "../../data/home";
 import { localizePath } from "../../i18n/utils";
 import Br from "../Br.astro";
+import { fit } from "../../lib/fit";
 
 interface Props {
   lang: Lang;
@@ -21,7 +22,7 @@ const cta = lang === "it" ? "Parliamone" : "Let's talk";
     <div class="section-head">
       <div>
         <div class="sec-num">{num}</div>
-        <h2><Br text={t.heading} /></h2>
+        <h2 style={fit(t.heading)}><Br text={t.heading} /></h2>
       </div>
       <p class="lede">{t.lede}</p>
     </div>

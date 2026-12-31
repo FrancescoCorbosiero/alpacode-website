@@ -3,6 +3,7 @@ import type { Lang } from "../../i18n/types";
 import { pitch } from "../../data/home";
 import { localizePath } from "../../i18n/utils";
 import BookCall from "../BookCall.astro";
+import { fit } from "../../lib/fit";
 
 interface Props {
   lang: Lang;
@@ -17,12 +18,12 @@ const seeProducts = lang === "it" ? "Guarda i prodotti" : "See the products";
 <section class="section pitch">
   <div class="wrap-wide">
     <div class="sec-num">{t.num}</div>
-    <h2 class="pitch-lead">{t.lead}</h2>
+    <h2 class="pitch-lead" style={fit(t.lead)}>{t.lead}</h2>
     <p class="pitch-intro">{t.intro}</p>
 
     <div class="pitch-turn">
       <p class="pitch-objection">{t.objection}</p>
-      <p class="pitch-answer"><span class="hl">{t.answer}</span></p>
+      <p class="pitch-answer" style={fit(t.answer)}><span class="hl">{t.answer}</span></p>
     </div>
 
     <div class="pitch-foot">

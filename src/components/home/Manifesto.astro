@@ -2,6 +2,7 @@
 import type { Lang } from "../../i18n/types";
 import { manifesto } from "../../data/home";
 import Br from "../Br.astro";
+import { fit } from "../../lib/fit";
 import Alpaca from "../Alpaca.astro";
 
 interface Props {
@@ -20,7 +21,7 @@ const t = manifesto[lang];
     <div class="section-head">
       <div>
         <div class="sec-num">{t.num}</div>
-        <h2><Br text={t.heading} /></h2>
+        <h2 style={fit(t.heading)}><Br text={t.heading} /></h2>
       </div>
       <p class="lede">{t.lede}</p>
     </div>

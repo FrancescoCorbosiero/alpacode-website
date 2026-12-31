@@ -3,6 +3,7 @@ import type { Lang } from "../../i18n/types";
 import { ctaFinal } from "../../data/home";
 import { localizePath } from "../../i18n/utils";
 import BookCall from "../BookCall.astro";
+import { fit } from "../../lib/fit";
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,7 @@ const resolve = (href?: string) => {
 <section class="cta-final">
   <div class="wrap-wide">
     <p class="sec-num">{t.num}</p>
-    <div class="display">
+    <div class="display" style={fit(`${t.line1}\n${t.underline}`)}>
       {t.line1}<br /><span class="underline">{t.underline}</span>
     </div>
     <div class="sub">{t.sub}</div>

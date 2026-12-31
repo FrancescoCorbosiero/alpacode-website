@@ -10,7 +10,8 @@ tags: ["E-commerce", "WooCommerce", "Social"]
 kind: ecommerce
 place: piacenza
 url: "https://resellpiacenza.shop/"
-featured: 2
+# Off the home while its shop is paused ("presto disponibile", 31 December
+# 2026). To bring it back: `featured: 2` here, and off shoes-clothing-store.md.
 case:
   problem:
     it: "Un negozio con un pubblico di veri appassionati, ma vendite ferme ai confini della città."
