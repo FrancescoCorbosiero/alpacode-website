@@ -23,6 +23,11 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
         <span class="line"><span>{t.hero.line1}</span></span>
         <span class="line clb-hero-accent"><span>{t.hero.line2}</span></span>
       </h1>
+      {/* Too many proposals to answer: said before anyone writes. */}
+      <aside class="clb-notice" aria-labelledby="clb-notice-t" data-intro>
+        <h2 class="clb-notice-t" id="clb-notice-t">{t.notice.title}</h2>
+        <p>{t.notice.body}</p>
+      </aside>
       <div class="clb-hero-tail">
         <p class="clb-hero-lede" data-intro>{t.hero.lede}</p>
         <div class="clb-hero-ctas" data-intro>

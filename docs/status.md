@@ -1,6 +1,6 @@
 # Stato del progetto
 
-_Aggiornato il 30 dicembre 2026. Si aggiorna a fine sessione (skill
+_Aggiornato il 31 dicembre 2026. Si aggiorna a fine sessione (skill
 `handoff`). È scritto in italiano perché è anche la lista che il
 proprietario rilegge e corregge._
 
@@ -50,6 +50,16 @@ validare», chiedi.
 | Vendere la guida con Stripe | `sites/studio/src/lib/server/delivery.ts`, `src/pages/api/scarica.ts`, `api/checkout/[provider].ts` | **In pausa** (30 dicembre): la guida non è più sul sito, il codice resta dormiente (`sites/studio/README.md`, «The guide, set aside»). Pronto (30 dicembre), provato con un acquisto simulato. Pagato su Stripe, chi compra riceve un'email con il link firmato per scaricare; l'avviso allo Studio dice se la consegna è partita. **Per andare in vendita**: il file sul server, il link di pagamento, il webhook, `checkout` in `products.ts` (`sites/studio/README.md`, «Buying on the site»). Il recesso online è su `/recesso/`: compili, confermi, ricevuta per email con data e ora. |
 
 ## Decisioni del proprietario
+
+Dalla chat del 31 dicembre:
+
+- **«Collabora con noi»: un avviso in testata.** Le proposte sono più di
+  quelle a cui si riesce a rispondere, e nessuno deve restare in attesa.
+  Il modulo resta aperto (scelta mia). Modulo, conferma, FAQ ed email
+  automatica dicono la stessa cosa; l'email per chi propone una
+  collaborazione non promette più una risposta e non invita a prenotare
+  una call (`kind: "collaboration"` in `shared/server/reply.ts`). Se
+  l'avviso si toglie, si riallineano anche quelle.
 
 Dalla chat del 30 dicembre:
 
@@ -716,3 +726,5 @@ Dalla terza ondata (29 dicembre), scelte mie da confermare:
 - Branch `claude/project-thread-o3y56v`, 30 dicembre — i casi studio: il
   modello, Transfer Luxury Driver, Logistica Sanchez, Eternal Fishing
   Shop, Cesana, Tiziana Guerra; poi Shoes Clothing Store.
+- Branch `claude/project-thread-5hlh0c`, 31 dicembre — l'avviso su
+  «Collabora con noi» e la sua email automatica.
