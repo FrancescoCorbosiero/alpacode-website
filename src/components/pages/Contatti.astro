@@ -17,6 +17,7 @@ import { faqEntries } from "../../data/faq";
 import { business } from "@shared/data/business";
 import { localizePath } from "../../i18n/utils";
 import { CAL_CONFIG, CAL_CONFIGURED, CAL_LINK, CAL_NAMESPACE } from "../../lib/calcom";
+import { fit } from "../../lib/fit";
 import PageHero from "../PageHero.astro";
 import Br from "../Br.astro";
 import ContactForm from "../islands/ContactForm.tsx";
@@ -54,7 +55,7 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
   <div class="wrap-wide">
     <div class="ct-ways-head">
       <div class="sec-num">{ch.kicker}</div>
-      <h2 id="ct-ways-title" class="ct-ways-title"><Br text={ch.title} /></h2>
+      <h2 id="ct-ways-title" class="ct-ways-title" style={fit(ch.title)}><Br text={ch.title} /></h2>
     </div>
     <ul class="ct-ways">
       <li>
@@ -141,7 +142,7 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
     <div class="section-head">
       <div>
         <div class="sec-num">{w.kicker}</div>
-        <h2><Br text={w.title} /></h2>
+        <h2 style={fit(w.title)}><Br text={w.title} /></h2>
       </div>
       <p class="lede">{w.lede}</p>
     </div>
@@ -154,7 +155,7 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
   <div class="wrap-wide ct-after-grid">
     <div>
       <div class="sec-num">{t.next.kicker}</div>
-      <h2 class="ct-h2"><Br text={t.next.title} /></h2>
+      <h2 class="ct-h2" style={fit(t.next.title)}><Br text={t.next.title} /></h2>
       <div class="ct-rail" data-rail>
         <span class="ct-rail-line" aria-hidden="true"><i></i></span>
         <ol class="ct-steps">
@@ -176,7 +177,7 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
     </div>
     <div class="ct-faq">
       <div class="sec-num">{t.faq.kicker}</div>
-      <h2 class="ct-h2"><Br text={t.faq.title} /></h2>
+      <h2 class="ct-h2" style={fit(t.faq.title)}><Br text={t.faq.title} /></h2>
       <div class="ct-faq-list">
         {
           faq.map((f) => (
@@ -203,7 +204,7 @@ const no = (i: number) => String(i + 1).padStart(2, "0");
     <div class="section-head">
       <div>
         <div class="sec-num">{t.long.kicker}</div>
-        <h2><Br text={t.long.title} /></h2>
+        <h2 style={fit(t.long.title)}><Br text={t.long.title} /></h2>
       </div>
       <p class="lede">{t.long.lede}</p>
     </div>
